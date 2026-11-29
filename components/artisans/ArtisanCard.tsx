@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MapPin, Star, MessageCircle, Lock, ThumbsUp } from "lucide-react";
+import { MapPin, MessageCircle, Lock, ThumbsUp } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import type { Artisan } from "@/lib/types";
@@ -95,19 +95,13 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
           href={`/artisans/${artisan.id}`}
           className="flex items-center gap-2.5 text-xs text-gray-500 hover:text-gray-800"
         >
-          {(artisan.note ?? 0) > 0 && (
-            <span className="inline-flex items-center gap-1 font-bold text-amber-700">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-              <span>{Number(artisan.note).toFixed(1)}</span>
-            </span>
-          )}
           {(artisan.recommandations ?? 0) > 0 && (
             <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
               <ThumbsUp className="w-3 h-3" />
               <span>{artisan.recommandations}</span>
             </span>
           )}
-          {!(artisan.note ?? 0) && !(artisan.recommandations ?? 0) && (
+          {!(artisan.recommandations ?? 0) && (
             <span className="text-[11px] font-semibold text-gray-400 hover:text-orange-700">
               Voir la fiche →
             </span>
