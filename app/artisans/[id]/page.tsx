@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { MapPin, Wrench, Star, Clock, ArrowLeft, ThumbsUp, Camera } from "lucide-react";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import { ArtisanProfilActions } from "@/components/artisans/ArtisanProfilActions";
+import { SectionAvisArtisan } from "@/components/artisans/SectionAvisArtisan";
 import type { ArtisanRow, AvisRow } from "@/types/database";
 
 const SITE_URL = "https://vercel.app";
