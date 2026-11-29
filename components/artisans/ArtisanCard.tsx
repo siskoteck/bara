@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MapPin, Wrench, Star, MessageCircle, Clock, Lock } from "lucide-react";
+import { MapPin, Star, MessageCircle, Lock, ThumbsUp } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import type { Artisan } from "@/lib/types";
@@ -32,7 +32,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
 
   const initiales = (artisan.name || "BA")
     .split(" ")
-    .map((n) => n)
+    .map((n) => n.at(0) || "")
     .join("")
     .slice(0, 2)
     .toUpperCase();
@@ -41,98 +41,77 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
 
   return (
     <div
-      className={`animate-bara-fade-up bg-white rounded-3xl border p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between ${
+      className={`animate-bara-fade-up bg-white rounded-2xl border p-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between ${
         urgence
           ? "border-red-200 hover:border-red-400"
-          : "border-gray-200 hover:border-orange-500"
+          : "border-gray-200/90 hover:border-orange-500"
       }`}
     >
-      <div>
-        <div className="flex items-start gap-3.5">
-          <Link href={`/artisans/${artisan.id}`} className="shrink-0">
-            {artisan.avatar_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={artisan.avatar_url}
-                alt={artisan.name}
-                className="w-14 h-14 rounded-2xl object-cover border border-gray-200"
-              />
-            ) : (
-              <div className="w-14 h-14 rounded-2xl bg-orange-100 text-orange-700 font-black text-base flex items-center justify-center border border-orange-200">
-                {initiales}
-              </div>
-            )}
-          </Link>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-1.5 mb-1">
-              {artisan.verifie && <BadgeVerifie taille="sm" />}
-              <span
-                className={`inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                  estDisponible
-                    ? "bg-green-50 text-green-800 border border-green-200"
-                    : "bg-gray-100 text-gray-700"
-                }`}
-              >
-                {estDisponible ? (
-                  <>
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
-                    <span>Disponible</span>
-                  </>
-                ) : (
-                  <>
-                    <Clock className="w-3 h-3" />
-                    <span>Occupé</span>
-                  </>
-                )}
-              </span>
+      {/* En-tête compact : Avatar + Nom + Métier • Commune */}
+      <Link href={`/artisans/${artisan.id}`} className="flex items-center gap-3 group">
+        <div className="relative shrink-0">
+          {artisan.avatar_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={artisan.avatar_url}
+              alt={artisan.name}
+              className="w-12 h-12 rounded-xl object-cover border border-gray-200"
+            />
+          ) : (
+            <div className="w-12 h-12 rounded-xl bg-orange-100 text-orange-700 font-black text-sm flex items-center justify-center border border-orange-200">
+              {initiales}
             </div>
-
-            <Link
-              href={`/artisans/${artisan.id}`}
-              className="font-extrabold text-gray-900 text-base hover:text-orange-700 transition line-clamp-1 block"
-            >
-              {artisan.name}
-            </Link>
-
-            <p className="text-xs font-bold text-orange-700 mt-0.5 flex items-center gap-1.5">
-              <Wrench className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{artisan.metier}</span>
-            </p>
-          </div>
+          )}
+          <span
+            title={estDisponible ? "Disponible" : "Occupé"}
+            className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${
+              estDisponible ? "bg-emerald-500" : "bg-gray-400"
+            }`}
+          />
         </div>
 
-        <p className="text-xs text-gray-600 mt-3 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-gray-500 shrink-0" />
-            <span>
-              {artisan.commune || "Abidjan"}
-              {artisan.quartier ? ` (${artisan.quartier})` : ""}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <h3 className="font-extrabold text-gray-900 text-sm sm:text-base group-hover:text-orange-700 transition truncate">
+              {artisan.name}
+            </h3>
+            {artisan.verifie && <BadgeVerifie taille="sm" />}
+          </div>
+
+          <p className="text-xs text-gray-600 mt-0.5 flex items-center gap-1.5 truncate">
+            <span className="font-bold text-orange-700 truncate">{artisan.metier}</span>
+            <span className="text-gray-300">•</span>
+            <span className="inline-flex items-center gap-0.5 text-gray-500 truncate">
+              <MapPin className="w-3 h-3 shrink-0" />
+              <span className="truncate">{artisan.commune || "Abidjan"}</span>
             </span>
-          </span>
-          {typeof artisan.recommandations === "number" &&
-            artisan.recommandations > 0 && (
-              <span className="inline-flex items-center gap-1 font-bold text-amber-800">
-                <span>•</span>
-                <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                <span>{artisan.recommandations} rec.</span>
-              </span>
-            )}
-        </p>
-
-        {artisan.description && (
-          <p className="text-xs text-gray-600 mt-2.5 line-clamp-2 leading-relaxed">
-            {artisan.description}
           </p>
-        )}
-      </div>
+        </div>
+      </Link>
 
-      <div className="mt-4 pt-3.5 border-t border-gray-100 flex items-center gap-2">
+      {/* Pied épuré : Note / Recommandations + 1 bouton d'action compact */}
+      <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
         <Link
           href={`/artisans/${artisan.id}`}
-          className="flex-1 text-center text-xs font-bold py-2.5 px-3 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-800 transition"
+          className="flex items-center gap-2.5 text-xs text-gray-500 hover:text-gray-800"
         >
-          Voir profil
+          {(artisan.note ?? 0) > 0 && (
+            <span className="inline-flex items-center gap-1 font-bold text-amber-700">
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+              <span>{Number(artisan.note).toFixed(1)}</span>
+            </span>
+          )}
+          {(artisan.recommandations ?? 0) > 0 && (
+            <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+              <ThumbsUp className="w-3 h-3" />
+              <span>{artisan.recommandations}</span>
+            </span>
+          )}
+          {!(artisan.note ?? 0) && !(artisan.recommandations ?? 0) && (
+            <span className="text-[11px] font-semibold text-gray-400 hover:text-orange-700">
+              Voir la fiche →
+            </span>
+          )}
         </Link>
 
         {connecte ? (
@@ -147,7 +126,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-extrabold py-2.5 px-3 rounded-xl bg-green-600 hover:bg-green-700 hover:scale-[1.02] active:scale-95 text-white transition shadow-xs"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold py-1.5 px-3.5 rounded-xl bg-green-600 hover:bg-green-700 active:scale-95 text-white transition shadow-xs"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
@@ -156,10 +135,10 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
         ) : (
           <Link
             href={`/auth/login?redirect=/artisans/${artisan.id}`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-extrabold py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white transition shadow-xs"
+            className="inline-flex items-center gap-1 text-xs font-bold py-1.5 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 transition"
           >
-            <Lock className="w-3.5 h-3.5" />
-            <span>Se connecter</span>
+            <Lock className="w-3 h-3" />
+            <span>Contacter</span>
           </Link>
         )}
       </div>
