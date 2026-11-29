@@ -3,12 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [afficherMdp, setAfficherMdp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
   const [infoReset, setInfoReset] = useState("");
@@ -44,7 +46,7 @@ export default function LoginPage() {
     }
 
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/mon-profil`,
+      redirectTo: `${window.location.origin}/auth/reinitialiser`,
     });
 
     if (error) {
@@ -82,8 +84,28 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block text-sm font-medium">Mot de passe</label>
+            <label className="block text-sm font-medium mb-1">
+              Mot de passe
+            </label>
+            <div className="relative">
+              <input
+                type={afficherMdp ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Votre mot de passe"
+                className="w-full border border-gray-300 rounded-lg pl-4 pr-11 py-2.5"
+              />
+              <button
+                type="button"
+                aria-label={afficherMdp ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                onClick={() => setAfficherMdp((v) => !v)}
+                className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800"
+              >
+                {afficherMdp ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+            <div className="flex justify-end mt-1.5">
               <button
                 type="button"
                 onClick={handleMotDePasseOublie}
@@ -92,14 +114,6 @@ export default function LoginPage() {
                 Mot de passe oublié ?
               </button>
             </div>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Votre mot de passe"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-            />
           </div>
 
           {erreur && (
