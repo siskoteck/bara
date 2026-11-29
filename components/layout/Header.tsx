@@ -8,6 +8,13 @@ import AuthButtons from "./AuthButtons";
 function HeaderContenu() {
   const pathname = usePathname() || "/";
 
+  function handleClicAccueil(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   function estActif(href: string): boolean {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
