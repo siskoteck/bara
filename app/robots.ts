@@ -24,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/dashboard/", "/mon-profil", "/mes-demandes", "/api/", "/auth/"],
       },
     ],
-    sitemap: "https://vercel.app/sitemap.xml",
-    host: "https://vercel.app",
+    sitemap: "https://bara-six-beta.vercel.app/sitemap.xml",
+    host: "https://bara-six-beta.vercel.app",
   };
 }
