@@ -2,93 +2,38 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MessageCircle, Share2, Lock, ThumbsUp } from "lucide-react";
+import { MessageCircle, Share2, Lock } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { genererLienWhatsApp } from "@/lib/whatsapp";
 
 export function ArtisanProfilActions({
   artisanId,
-  artisanUserId,
   artisanName,
   artisanMetier,
   artisanCommune,
   telephone,
-  recommandationsInitiales = 0,
 }: {
   artisanId: string;
-  artisanUserId?: string | null;
   artisanName: string;
   artisanMetier: string;
   artisanCommune: string;
   telephone: string | null;
-  recommandationsInitiales?: number;
 }) {
-  const [userId, setUserId] = useState<string | null>(null);
-  const [dejaRecommande, setDejaRecommande] = useState(false);
-  const [nbReco, setNbReco] = useState(recommandationsInitiales);
-  const [chargementReco, setChargementReco] = useState(false);
+  const [connecte, setConnecte] = useState(false);
 
   useEffect(() => {
     let actif = true;
-
-    async function initEtat() {
-      const { data } = await supabase.auth.getSession();
-      const uid = data.session?.user?.id ?? null;
-      if (!actif) return;
-      setUserId(uid);
-
-      if (uid) {
-        const { data: existant } = await supabase
-          .from("recommandations_artisans")
-          .select("id")
-          .eq("artisan_id", artisanId)
-          .eq("user_id", uid)
-          .maybeSingle();
-        if (actif) setDejaRecommande(Boolean(existant));
-      }
-    }
-
-    initEtat();
-
-    const { data: sub } = supabase.auth.onAuthStateChange((_ev, session) => {
-      if (actif) setUserId(session?.user?.id ?? null);
+    supabase.auth.getSession().then(({ data }) => {
+      if (actif) setConnecte(Boolean(data.session?.user));
     });
-
+    const { data: sub } = supabase.auth.onAuthStateChange((_ev, session) => {
+      if (actif) setConnecte(Boolean(session?.user));
+    });
     return () => {
       actif = false;
       sub.subscription.unsubscribe();
     };
-  }, [artisanId]);
-
-  const connecte = Boolean(userId);
-  const estProprietaire = Boolean(userId && artisanUserId && userId === artisanUserId);
-
-  async function handleBasculerRecommandation() {
-    if (!userId || estProprietaire || chargementReco) return;
-    setChargementReco(true);
-
-    if (dejaRecommande) {
-      const { error } = await supabase
-        .from("recommandations_artisans")
-        .delete()
-        .eq("artisan_id", artisanId)
-        .eq("user_id", userId);
-      if (!error) {
-        setDejaRecommande(false);
-        setNbReco((n) => Math.max(0, n - 1));
-      }
-    } else {
-      const { error } = await supabase
-        .from("recommandations_artisans")
-        .insert({ artisan_id: artisanId, user_id: userId });
-      if (!error) {
-        setDejaRecommande(true);
-        setNbReco((n) => n + 1);
-      }
-    }
-
-    setChargementReco(false);
-  }
+  }, []);
 
   const lienWa = telephone ? genererLienWhatsApp(telephone, artisanName) : "";
   const digits = (telephone || "").replace(/\D/g, "");
@@ -145,40 +90,12 @@ export function ArtisanProfilActions({
         )
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        {!estProprietaire && (
-          connecte ? (
-            <button
-              type="button"
-              disabled={chargementReco}
-              onClick={handleBasculerRecommandation}
-              className={`inline-flex items-center gap-1.5 font-bold text-xs py-2 px-3.5 rounded-full border transition ${
-                dejaRecommande
-                  ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-                  : "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200"
-              }`}
-            >
-              <ThumbsUp className="w-3.5 h-3.5" />
-              <span>
-                {dejaRecommande ? "Artisan recommandé" : "Recommander cet artisan"} ({nbReco})
-              </span>
-            </button>
-          ) : (
-            <Link
-              href={`/auth/login?redirect=/artisans/${artisanId}`}
-              className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs py-2 px-3.5 rounded-full transition"
-            >
-              <ThumbsUp className="w-3.5 h-3.5" />
-              <span>Recommander cet artisan ({nbReco})</span>
-            </Link>
-          )
-        )}
-
+      <div className="flex justify-end pt-1">
         <a
           href={lienPartageWa}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-gray-500 hover:text-green-700 hover:bg-gray-50 border border-gray-200 font-semibold text-[11px] py-1.5 px-3 rounded-full transition ml-auto"
+          className="inline-flex items-center gap-1.5 text-gray-500 hover:text-green-700 hover:bg-gray-50 border border-gray-200 font-semibold text-[11px] py-1.5 px-3 rounded-full transition"
         >
           <Share2 className="w-3 h-3" />
           <span>Partager sur WhatsApp</span>
