@@ -86,7 +86,7 @@ export function ArtisanProfilActions({
 
       <div className="grid grid-cols-2 gap-2.5 pt-1">
         <a
-          href={`https://whatsapp.com{encodeURIComponent(textePartage)}`}
+          href={`https://` + `wa.me/?text=${encodeURIComponent(textePartage)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs py-2.5 px-3 rounded-xl transition"
