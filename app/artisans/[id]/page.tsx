@@ -191,6 +191,8 @@ export default async function FicheArtisanPage({
 
         <ArtisanProfilActions
           artisanId={artisan.id}
+          artisanUserId={artisan.user_id}
+          recommandationsInitiales={artisan.recommandations ?? 0}
           artisanName={artisan.name}
           artisanMetier={artisan.metier}
           artisanCommune={artisan.commune || "Abidjan"}
