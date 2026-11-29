@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MessageCircle, Share2, Link2, Check, Lock } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { genererLienWhatsApp, genererLienWhatsApp8Chiffres } from "@/lib/whatsapp";
+import { genererLienWhatsApp } from "@/lib/whatsapp";
 
 export function ArtisanProfilActions({
   artisanId,
@@ -37,7 +37,7 @@ export function ArtisanProfilActions({
   }, []);
 
   const lienWa = telephone ? genererLienWhatsApp(telephone, artisanName) : "";
-  const lienWa8 = telephone ? genererLienWhatsApp8Chiffres(telephone) : "";
+  const digits = (telephone || "").replace(/\D/g, ""); const lienWa8 = digits.length === 10 && digits.startsWith("0") ? `https://wa.me{digits.slice(2)}` : "";
   const urlFiche =
     typeof window !== "undefined"
       ? window.location.href
