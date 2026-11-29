@@ -1,190 +1,234 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
-export default function ContactPage() {
+export default function ContactBaraPage() {
+  const [nom, setNom] = useState("");
+  const [telephone, setTelephone] = useState("");
+  const [email, setEmail] = useState("");
+  const [sujet, setSujet] = useState("Question générale");
+  const [message, setMessage] = useState("");
+  const [piegeBot, setPiegeBot] = useState("");
+  const [envoiEnCours, setEnvoiEnCours] = useState(false);
   const [envoye, setEnvoye] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [erreur, setErreur] = useState("");
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleEnvoyer(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
-
-    const formData = new FormData(e.currentTarget);
-
-    // Blocage silencieux des robots (Honeypot)
-    const piegeRobot = formData.get("site_web") as string;
-    if (piegeRobot) {
+    if (piegeBot) {
       setEnvoye(true);
       return;
     }
 
-    setLoading(true);
+    setEnvoiEnCours(true);
+    setErreur("");
 
-    const nom = (formData.get("nom") as string).trim();
-    const contact = (formData.get("contact") as string).trim();
-    const message = (formData.get("message") as string).trim();
+    const nomPropre = nom.trim();
+    const contactCombine = [telephone.trim(), email.trim()]
+      .filter(Boolean)
+      .join(" | ");
+    const messageComplet = `[${sujet}] ${message.trim()}`;
 
-    // 1. Enregistrer le message dans Supabase
-    const { error: insertError } = await supabase
-      .from("messages_contact")
-      .insert([{ nom, contact, message }]);
+    const { error } = await supabase.from("messages_contact").insert([
+      {
+        nom: nomPropre,
+        contact: contactCombine || "Non précisé",
+        message: messageComplet,
+      },
+    ]);
 
-    if (insertError) {
-      console.error("Erreur envoi message:", insertError);
-      setError(
-        "Impossible d'enregistrer votre message. Écrivez-nous directement sur WhatsApp."
-      );
-      setLoading(false);
+    if (error) {
+      setErreur("Erreur lors de l'envoi : " + error.message);
+      setEnvoiEnCours(false);
       return;
     }
 
-    // 2. Déclencher l'envoi d'e-mail avec replyTo pour répondre en un clic depuis Gmail
     try {
-      const res = await fetch("/api/notifier", {
+      await fetch("/api/notifier", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sujet: `Nouveau message Contact BARA de ${nom}`,
-          contenu: `Nom : ${nom}\nContact : ${contact}\n\nMessage :\n${message}`,
-          replyTo: contact,
+          sujet: `Nouveau message Contact BARA (${sujet}) de ${nomPropre}`,
+          contenu: `Nom : ${nomPropre}\nTéléphone : ${telephone.trim() || "-"}\nE-mail : ${email.trim() || "-"}\nSujet : ${sujet}\n\nMessage :\n${message.trim()}`,
+          replyTo: email.trim() || telephone.trim(),
         }),
       });
-
-      if (!res.ok) {
-        console.error("Erreur API notifier:", await res.text());
-      }
-    } catch (mailError) {
-      console.error("Erreur réseau notification e-mail:", mailError);
+    } catch {
+      // Enregistrement principal réussi
     }
 
     setEnvoye(true);
-    setLoading(false);
+    setNom("");
+    setTelephone("");
+    setEmail("");
+    setMessage("");
+    setEnvoiEnCours(false);
   }
-
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <div className="text-center mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">Contactez-nous</h1>
-        <p className="text-gray-600">
-          Une question, une suggestion ou besoin d&apos;aide pour vérifier votre profil artisan à Abidjan ? Écrivez-nous.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm text-center">
-          <div className="text-2xl mb-2">📍</div>
-          <h2 className="font-semibold text-gray-900 text-sm">Localisation</h2>
-          <p className="text-gray-600 text-sm mt-1">Abidjan, Côte d&apos;Ivoire</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm text-center">
-          <div className="text-2xl mb-2">✉️</div>
-          <h2 className="font-semibold text-gray-900 text-sm">E-mail</h2>
-          <p className="text-gray-600 text-sm mt-1">contact@bara.ci</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm text-center">
-          <div className="text-2xl mb-2">💬</div>
-          <h2 className="font-semibold text-gray-900 text-sm">Assistance rapide</h2>
-          <a
-            href="https://wa.me"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-green-600 font-semibold text-sm mt-1 hover:underline"
-          >
-            Discuter sur WhatsApp →
-          </a>
-        </div>
-      </div>
-
-      {envoye ? (
-        <div className="bg-white rounded-2xl shadow-sm border p-10 text-center">
-          <div className="text-5xl mb-4">✅</div>
-          <h2 className="text-2xl font-bold mb-2">Message envoyé !</h2>
-          <p className="text-gray-600 mb-8">
-            Merci pour votre message. L&apos;équipe BARA vous répondra très rapidement.
-          </p>
-          <Link
-            href="/"
-            className="inline-block bg-orange-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-700"
-          >
-            Retour à l&apos;accueil
-          </Link>
-        </div>
-      ) : (
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow-sm border p-6 sm:p-8 space-y-5"
-        >
-          <input
-            type="text"
-            name="site_web"
-            tabIndex={-1}
-            autoComplete="off"
-            className="hidden"
-          />
-
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div className="md:col-span-5 space-y-5">
           <div>
-            <label htmlFor="nom" className="block text-sm font-medium mb-1">
-              Nom complet *
-            </label>
-            <input
-              id="nom"
-              name="nom"
-              type="text"
-              required
-              placeholder="Votre nom"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-            />
+            <span className="bg-orange-100 text-orange-800 text-xs font-extrabold px-3 py-1 rounded-full">
+              ASSISTANCE BARA
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 mt-3">
+              Contactez l&apos;équipe BARA
+            </h1>
+            <p className="text-sm text-gray-600 mt-2">
+              Une question sur un artisan, un signalement ou une demande de
+              partenariat à Abidjan ? Écrivez-nous.
+            </p>
           </div>
 
-          <div>
-            <label htmlFor="contact" className="block text-sm font-medium mb-1">
-              Téléphone (WhatsApp) ou E-mail *
-            </label>
-            <input
-              id="contact"
-              name="contact"
-              type="text"
-              required
-              placeholder="07 00 00 00 00 ou vous@exemple.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-            />
+          <div className="bg-white rounded-3xl border border-gray-200 p-5 space-y-3 text-sm text-gray-700 shadow-sm">
+            <p>
+              📍 <strong>Localisation :</strong> Abidjan, Côte d&apos;Ivoire
+            </p>
+            <p>
+              🕒 <strong>Horaires :</strong> Lundi au Samedi, 08h00 – 19h00
+            </p>
+            <p>
+              🛡️ <strong>Vérification &amp; Sécurité :</strong> Indiquez le nom ou
+              le lien de la fiche artisan pour une assistance rapide.
+            </p>
+            <p className="pt-1">
+              💬{" "}
+              <a
+                href={`https://` + `wa.me/22507249678`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-green-700 font-bold hover:underline"
+              >
+                Discuter sur WhatsApp →
+              </a>
+            </p>
           </div>
+        </div>
 
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium mb-1">
-              Message *
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows={5}
-              placeholder="Expliquez votre demande..."
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-            />
-          </div>
-
-          {error && (
-            <div className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">
-              {error}
+        <div className="md:col-span-7 bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+          {envoye ? (
+            <div className="text-center py-8 space-y-3">
+              <span className="text-4xl">✅</span>
+              <h2 className="text-xl font-black text-gray-900">
+                Message envoyé avec succès !
+              </h2>
+              <p className="text-sm text-gray-600">
+                Merci de nous avoir contactés. L&apos;équipe BARA vous
+                répondra dans les plus brefs délais.
+              </p>
+              <button
+                type="button"
+                onClick={() => setEnvoye(false)}
+                className="mt-4 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition"
+              >
+                Envoyer un autre message
+              </button>
             </div>
-          )}
+          ) : (
+            <form onSubmit={handleEnvoyer} className="space-y-4">
+              <input
+                type="text"
+                name="site_web"
+                tabIndex={-1}
+                autoComplete="off"
+                value={piegeBot}
+                onChange={(e) => setPiegeBot(e.target.value)}
+                className="hidden"
+              />
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-orange-600 text-white py-3 rounded-lg font-semibold hover:bg-orange-700 disabled:opacity-50 transition"
-          >
-            {loading ? "Envoi en cours..." : "Envoyer le message"}
-          </button>
-        </form>
-      )}
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Votre nom *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={nom}
+                  onChange={(e) => setNom(e.target.value)}
+                  placeholder="Ex: Kouassi Jean"
+                  className="w-full border border-gray-300 focus:border-orange-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                    Téléphone / WhatsApp *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={telephone}
+                    onChange={(e) => setTelephone(e.target.value)}
+                    placeholder="07 00 00 00 00"
+                    className="w-full border border-gray-300 focus:border-orange-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                    E-mail (optionnel)
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="vous@exemple.com"
+                    className="w-full border border-gray-300 focus:border-orange-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Sujet
+                </label>
+                <select
+                  value={sujet}
+                  onChange={(e) => setSujet(e.target.value)}
+                  className="w-full border border-gray-300 focus:border-orange-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm bg-white"
+                >
+                  <option value="Question générale">Question générale</option>
+                  <option value="Vérifier mon profil artisan">Vérifier mon profil artisan</option>
+                  <option value="Aide sur mon compte">Aide sur mon compte</option>
+                  <option value="Signaler un profil">Signaler un profil</option>
+                  <option value="Partenariat & Entreprise">Partenariat &amp; Entreprise</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Votre message *
+                </label>
+                <textarea
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Expliquez-nous votre demande..."
+                  className="w-full border border-gray-300 focus:border-orange-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
+                />
+              </div>
+
+              {erreur && (
+                <div className="text-red-600 text-xs bg-red-50 border border-red-200 p-3 rounded-xl">
+                  {erreur}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={envoiEnCours}
+                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-xl text-sm transition disabled:opacity-50 shadow-sm"
+              >
+                {envoiEnCours ? "Envoi en cours..." : "📩 Envoyer mon message"}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
