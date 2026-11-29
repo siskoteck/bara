@@ -29,7 +29,7 @@ function HeaderContenu() {
     <>
       <header className="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40 w-full overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-2 shrink-0">
             <span className="text-2xl font-black tracking-tight text-orange-600">
               BARA
             </span>
@@ -42,7 +42,7 @@ function HeaderContenu() {
             aria-label="Navigation principale"
             className="hidden md:flex items-center gap-1 text-sm"
           >
-            <Link href="/" className={styleLienDesktop("/")}>
+            <Link href="/" onClick={handleClicAccueil} className={styleLienDesktop("/")}>
               Accueil
             </Link>
             <Link href="/artisans" className={styleLienDesktop("/artisans")}>
@@ -79,7 +79,7 @@ function HeaderContenu() {
         className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
       >
         <div className="grid grid-cols-5 items-center text-[11px]">
-          <Link href="/" className={styleOngletMobile("/")}>
+          <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
             <span className="text-lg leading-none">🏠</span>
             <span>Accueil</span>
           </Link>
