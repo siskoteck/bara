@@ -5,10 +5,26 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/artisans", "/sos-urgence", "/demande"],
-        disallow: ["/admin", "/espace-artisan", "/auth/"],
+        allow: [
+          "/",
+          "/artisans",
+          "/artisans/",
+          "/sos-urgence",
+          "/demandes-clients",
+          "/demande",
+          "/comment-ca-marche",
+          "/tarifs",
+          "/conseils",
+          "/a-propos",
+          "/contact",
+          "/mentions-legales",
+          "/confidentialite",
+          "/cgu",
+        ],
+        disallow: ["/admin", "/dashboard/", "/mon-profil", "/mes-demandes", "/api/", "/auth/"],
       },
     ],
-    sitemap: "https://vercel.app",
+    sitemap: "https://vercel.app/sitemap.xml",
+    host: "https://vercel.app",
   };
 }

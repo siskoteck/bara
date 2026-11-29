@@ -4,50 +4,47 @@ import { createClient } from "@supabase/supabase-js";
 const SITE_URL = "https://vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const maintenant = new Date();
   const routesStatiques: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/artisans`,
-      lastModified: new Date(),
-      changeFrequency: "hourly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/sos-urgence`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/demande`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    { url: SITE_URL, lastModified: maintenant, changeFrequency: "hourly", priority: 1.0 },
+    { url: `${SITE_URL}/artisans`, lastModified: maintenant, changeFrequency: "hourly", priority: 0.95 },
+    { url: `${SITE_URL}/sos-urgence`, lastModified: maintenant, changeFrequency: "hourly", priority: 0.9 },
+    { url: `${SITE_URL}/demandes-clients`, lastModified: maintenant, changeFrequency: "hourly", priority: 0.85 },
+    { url: `${SITE_URL}/demande`, lastModified: maintenant, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/comment-ca-marche`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/tarifs`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/conseils`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/a-propos`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/contact`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/mentions-legales`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${SITE_URL}/confidentialite`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${SITE_URL}/cgu`, lastModified: maintenant, changeFrequency: "monthly", priority: 0.3 },
   ];
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
   if (!url || !key) return routesStatiques;
 
-  const supabase = createClient(url, key);
-  const { data: artisans } = await supabase
+  const sb = createClient(url, key);
+  const { data } = await sb
     .from("artisans")
-    .select("id, created_at")
+    .select("id, created_at, derniere_activite")
+    .order("verifie", { ascending: false })
     .order("created_at", { ascending: false })
-    .limit(500);
+    .limit(1000);
 
-  const routesArtisans: MetadataRoute.Sitemap = (artisans || []).map((a) => ({
-    url: `${SITE_URL}/artisans/${a.id}`,
-    lastModified: a.created_at ? new Date(a.created_at) : new Date(),
-    changeFrequency: "weekly",
-    priority: 0.75,
-  }));
+  const routesArtisans: MetadataRoute.Sitemap = (data || []).map((art) => {
+    const dateMaj = art.derniere_activite || art.created_at;
+    return {
+      url: `${SITE_URL}/artisans/${art.id}`,
+      lastModified: dateMaj ? new Date(dateMaj) : maintenant,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    };
+  });
 
   return [...routesStatiques, ...routesArtisans];
 }
