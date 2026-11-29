@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MessageCircle, Share2, Link2, Check, Lock } from "lucide-react";
+import { MessageCircle, Share2, Lock } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { genererLienWhatsApp } from "@/lib/whatsapp";
 
@@ -20,7 +20,6 @@ export function ArtisanProfilActions({
   telephone: string | null;
 }) {
   const [connecte, setConnecte] = useState(false);
-  const [copie, setCopie] = useState(false);
 
   useEffect(() => {
     let actif = true;
@@ -37,13 +36,20 @@ export function ArtisanProfilActions({
   }, []);
 
   const lienWa = telephone ? genererLienWhatsApp(telephone, artisanName) : "";
-  const digits = (telephone || "").replace(/\D/g, ""); const lienWa8 = digits.length === 10 && digits.startsWith("0") ? `https://wa.me{digits.slice(2)}` : "";
+  const digits = (telephone || "").replace(/\D/g, "");
+  const lienWa8 =
+    digits.length === 10 && digits.startsWith("0")
+      ? `https://` + `wa.me/225${digits.slice(2)}`
+      : "";
+
   const urlFiche =
     typeof window !== "undefined"
       ? window.location.href
       : `https://vercel.app{artisanId}`;
 
   const textePartage = `Découvrez ${artisanName} (${artisanMetier} à ${artisanCommune}) sur BARA Abidjan : ${urlFiche}`;
+  const lienPartageWa =
+    `https://` + `wa.me/?text=${encodeURIComponent(textePartage)}`;
 
   return (
     <div className="space-y-3">
@@ -84,31 +90,16 @@ export function ArtisanProfilActions({
         )
       ) : null}
 
-      <div className="grid grid-cols-2 gap-2.5 pt-1">
+      <div className="flex justify-end pt-1">
         <a
-          href={`https://` + `wa.me/?text=${encodeURIComponent(textePartage)}`}
+          href={lienPartageWa}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs py-2.5 px-3 rounded-xl transition"
+          className="inline-flex items-center gap-1.5 text-gray-500 hover:text-green-700 hover:bg-gray-50 border border-gray-200 font-semibold text-[11px] py-1.5 px-3 rounded-full transition"
         >
-          <Share2 className="w-3.5 h-3.5" />
+          <Share2 className="w-3 h-3" />
           <span>Partager sur WhatsApp</span>
         </a>
-
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof navigator !== "undefined" && navigator.clipboard) {
-              navigator.clipboard.writeText(urlFiche);
-              setCopie(true);
-              setTimeout(() => setCopie(false), 2500);
-            }
-          }}
-          className="inline-flex items-center justify-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs py-2.5 px-3 rounded-xl transition"
-        >
-          {copie ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Link2 className="w-3.5 h-3.5" />}
-          <span>{copie ? "Lien copié !" : "Copier le lien"}</span>
-        </button>
       </div>
     </div>
   );
