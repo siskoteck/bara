@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -84,27 +83,7 @@ export async function generateMetadata({
   };
 }
 
-function SkeletonFicheArtisan() {
-  return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[80vh] animate-pulse">
-      <div className="h-4 w-24 bg-gray-200 rounded" />
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 space-y-4">
-        <div className="flex items-center gap-3.5 sm:gap-4">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-200 shrink-0" />
-          <div className="flex-1 space-y-2">
-            <div className="h-6 w-48 bg-gray-200 rounded-lg" />
-            <div className="h-4 w-36 bg-gray-100 rounded-lg" />
-            <div className="h-3 w-28 bg-gray-100 rounded-lg" />
-          </div>
-        </div>
-        <div className="h-12 w-full bg-gray-100 rounded-xl" />
-        <div className="h-12 w-full bg-orange-100 rounded-2xl" />
-      </div>
-    </div>
-  );
-}
-
-async function ContenuFicheArtisan({
+export default async function FicheArtisanPage({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -129,7 +108,7 @@ async function ContenuFicheArtisan({
     : [];
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[80vh]">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[85vh]">
       <Link
         href="/artisans"
         className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-orange-700"
@@ -230,17 +209,5 @@ async function ContenuFicheArtisan({
         avisInitiaux={avisListe}
       />
     </div>
-  );
-}
-
-export default function FicheArtisanPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  return (
-    <Suspense fallback={<SkeletonFicheArtisan />}>
-      <ContenuFicheArtisan params={params} />
-    </Suspense>
   );
 }
