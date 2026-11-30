@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
+import { TrackerVisite } from "@/components/TrackerVisite";
 import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import { Footer } from "@/components/layout/Footer";
 import { BoutonWhatsAppSupport } from "@/components/BoutonWhatsAppSupport";
@@ -42,6 +43,7 @@ export default function RootLayout({
         <BoutonWhatsAppSupport />
               <BoutonInstallerBara />
               <Analytics />
+        <Suspense fallback={null}><TrackerVisite /></Suspense>
       </body>
     </html>
   );

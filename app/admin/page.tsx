@@ -1,3 +1,4 @@
+import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -174,6 +175,7 @@ export default function AdminPage() {
         <h1 className="text-3xl font-extrabold text-gray-900 mt-2">
           Tableau de bord Administrateur
         </h1>
+      <div className="my-6"><StatistiquesVisiteursAdmin couleur="orange" /></div>
       </div>
 
       {/* Compteurs */}
