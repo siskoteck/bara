@@ -13,15 +13,17 @@ export default function IconBara() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #ea580c 0%, #c2410c 100%)",
+          background: "linear-gradient(135deg, #f97316 0%, #c2410c 100%)",
           borderRadius: 40,
-          color: "#ffffff",
-          fontSize: 118,
-          fontWeight: 900,
-          fontFamily: "sans-serif",
         }}
       >
-        B
+        <svg viewBox="0 0 512 512" width="152" height="152">
+          <path d="M196 184 V148 C196 132, 208 120, 224 120 H288 C304 120, 316 132, 316 148 V184" fill="none" stroke="#ffffff" strokeWidth="30" strokeLinecap="round" />
+          <path d="M108 212 C108 192, 124 176, 144 176 H368 C388 176, 404 192, 404 212 V252 H108 Z" fill="#ffffff" />
+          <path d="M116 266 H396 V372 C396 392, 380 408, 360 408 H152 C132 408, 116 392, 116 372 Z" fill="#ffedd5" />
+          <rect x="232" y="232" width="48" height="58" rx="10" fill="#1f2937" />
+          <circle cx="256" cy="264" r="8" fill="#fb923c" />
+        </svg>
       </div>
     ),
     { ...size }
