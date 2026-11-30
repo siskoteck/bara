@@ -112,10 +112,10 @@ export function ArtisanProfilActions({
     <div className="space-y-3">
       {telephone || telephone2 ? (
         connecte ? (
-          <div className="space-y-2.5">
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2">
+          <div className="space-y-2">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2.5">
               {telephone && (
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-[11px] font-bold text-gray-500">
                       Téléphone principal (WhatsApp &amp; Appel)
@@ -124,18 +124,29 @@ export function ArtisanProfilActions({
                       {telephone}
                     </p>
                   </div>
-                  <a
-                    href={`tel:${telephone.replace(/\s+/g, "")}`}
-                    className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
-                    <span>Appeler</span>
-                  </a>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`tel:${telephone.replace(/\s+/g, "")}`}
+                      className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition"
+                    >
+                      <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
+                      <span>Appeler</span>
+                    </a>
+                    <a
+                      href={lienWa}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-xs"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               )}
 
               {telephone2 && (
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-200/80">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gray-200/80">
                   <div>
                     <p className="text-[11px] font-bold text-gray-500">
                       2e numéro de téléphone (Appel direct)
@@ -155,31 +166,18 @@ export function ArtisanProfilActions({
               )}
             </div>
 
-            {telephone && (
-              <>
+            {telephone && lienWa8 && lienWa8 !== lienWa && (
+              <p className="text-[11px] text-gray-500 text-right">
+                WhatsApp ne s&apos;ouvre pas ?{" "}
                 <a
-                  href={lienWa}
+                  href={lienWa8}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition shadow-sm"
+                  className="text-green-700 font-bold underline"
                 >
-                  <MessageCircle className="w-5 h-5" />
-                  <span>Contacter {artisanName} sur WhatsApp</span>
+                  Format 8 chiffres
                 </a>
-                {lienWa8 && lienWa8 !== lienWa && (
-                  <p className="text-[11px] text-gray-500 text-center">
-                    Le lien ne s&apos;ouvre pas ?{" "}
-                    <a
-                      href={lienWa8}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-green-700 font-bold underline"
-                    >
-                      Essayer le format WhatsApp 8 chiffres
-                    </a>
-                  </p>
-                )}
-              </>
+              </p>
             )}
           </div>
         ) : (
