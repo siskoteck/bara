@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
 import type { Metadata } from "next";
@@ -35,7 +36,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >
         <Header />
-        <ScrollTopOnNavigate />
+        <Suspense fallback={null}><ScrollTopOnNavigate /></Suspense>
         <main className="flex-1 min-h-screen">{children}</main>
         <Footer />
         <BoutonWhatsAppSupport />
