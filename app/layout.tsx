@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
+import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import { Footer } from "@/components/layout/Footer";
 import { BoutonWhatsAppSupport } from "@/components/BoutonWhatsAppSupport";
 
@@ -34,7 +35,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >
         <Header />
-        <main className="flex-1">{children}</main>
+        <ScrollTopOnNavigate />
+        <main className="flex-1 min-h-screen">{children}</main>
         <Footer />
         <BoutonWhatsAppSupport />
               <BoutonInstallerBara />
