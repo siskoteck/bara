@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MessageCircle, Share2, Lock, ThumbsUp } from "lucide-react";
+import { MessageCircle, Share2, Lock, ThumbsUp, PhoneCall } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { genererLienWhatsApp } from "@/lib/whatsapp";
 
@@ -13,6 +13,7 @@ export function ArtisanProfilActions({
   artisanMetier,
   artisanCommune,
   telephone,
+  telephone2,
   recommandationsInitiales = 0,
 }: {
   artisanId: string;
@@ -21,6 +22,7 @@ export function ArtisanProfilActions({
   artisanMetier: string;
   artisanCommune: string;
   telephone: string | null;
+  telephone2?: string | null;
   recommandationsInitiales?: number;
 }) {
   const [userId, setUserId] = useState<string | null>(null);
@@ -100,7 +102,7 @@ export function ArtisanProfilActions({
   const urlFiche =
     typeof window !== "undefined"
       ? window.location.href
-      : `https://vercel.app{artisanId}`;
+      : `https://` + `bara-six-beta` + `.vercel.app/artisans/${artisanId}`;
 
   const textePartage = `Découvrez ${artisanName} (${artisanMetier} à ${artisanCommune}) sur BARA Abidjan : ${urlFiche}`;
   const lienPartageWa =
@@ -108,30 +110,76 @@ export function ArtisanProfilActions({
 
   return (
     <div className="space-y-3">
-      {telephone ? (
+      {telephone || telephone2 ? (
         connecte ? (
-          <div className="space-y-2">
-            <a
-              href={lienWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition shadow-sm"
-            >
-              <MessageCircle className="w-5 h-5" />
-              <span>Contacter {artisanName} sur WhatsApp</span>
-            </a>
-            {lienWa8 && lienWa8 !== lienWa && (
-              <p className="text-[11px] text-gray-500 text-center">
-                Le lien ne s&apos;ouvre pas ?{" "}
+          <div className="space-y-2.5">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2">
+              {telephone && (
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-bold text-gray-500">
+                      Téléphone principal (WhatsApp &amp; Appel)
+                    </p>
+                    <p className="text-sm sm:text-base font-black text-gray-900 tracking-wide">
+                      {telephone}
+                    </p>
+                  </div>
+                  <a
+                    href={`tel:${telephone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
+                    <span>Appeler</span>
+                  </a>
+                </div>
+              )}
+
+              {telephone2 && (
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-200/80">
+                  <div>
+                    <p className="text-[11px] font-bold text-gray-500">
+                      2e numéro de téléphone (Appel direct)
+                    </p>
+                    <p className="text-sm sm:text-base font-black text-gray-900 tracking-wide">
+                      {telephone2}
+                    </p>
+                  </div>
+                  <a
+                    href={`tel:${telephone2.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
+                    <span>Appeler</span>
+                  </a>
+                </div>
+              )}
+            </div>
+
+            {telephone && (
+              <>
                 <a
-                  href={lienWa8}
+                  href={lienWa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-green-700 font-bold underline"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition shadow-sm"
                 >
-                  Essayer le format WhatsApp 8 chiffres
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Contacter {artisanName} sur WhatsApp</span>
                 </a>
-              </p>
+                {lienWa8 && lienWa8 !== lienWa && (
+                  <p className="text-[11px] text-gray-500 text-center">
+                    Le lien ne s&apos;ouvre pas ?{" "}
+                    <a
+                      href={lienWa8}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-green-700 font-bold underline"
+                    >
+                      Essayer le format WhatsApp 8 chiffres
+                    </a>
+                  </p>
+                )}
+              </>
             )}
           </div>
         ) : (
@@ -140,7 +188,7 @@ export function ArtisanProfilActions({
             className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition shadow-sm"
           >
             <Lock className="w-4 h-4" />
-            <span>Connectez-vous pour contacter cet artisan sur WhatsApp</span>
+            <span>Connectez-vous pour voir les numéros et contacter cet artisan</span>
           </Link>
         )
       ) : null}

@@ -25,6 +25,7 @@ type Fiche = {
   code_parrainage: string | null;
   description: string | null;
   telephone: string | null;
+  telephone_2: string | null;
   whatsapp_lien: string | null;
   avatar_url: string | null;
   realisations: string[] | null;
@@ -58,7 +59,7 @@ export default function MonProfilPage() {
       const { data: ligne, error: erreur } = await supabase
         .from("artisans")
         .select(
-          "id, name, metier, commune, quartier, disponible, verifie, code_parrainage, description, telephone, whatsapp_lien, avatar_url, realisations"
+          "id, name, metier, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
         )
         .eq("user_id", user.id)
         .maybeSingle();
@@ -106,7 +107,7 @@ export default function MonProfilPage() {
         },
       ])
       .select(
-        "id, name, metier, commune, quartier, disponible, verifie, code_parrainage, description, telephone, whatsapp_lien, avatar_url, realisations"
+        "id, name, metier, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
       )
       .single();
 
@@ -136,6 +137,7 @@ export default function MonProfilPage() {
       disponible,
       description: ((formData.get("description") as string) || "").trim() || null,
       telephone: (formData.get("telephone") as string).trim(),
+      telephone_2: ((formData.get("telephone_2") as string) || "").trim() || null,
       whatsapp_lien: whatsappLienSaisi.trim() || null,
     };
 
@@ -394,6 +396,23 @@ export default function MonProfilPage() {
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="07 00 00 00 00"
             />
+            <p className="text-[11px] text-emerald-700 font-semibold mt-1">
+              * Obligatoire — Ce 1er numéro doit être actif sur WhatsApp.
+            </p>
+            <label htmlFor="telephone_2" className="block text-sm font-medium mt-3 mb-1">
+              2e numéro de téléphone (optionnel)
+            </label>
+            <input
+              id="telephone_2"
+              name="telephone_2"
+              type="tel"
+              defaultValue={fiche.telephone_2 ?? ""}
+              placeholder="Ex: 05 00 00 00 00 ou 01 00 00 00 00"
+              className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm"
+            />
+            <p className="text-[11px] text-gray-500 mt-1">
+              Optionnel — Pour les appels directs uniquement (pas besoin d&apos;être sur WhatsApp).
+            </p>
           </div>
 
           {/* Champ dédié : Lien issu de la conversion du QR Code WhatsApp */}

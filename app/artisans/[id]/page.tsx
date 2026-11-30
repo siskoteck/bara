@@ -208,6 +208,7 @@ export default async function FicheArtisanPage({
           artisanMetier={artisan.metier}
           artisanCommune={artisan.commune || "Abidjan"}
           telephone={artisan.telephone}
+          telephone2={(artisan as unknown as { telephone_2?: string | null }).telephone_2 ?? null}
         />
       </div>
 
