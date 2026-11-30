@@ -68,7 +68,7 @@ export function AvatarUpload({
       onUpload(nouvelleUrl);
     } catch (err: unknown) {
       console.error("Erreur upload avatar:", err);
-      setErreur((err instanceof Error ? err.message : "Erreur inattendue") || "Erreur lors de l'envoi de la photo.");
+      const msg = typeof err === "object" && err !== null && "message" in err ? String((err as { message: unknown }).message) : "Erreur lors de l'envoi de la photo."; setErreur(msg);
     } finally {
       setUploading(false);
     }
