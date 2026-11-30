@@ -107,8 +107,36 @@ export default async function FicheArtisanPage({
     ? artisan.realisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
     : [];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: artisan.name,
+    description: artisan.description || `${artisan.metier} à ${artisan.commune || "Abidjan"}`,
+    image: artisan.avatar_url || undefined,
+    url: `${SITE_URL}/artisans/${artisan.id}`,
+    telephone: artisan.telephone || undefined,
+    areaServed: {
+      "@type": "City",
+      name: artisan.commune || "Abidjan",
+      addressCountry: "CI",
+    },
+    ...(Number(artisan.avis ?? 0) > 0 && Number(artisan.note ?? 0) > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(artisan.note).toFixed(1),
+            reviewCount: Number(artisan.avis),
+          },
+        }
+      : {}),
+  };
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[85vh]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link
         href="/artisans"
         className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-orange-700"
