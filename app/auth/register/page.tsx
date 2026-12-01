@@ -76,7 +76,16 @@ function FormulaireInscription() {
         email: emailAuth,
         password,
         options: {
-          data: { nom: nom.trim(), telephone: telNettoye, type_compte: typeCompte },
+          data: {
+            nom: nom.trim(),
+            telephone: telNettoye,
+            type_compte: typeCompte,
+            metier: typeCompte === "artisan" ? metier : null,
+            type_vehicule: typeCompte === "artisan" && metier === "Livreur" ? typeVehicule : null,
+            commune: typeCompte === "artisan" ? commune : null,
+            quartier: typeCompte === "artisan" ? quartier.trim() || null : null,
+            parrain_code: typeCompte === "artisan" ? codeParrain.trim().toUpperCase() || null : null,
+          },
         },
       });
       if (signUpError) throw signUpError;

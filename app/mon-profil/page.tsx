@@ -73,12 +73,31 @@ export default function MonProfilPage() {
       }
 
       if (ligne) {
-        const telMeta = typeof user.user_metadata?.telephone === 'string' ? user.user_metadata.telephone : '';
-        setFiche({ ...ligne, telephone: ligne.telephone || telMeta || null });
-        setMetierChoisi(ligne.metier ?? "");
-        setTypeVehiculeChoisi(ligne.type_vehicule ?? "Moto");
-        setCommuneChoisie(ligne.commune ?? "");
-        setQuartierSaisi(ligne.quartier ?? "");
+        const meta = (user.user_metadata || {}) as Record<string, unknown>;
+        const ficheFusionnee = {
+          ...ligne,
+          name: ligne.name || (typeof meta.nom === "string" ? meta.nom : null),
+          metier: ligne.metier || (typeof meta.metier === "string" ? meta.metier : null),
+          type_vehicule: ligne.type_vehicule || (typeof meta.type_vehicule === "string" ? meta.type_vehicule : null),
+          commune: ligne.commune || (typeof meta.commune === "string" ? meta.commune : null),
+          quartier: ligne.quartier || (typeof meta.quartier === "string" ? meta.quartier : null),
+          telephone: ligne.telephone || (typeof meta.telephone === "string" ? meta.telephone : null),
+        };
+        setFiche(ficheFusionnee);
+        if (!ligne.telephone && ficheFusionnee.telephone) {
+          await supabase.from("artisans").update({
+            name: ficheFusionnee.name,
+            metier: ficheFusionnee.metier,
+            type_vehicule: ficheFusionnee.type_vehicule,
+            commune: ficheFusionnee.commune,
+            quartier: ficheFusionnee.quartier,
+            telephone: ficheFusionnee.telephone,
+          }).eq("user_id", user.id);
+        }
+        setMetierChoisi(ficheFusionnee.metier ?? "");
+        setTypeVehiculeChoisi(ficheFusionnee.type_vehicule ?? "Moto");
+        setCommuneChoisie(ficheFusionnee.commune ?? "");
+        setQuartierSaisi(ficheFusionnee.quartier ?? "");
         setWhatsappLienSaisi(ligne.whatsapp_lien ?? "");
         setDisponible(ligne.disponible ?? true);
       }
