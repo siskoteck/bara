@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { AnnuaireArtisansClient } from "@/components/artisans/AnnuaireArtisansClient";
@@ -6,6 +7,7 @@ import type { Artisan } from "@/lib/types";
 
 async function chargerArtisansServeur(): Promise<Artisan[]> {
   "use cache";
+  cacheLife("seconds");
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return [];
