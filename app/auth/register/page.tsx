@@ -19,7 +19,7 @@ function FormulaireInscription() {
   const searchParams = useSearchParams();
 
   const [typeCompte, setTypeCompte] = useState<"client" | "artisan">(
-    searchParams.get("parrain") ? "artisan" : "client"
+    searchParams.get("parrain") || searchParams.get("role") === "artisan" ? "artisan" : "client"
   );
   const [modeIdentifiant, setModeIdentifiant] = useState<"whatsapp" | "email">("whatsapp");
   const [nom, setNom] = useState("");
