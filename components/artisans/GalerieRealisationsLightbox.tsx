@@ -48,12 +48,12 @@ export function GalerieRealisationsLightbox({
   }, [indexOuvert, total]);
 
   function handleTouchStart(e: React.TouchEvent) {
-    touchStartX.current = e.touches?.clientX ?? null;
+    touchStartX.current = e.touches.item(0)?.clientX ?? null;
   }
 
   function handleTouchMove(e: React.TouchEvent) {
     if (touchStartX.current === null) return;
-    const currentX = e.touches?.clientX ?? touchStartX.current;
+    const currentX = e.touches.item(0)?.clientX ?? touchStartX.current;
     setDecalageX(currentX - touchStartX.current);
   }
 
