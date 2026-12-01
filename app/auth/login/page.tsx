@@ -6,9 +6,17 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
+function resoudreIdentifiantBara(saisie: string): string {
+  const val = saisie.trim();
+  if (val.includes("@")) return val.toLowerCase();
+  const chiffres = val.replace(/\D/g, "");
+  const norm = chiffres.startsWith("225") && chiffres.length >= 13 ? chiffres : chiffres.length === 10 ? "225" + chiffres : chiffres;
+  return `${norm}@whatsapp.bara.ci`;
+}
+
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [identifiant, setIdentifiant] = useState("");
   const [password, setPassword] = useState("");
   const [afficherMdp, setAfficherMdp] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -21,13 +29,14 @@ export default function LoginPage() {
     setErreur("");
     setInfoReset("");
 
+    const emailFinal = resoudreIdentifiantBara(identifiant);
     const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
+      email: emailFinal,
       password,
     });
 
     if (error) {
-      setErreur("Email ou mot de passe incorrect.");
+      setErreur("Numéro WhatsApp, e-mail ou mot de passe incorrect.");
       setLoading(false);
       return;
     }
@@ -40,21 +49,19 @@ export default function LoginPage() {
     setErreur("");
     setInfoReset("");
 
-    if (!email.trim()) {
-      setErreur("Saisissez d'abord votre adresse e-mail ci-dessus.");
+    if (!identifiant.trim() || !identifiant.includes("@")) {
+      setErreur("Saisissez votre adresse e-mail ci-dessus (ou contactez le support WhatsApp BARA si vous êtes inscrit uniquement par téléphone).");
       return;
     }
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    const { error } = await supabase.auth.resetPasswordForEmail(identifiant.trim(), {
       redirectTo: `${window.location.origin}/auth/reinitialiser`,
     });
 
     if (error) {
       setErreur(error.message);
     } else {
-      setInfoReset(
-        "Un lien de réinitialisation vient d'être envoyé à votre adresse e-mail."
-      );
+      setInfoReset("Un lien de réinitialisation vient d'être envoyé à votre adresse e-mail.");
     }
   }
 
@@ -64,29 +71,27 @@ export default function LoginPage() {
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Connexion BARA</h1>
           <p className="text-sm text-gray-600 mt-1">
-            Accédez à votre espace client ou artisan à Abidjan.
+            Connectez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
           </p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">
-              Adresse e-mail
+              Numéro WhatsApp ou Adresse e-mail
             </label>
             <input
-              type="email"
+              type="text"
               required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="vous@exemple.com"
+              value={identifiant}
+              onChange={(e) => setIdentifiant(e.target.value)}
+              placeholder="Ex: 07 00 00 00 00 ou vous@exemple.com"
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">
-              Mot de passe
-            </label>
+            <label className="block text-sm font-medium mb-1">Mot de passe</label>
             <div className="relative">
               <input
                 type={afficherMdp ? "text" : "password"}
@@ -98,7 +103,6 @@ export default function LoginPage() {
               />
               <button
                 type="button"
-                aria-label={afficherMdp ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                 onClick={() => setAfficherMdp((v) => !v)}
                 className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800"
               >
@@ -116,17 +120,8 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {erreur && (
-            <div className="text-red-600 text-xs bg-red-50 p-3 rounded-lg">
-              {erreur}
-            </div>
-          )}
-
-          {infoReset && (
-            <div className="text-green-700 text-xs bg-green-50 p-3 rounded-lg font-medium">
-              ✅ {infoReset}
-            </div>
-          )}
+          {erreur && <div className="text-red-600 text-xs bg-red-50 p-3 rounded-lg">{erreur}</div>}
+          {infoReset && <div className="text-green-700 text-xs bg-green-50 p-3 rounded-lg font-medium">✅ {infoReset}</div>}
 
           <button
             type="submit"
@@ -139,10 +134,7 @@ export default function LoginPage() {
 
         <p className="text-center text-sm text-gray-600 mt-6">
           Pas encore de compte ?{" "}
-          <Link
-            href="/auth/register"
-            className="text-orange-600 font-semibold hover:underline"
-          >
+          <Link href="/auth/register" className="text-orange-600 font-semibold hover:underline">
             Créer un compte
           </Link>
         </p>

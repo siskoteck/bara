@@ -69,7 +69,8 @@ export default function MonProfilPage() {
       }
 
       if (ligne) {
-        setFiche(ligne);
+        const telMeta = typeof user.user_metadata?.telephone === 'string' ? user.user_metadata.telephone : '';
+        setFiche({ ...ligne, telephone: ligne.telephone || telMeta || null });
         setCommuneChoisie(ligne.commune ?? "");
         setQuartierSaisi(ligne.quartier ?? "");
         setWhatsappLienSaisi(ligne.whatsapp_lien ?? "");
