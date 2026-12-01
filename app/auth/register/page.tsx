@@ -30,8 +30,7 @@ function FormulaireInscription() {
   const [afficherMdp, setAfficherMdp] = useState(false);
   const [afficherConfirmMdp, setAfficherConfirmMdp] = useState(false);
 
-  const [metier,
-            type_vehicule: metier === "Livreur" ? typeVehicule : null, setMetier] = useState<string>(METIERS[0] || "Plombier");
+  const [metier, setMetier] = useState<string>(METIERS[0] || "Plombier");
   const [typeVehicule, setTypeVehicule] = useState<string>("Moto");
   const [commune, setCommune] = useState("Cocody");
   const [quartier, setQuartier] = useState("");
@@ -88,6 +87,7 @@ function FormulaireInscription() {
             user_id: authData.user.id,
             name: nom.trim(),
             metier,
+            type_vehicule: metier === "Livreur" ? typeVehicule : null,
             commune,
             quartier: quartier.trim() || null,
             telephone: telNettoye,
