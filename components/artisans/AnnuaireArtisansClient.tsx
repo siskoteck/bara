@@ -24,13 +24,20 @@ export function AnnuaireArtisansClient({
   const searchParams = useSearchParams();
   const metierUrl = searchParams.get("metier") || "Tous";
   const communeUrl = searchParams.get("commune") || "Toutes";
+  const queryUrl = searchParams.get("q") || "";
 
   const [artisans] = useState<Artisan[]>(artisansInitiaux);
   const [utilisateurConnecte, setUtilisateurConnecte] = useState(false);
   const [filtreMetier, setFiltreMetier] = useState(metierUrl);
   const [filtreCommune, setFiltreCommune] = useState(communeUrl);
-  const [recherche, setRecherche] = useState("");
+  const [recherche, setRecherche] = useState(queryUrl);
   const [uniquementDisponibles, setUniquementDisponibles] = useState(false);
+
+  useEffect(() => {
+    setFiltreMetier(searchParams.get("metier") || "Tous");
+    setFiltreCommune(searchParams.get("commune") || "Toutes");
+    setRecherche(searchParams.get("q") || "");
+  }, [searchParams]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
