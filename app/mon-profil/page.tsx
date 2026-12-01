@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { construireLienWhatsAppArtisan } from "@/lib/whatsapp";
 import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
 import { AvatarUpload } from "@/components/AvatarUpload";
+import { MesDemandesRecuesArtisan } from "@/components/artisans/MesDemandesRecuesArtisan";
 import { RealisationsUpload } from "@/components/RealisationsUpload";
 import { CarteVisiteArtisan } from "@/components/CarteVisiteArtisan";
 import { GenerateurDevisPDF } from "@/components/GenerateurDevisPDF";
@@ -254,6 +255,8 @@ export default function MonProfilPage() {
 
         {userId && (
           <div className="space-y-4 mb-6">
+            {userId && <MesDemandesRecuesArtisan userId={userId} />}
+
             <AvatarUpload
               userId={userId}
               nom={fiche.name ?? "Artisan"}

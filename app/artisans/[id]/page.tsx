@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { MapPin, ArrowLeft, Camera } from "lucide-react";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import { ArtisanProfilActions } from "@/components/artisans/ArtisanProfilActions";
+import { EnvoyerDemandeArtisan } from "@/components/artisans/EnvoyerDemandeArtisan";
 import { SectionAvisArtisan } from "@/components/artisans/SectionAvisArtisan";
 import type { ArtisanRow, AvisRow } from "@/types/database";
 
@@ -199,6 +200,15 @@ export default async function FicheArtisanPage({
             {artisan.description}
           </p>
         )}
+
+        <EnvoyerDemandeArtisan
+          artisanId={artisan.id}
+          artisanUserId={artisan.user_id}
+          artisanName={artisan.name}
+          artisanMetier={artisan.metier}
+          artisanCommune={artisan.commune || "Abidjan"}
+          telephoneArtisan={artisan.telephone}
+        />
 
         <ArtisanProfilActions
           artisanId={artisan.id}
