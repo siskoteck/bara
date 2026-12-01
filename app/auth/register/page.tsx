@@ -121,7 +121,15 @@ function FormulaireInscription() {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Créer un compte BARA</h1>
-          <p className="text-sm text-gray-600 mt-1">
+          <div className="mt-2">
+            <Link
+              href="/qr-inscription"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700 bg-orange-50 hover:bg-orange-100 px-3 py-1 rounded-full transition"
+            >
+              <span>📱 Afficher le QR Code d&apos;inscription rapide</span>
+            </Link>
+          </div>
+          <p className="text-sm text-gray-600 mt-2">
             Inscrivez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
           </p>
         </div>

@@ -3,6 +3,7 @@
 import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
@@ -176,6 +177,14 @@ export default function AdminPage() {
         <h1 className="text-3xl font-extrabold text-gray-900 mt-2">
           Tableau de bord Administrateur
         </h1>
+      <div className="mt-3 mb-4">
+        <Link
+          href="/qr-inscription"
+          className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition"
+        >
+          <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
+        </Link>
+      </div>
       <div className="my-6"><StatistiquesVisiteursAdmin couleur="orange" /></div>
       </div>
 
