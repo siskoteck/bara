@@ -180,6 +180,15 @@ export default async function FicheArtisanPage({
 
             <p className="text-xs sm:text-sm text-gray-600 flex flex-wrap items-center gap-1.5">
               <span className="font-extrabold text-orange-700">{artisan.metier}</span>
+              {artisan.metier === "Livreur" && (artisan as unknown as { type_vehicule?: string | null }).type_vehicule && (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800">
+                  {(artisan as unknown as { type_vehicule?: string }).type_vehicule === "Vélo"
+                    ? "🚲 Vélo"
+                    : (artisan as unknown as { type_vehicule?: string }).type_vehicule === "Moto"
+                    ? "🏍️ Moto"
+                    : "🚗 Véhicule"}
+                </span>
+              )}
               <span className="text-gray-300">•</span>
               <span className="inline-flex items-center gap-1 text-gray-600">
                 <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />

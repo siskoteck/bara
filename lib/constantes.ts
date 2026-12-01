@@ -26,6 +26,7 @@ export const METIERS = [
   "Électricien auto",
   "Tôlier / Peintre auto",
   "Vulcanisateur",
+  "Livreur",
   "Déménagement / Transport",
 
   // Maison, Jardin & Entretien
@@ -191,3 +192,5 @@ export const QUARTIERS_PAR_COMMUNE: Record<string, string[]> = {
     "Wassakara",
   ],
 };
+
+export const MOYENS_LIVRAISON = ["Vélo", "Moto", "Véhicule"] as const;

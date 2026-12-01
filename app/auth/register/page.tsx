@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
+import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE, MOYENS_LIVRAISON } from "@/lib/constantes";
 
 function normaliserNumeroCI(saisie: string): string {
   const chiffres = saisie.replace(/\D/g, "");
@@ -30,7 +30,9 @@ function FormulaireInscription() {
   const [afficherMdp, setAfficherMdp] = useState(false);
   const [afficherConfirmMdp, setAfficherConfirmMdp] = useState(false);
 
-  const [metier, setMetier] = useState<string>(METIERS[0] || "Plombier");
+  const [metier,
+            type_vehicule: metier === "Livreur" ? typeVehicule : null, setMetier] = useState<string>(METIERS[0] || "Plombier");
+  const [typeVehicule, setTypeVehicule] = useState<string>("Moto");
   const [commune, setCommune] = useState("Cocody");
   const [quartier, setQuartier] = useState("");
   const [codeParrain, setCodeParrain] = useState(

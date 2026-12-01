@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { construireLienWhatsAppArtisan } from "@/lib/whatsapp";
-import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
+import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE, MOYENS_LIVRAISON } from "@/lib/constantes";
 import { AvatarUpload } from "@/components/AvatarUpload";
 import { MesDemandesRecuesArtisan } from "@/components/artisans/MesDemandesRecuesArtisan";
 import { RealisationsUpload } from "@/components/RealisationsUpload";
@@ -19,6 +19,7 @@ type Fiche = {
   id: string | number;
   name: string | null;
   metier: string | null;
+  type_vehicule: string | null;
   commune: string | null;
   quartier: string | null;
   disponible: boolean | null;
@@ -36,6 +37,8 @@ export default function MonProfilPage() {
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [fiche, setFiche] = useState<Fiche | null>(null);
+  const [metierChoisi, setMetierChoisi] = useState<string>("");
+  const [typeVehiculeChoisi, setTypeVehiculeChoisi] = useState<string>("Moto");
   const [communeChoisie, setCommuneChoisie] = useState<string>("");
   const [quartierSaisi, setQuartierSaisi] = useState<string>("");
   const [whatsappLienSaisi, setWhatsappLienSaisi] = useState<string>("");
@@ -60,7 +63,7 @@ export default function MonProfilPage() {
       const { data: ligne, error: erreur } = await supabase
         .from("artisans")
         .select(
-          "id, name, metier, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
+          "id, name, metier, type_vehicule, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
         )
         .eq("user_id", user.id)
         .maybeSingle();
@@ -72,6 +75,8 @@ export default function MonProfilPage() {
       if (ligne) {
         const telMeta = typeof user.user_metadata?.telephone === 'string' ? user.user_metadata.telephone : '';
         setFiche({ ...ligne, telephone: ligne.telephone || telMeta || null });
+        setMetierChoisi(ligne.metier ?? "");
+        setTypeVehiculeChoisi(ligne.type_vehicule ?? "Moto");
         setCommuneChoisie(ligne.commune ?? "");
         setQuartierSaisi(ligne.quartier ?? "");
         setWhatsappLienSaisi(ligne.whatsapp_lien ?? "");
@@ -109,7 +114,7 @@ export default function MonProfilPage() {
         },
       ])
       .select(
-        "id, name, metier, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
+        "id, name, metier, type_vehicule, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
       )
       .single();
 
@@ -133,7 +138,8 @@ export default function MonProfilPage() {
     const formData = new FormData(e.currentTarget);
     const miseAJour = {
       name: (formData.get("name") as string).trim(),
-      metier: formData.get("metier") as string,
+      metier: metierChoisi || (formData.get("metier") as string),
+      type_vehicule: (metierChoisi || (formData.get("metier") as string)) === "Livreur" ? typeVehiculeChoisi : null,
       commune: communeChoisie || null,
       quartier: quartierSaisi.trim() || null,
       disponible,
@@ -324,6 +330,8 @@ export default function MonProfilPage() {
             <select
               id="metier"
               name="metier"
+              value={metierChoisi}
+              onChange={(e) => setMetierChoisi(e.target.value)}
               defaultValue={fiche.metier ?? METIERS[0]}
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-white"
             >
@@ -334,6 +342,30 @@ export default function MonProfilPage() {
               ))}
             </select>
           </div>
+
+          {metierChoisi === "Livreur" && (
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                Moyen de livraison *
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {MOYENS_LIVRAISON.map((moyen) => (
+                  <button
+                    key={moyen}
+                    type="button"
+                    onClick={() => setTypeVehiculeChoisi(moyen)}
+                    className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                      typeVehiculeChoisi === moyen
+                        ? "bg-orange-600 text-white border-orange-600"
+                        : "bg-white text-gray-700 border-gray-300 hover:border-orange-400"
+                    }`}
+                  >
+                    {moyen === "Vélo" ? "🚲 Vélo" : moyen === "Moto" ? "🏍️ Moto" : "🚗 Véhicule"}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>

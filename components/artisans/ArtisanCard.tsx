@@ -79,7 +79,16 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
           </div>
 
           <p className="text-xs text-gray-600 mt-0.5 flex items-center gap-1.5 truncate">
-            <span className="font-bold text-orange-700 truncate">{artisan.metier}</span>
+            <span className="font-bold text-orange-700 truncate">{artisan.metier}
+            {artisan.metier === "Livreur" && (artisan as unknown as { type_vehicule?: string | null }).type_vehicule && (
+              <span className="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-50 text-orange-800 border border-orange-200">
+                {(artisan as unknown as { type_vehicule?: string }).type_vehicule === "Vélo"
+                  ? "🚲 Vélo"
+                  : (artisan as unknown as { type_vehicule?: string }).type_vehicule === "Moto"
+                  ? "🏍️ Moto"
+                  : "🚗 Véhicule"}
+              </span>
+            )}</span>
             <span className="text-gray-300">•</span>
             <span className="inline-flex items-center gap-0.5 text-gray-500 truncate">
               <MapPin className="w-3 h-3 shrink-0" />
