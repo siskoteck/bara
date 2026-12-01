@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { METIERS, COMMUNES } from "@/lib/constantes";
 import { ArtisanCard } from "@/components/artisans/ArtisanCard";
@@ -21,6 +21,7 @@ export function AnnuaireArtisansClient({
 }: {
   artisansInitiaux: Artisan[];
 }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const metierUrl = searchParams.get("metier") || "Tous";
   const communeUrl = searchParams.get("commune") || "Toutes";
@@ -69,11 +70,36 @@ export function AnnuaireArtisansClient({
     return matchMetier && matchCommune && matchDispo && matchRecherche;
   });
 
+  function synchroniserUrl(m: string, c: string, q: string) {
+    const params = new URLSearchParams();
+    if (m && m !== "Tous") params.set("metier", m);
+    if (c && c !== "Toutes") params.set("commune", c);
+    if (q.trim()) params.set("q", q.trim());
+    const qs = params.toString();
+    router.replace(qs ? `/artisans?${qs}` : "/artisans", { scroll: false });
+  }
+
+  function annulerFiltreMetier() {
+    setFiltreMetier("Tous");
+    synchroniserUrl("Tous", filtreCommune, recherche);
+  }
+
+  function annulerFiltreCommune() {
+    setFiltreCommune("Toutes");
+    synchroniserUrl(filtreMetier, "Toutes", recherche);
+  }
+
+  function annulerRecherche() {
+    setRecherche("");
+    synchroniserUrl(filtreMetier, filtreCommune, "");
+  }
+
   function reinitialiserFiltres() {
     setFiltreMetier("Tous");
     setFiltreCommune("Toutes");
     setRecherche("");
     setUniquementDisponibles(false);
+    router.replace("/artisans", { scroll: false });
   }
 
   return (
@@ -159,10 +185,63 @@ export function AnnuaireArtisansClient({
               onClick={reinitialiserFiltres}
               className="text-xs font-bold text-orange-600 hover:underline"
             >
-              ✕ Réinitialiser les filtres
+              ✕ Tout effacer
             </button>
           )}
         </div>
+
+        {(filtreMetier !== "Tous" ||
+          filtreCommune !== "Toutes" ||
+          recherche.trim() !== "" ||
+          uniquementDisponibles) && (
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
+            <span className="text-[11px] font-bold text-gray-500">Filtres actifs :</span>
+
+            {filtreMetier !== "Tous" && (
+              <button
+                type="button"
+                onClick={annulerFiltreMetier}
+                className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
+              >
+                <span>Métier : {filtreMetier}</span>
+                <span aria-hidden="true" className="text-orange-600 font-black">×</span>
+              </button>
+            )}
+
+            {filtreCommune !== "Toutes" && (
+              <button
+                type="button"
+                onClick={annulerFiltreCommune}
+                className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
+              >
+                <span>Commune : {filtreCommune}</span>
+                <span aria-hidden="true" className="text-orange-600 font-black">×</span>
+              </button>
+            )}
+
+            {recherche.trim() !== "" && (
+              <button
+                type="button"
+                onClick={annulerRecherche}
+                className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
+              >
+                <span>Recherche : « {recherche.trim()} »</span>
+                <span aria-hidden="true" className="text-orange-600 font-black">×</span>
+              </button>
+            )}
+
+            {uniquementDisponibles && (
+              <button
+                type="button"
+                onClick={() => setUniquementDisponibles(false)}
+                className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full transition"
+              >
+                <span>🟢 Disponibles uniquement</span>
+                <span aria-hidden="true" className="text-emerald-700 font-black">×</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {artisansFiltres.length === 0 ? (
