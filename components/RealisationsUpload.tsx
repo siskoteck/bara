@@ -10,7 +10,11 @@ interface RealisationsUploadProps {
   onChange: (nouvellesPhotos: string[]) => void;
 }
 
-const MAX_PHOTOS = 6;
+const MAX_MEDIAS = 6;
+
+export function estUrlVideo(url: string): boolean {
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url);
+}
 
 export function RealisationsUpload({
   userId,
@@ -20,15 +24,15 @@ export function RealisationsUpload({
   const [uploading, setUploading] = useState(false);
   const [erreur, setErreur] = useState("");
 
-  async function handleAjouterPhotos(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleAjouterMedias(e: React.ChangeEvent<HTMLInputElement>) {
     const fichiers = Array.from(e.target.files || []);
     if (fichiers.length === 0) return;
 
     setErreur("");
 
-    const placesRestantes = MAX_PHOTOS - photosActuelles.length;
+    const placesRestantes = MAX_MEDIAS - photosActuelles.length;
     if (placesRestantes <= 0) {
-      setErreur(`Vous avez atteint la limite de ${MAX_PHOTOS} photos.`);
+      setErreur(`Vous avez atteint la limite de ${MAX_MEDIAS} photos/vidéos.`);
       return;
     }
 
@@ -39,25 +43,44 @@ export function RealisationsUpload({
       const nouvellesUrls: string[] = [];
 
       for (const file of aTraiter) {
-        if (!file.type.startsWith("image/")) continue;
+        const estImage = file.type.startsWith("image/");
+        const estVideo = file.type.startsWith("video/");
 
-        if (file.size > 15 * 1024 * 1024) {
-          setErreur(
-            `La photo "${file.name}" dépasse 15 Mo et a été ignorée.`
-          );
+        if (!estImage && !estVideo) {
+          setErreur(`Format non supporté pour "${file.name}".`);
           continue;
         }
 
-        // Compression automatique à 1200px max
-        const fichierOpti = await compresserImage(file, 1200, 0.8);
+        if (estImage && file.size > 15 * 1024 * 1024) {
+          setErreur(`La photo "${file.name}" dépasse 15 Mo et a été ignorée.`);
+          continue;
+        }
+
+        if (estVideo && file.size > 50 * 1024 * 1024) {
+          setErreur(`La vidéo "${file.name}" dépasse 50 Mo. Filmez une séquence plus courte (15-30 sec).`);
+          continue;
+        }
+
+        let fichierFinal: Blob | File = file;
+        let extension = "jpg";
+        let contentType = "image/jpeg";
+
+        if (estImage) {
+          fichierFinal = await compresserImage(file, 1200, 0.8);
+        } else {
+          const extBrute = (file.name.split(".").pop() || "mp4").toLowerCase();
+          extension = ["mp4", "webm", "mov"].includes(extBrute) ? extBrute : "mp4";
+          contentType = file.type || "video/mp4";
+        }
+
         const chemin = `${userId}/realisation-${Date.now()}-${Math.random()
           .toString(36)
-          .slice(2, 7)}.jpg`;
+          .slice(2, 7)}.${extension}`;
 
         const { error: uploadError } = await supabase.storage
           .from("avatars")
-          .upload(chemin, fichierOpti, {
-            contentType: "image/jpeg",
+          .upload(chemin, fichierFinal, {
+            contentType,
             upsert: false,
           });
 
@@ -82,16 +105,20 @@ export function RealisationsUpload({
 
         onChange(listeFinale);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Erreur upload réalisations:", err);
-      setErreur(err.message || "Erreur lors de l'envoi des photos.");
+      const msg =
+        typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message: unknown }).message)
+          : "Erreur lors de l'envoi des fichiers.";
+      setErreur(msg);
     } finally {
       setUploading(false);
       e.target.value = "";
     }
   }
 
-  async function handleSupprimerPhoto(urlASupprimer: string) {
+  async function handleSupprimerMedia(urlASupprimer: string) {
     const listeMiseAJour = photosActuelles.filter((u) => u !== urlASupprimer);
 
     const { error } = await supabase
@@ -109,21 +136,21 @@ export function RealisationsUpload({
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <p className="font-semibold text-sm text-gray-900">
-            Photos de mes réalisations ({photosActuelles.length}/{MAX_PHOTOS})
+            Photos &amp; Vidéos de mes réalisations ({photosActuelles.length}/{MAX_MEDIAS})
           </p>
           <p className="text-xs text-gray-500">
-            Montrez vos chantiers terminés (jusqu&apos;à 15 Mo par photo).
+            Montrez vos chantiers en photo (15 Mo max) ou courte vidéo MP4/MOV (50 Mo max).
           </p>
         </div>
 
-        {photosActuelles.length < MAX_PHOTOS && (
+        {photosActuelles.length < MAX_MEDIAS && (
           <label className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
-            {uploading ? "Compression et envoi..." : "+ Ajouter des photos"}
+            {uploading ? "Envoi en cours..." : "+ Ajouter photos / vidéos"}
             <input
               type="file"
-              accept="image/*"
+              accept="image/*,video/mp4,video/webm,video/quicktime"
               multiple
-              onChange={handleAjouterPhotos}
+              onChange={handleAjouterMedias}
               disabled={uploading}
               className="hidden"
             />
@@ -137,17 +164,33 @@ export function RealisationsUpload({
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3">
           {photosActuelles.map((url, index) => (
             <div key={url + index} className="relative group aspect-square">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={url}
-                alt={`Réalisation ${index + 1}`}
-                className="w-full h-full object-cover rounded-lg border border-gray-200"
-              />
+              {estUrlVideo(url) ? (
+                <div className="w-full h-full rounded-lg border border-gray-200 bg-gray-900 overflow-hidden relative">
+                  <video
+                    src={url}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover opacity-85"
+                  />
+                  <span className="absolute bottom-1 left-1 bg-black/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                    ▶ Vidéo
+                  </span>
+                </div>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={url}
+                  alt={`Réalisation ${index + 1}`}
+                  className="w-full h-full object-cover rounded-lg border border-gray-200"
+                />
+              )}
+
               <button
                 type="button"
-                onClick={() => handleSupprimerPhoto(url)}
-                title="Supprimer cette photo"
-                className="absolute top-1 right-1 bg-red-600 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center opacity-90 hover:opacity-100"
+                onClick={() => handleSupprimerMedia(url)}
+                title="Supprimer"
+                className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow hover:bg-red-700"
               >
                 ×
               </button>

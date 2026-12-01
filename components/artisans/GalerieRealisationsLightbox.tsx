@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ZoomIn, Play } from "lucide-react";
+
+function estVideo(url: string): boolean {
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url);
+}
 
 export function GalerieRealisationsLightbox({
   photos,
@@ -44,12 +48,12 @@ export function GalerieRealisationsLightbox({
   }, [indexOuvert, total]);
 
   function handleTouchStart(e: React.TouchEvent) {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
+    touchStartX.current = e.touches?.clientX ?? null;
   }
 
   function handleTouchMove(e: React.TouchEvent) {
     if (touchStartX.current === null) return;
-    const currentX = e.touches[0]?.clientX ?? touchStartX.current;
+    const currentX = e.touches?.clientX ?? touchStartX.current;
     setDecalageX(currentX - touchStartX.current);
   }
 
@@ -76,27 +80,47 @@ export function GalerieRealisationsLightbox({
               setDecalageX(0);
               setIndexOuvert(idx);
             }}
-            className="group relative overflow-hidden rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="group relative overflow-hidden rounded-xl border border-gray-200 bg-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={url}
-              alt={`Réalisation ${idx + 1} de ${nomArtisan}`}
-              className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="absolute bottom-2 right-2 bg-black/60 text-white p-1.5 rounded-lg opacity-85 group-hover:opacity-100 transition">
-              <ZoomIn className="w-3.5 h-3.5" />
-            </span>
+            {estVideo(url) ? (
+              <>
+                <video
+                  src={url}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-32 sm:h-40 object-cover opacity-85 transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-11 h-11 rounded-full bg-orange-600/90 text-white flex items-center justify-center shadow-lg">
+                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                  </span>
+                </span>
+                <span className="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">
+                  Vidéo
+                </span>
+              </>
+            ) : (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url}
+                  alt={`Réalisation ${idx + 1} de ${nomArtisan}`}
+                  className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute bottom-2 right-2 bg-black/60 text-white p-1.5 rounded-lg opacity-85 group-hover:opacity-100 transition">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </span>
+              </>
+            )}
           </button>
         ))}
       </div>
-
       {indexOuvert !== null && (
         <div
           className="fixed inset-0 z-50 bg-black/95 flex flex-col justify-between select-none touch-pan-y"
           onClick={() => setIndexOuvert(null)}
         >
-          {/* Barre supérieure */}
           <div
             className="flex items-center justify-between px-4 py-3 text-white"
             onClick={(e) => e.stopPropagation()}
@@ -117,7 +141,6 @@ export function GalerieRealisationsLightbox({
             </button>
           </div>
 
-          {/* Zone image tactile (glissement au doigt sur mobile) */}
           <div
             className="relative flex-1 flex items-center justify-center px-3 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
@@ -129,29 +152,44 @@ export function GalerieRealisationsLightbox({
               <button
                 type="button"
                 onClick={allerPrecedente}
-                aria-label="Photo précédente"
+                aria-label="Média précédent"
                 className="hidden sm:flex absolute left-4 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
             )}
 
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photos[indexOuvert]}
-              alt={`Réalisation ${indexOuvert + 1} de ${nomArtisan}`}
+            <div
               style={{
                 transform: `translateX(${decalageX}px)`,
                 transition: decalageX === 0 ? "transform 0.2s ease-out" : "none",
               }}
-              className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
-            />
+              className="max-h-[75vh] max-w-full flex items-center justify-center"
+            >
+              {estVideo(photos[indexOuvert]) ? (
+                <video
+                  key={photos[indexOuvert]}
+                  src={photos[indexOuvert]}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-h-[75vh] max-w-full rounded-xl shadow-2xl bg-black"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={photos[indexOuvert]}
+                  alt={`Réalisation ${indexOuvert + 1} de ${nomArtisan}`}
+                  className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
+                />
+              )}
+            </div>
 
             {total > 1 && (
               <button
                 type="button"
                 onClick={allerSuivante}
-                aria-label="Photo suivante"
+                aria-label="Média suivant"
                 className="hidden sm:flex absolute right-4 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -159,7 +197,6 @@ export function GalerieRealisationsLightbox({
             )}
           </div>
 
-          {/* Miniatures et indication tactile mobile */}
           <div
             className="px-4 py-3 flex flex-col items-center gap-2"
             onClick={(e) => e.stopPropagation()}
@@ -178,18 +215,24 @@ export function GalerieRealisationsLightbox({
                         setDecalageX(0);
                         setIndexOuvert(idx);
                       }}
-                      className={`w-12 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition ${
+                      className={`w-12 h-12 rounded-lg overflow-hidden border-2 shrink-0 bg-gray-900 relative transition ${
                         idx === indexOuvert
                           ? "border-orange-500 scale-105"
                           : "border-transparent opacity-55 hover:opacity-90"
                       }`}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={thumb}
-                        alt={`Miniature ${idx + 1}`}
-                        className="w-full h-full object-cover"
-                      />
+                      {estVideo(thumb) ? (
+                        <div className="w-full h-full flex items-center justify-center text-white">
+                          <Play className="w-4 h-4 fill-current" />
+                        </div>
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={thumb}
+                          alt={`Miniature ${idx + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
                     </button>
                   ))}
                 </div>
