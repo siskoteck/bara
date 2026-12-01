@@ -94,10 +94,10 @@ export function EnvoyerDemandeArtisan({
           setErreur("");
           setOuvert(true);
         }}
-        className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition shadow-sm"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-50/80 hover:bg-orange-600 text-orange-800 hover:text-white border border-orange-200 hover:border-orange-600 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition"
       >
         <Send className="w-4 h-4" />
-        <span>Envoyer une demande à {artisanName}</span>
+        <span>Demander un devis / intervention</span>
       </button>
 
       {ouvert && (
