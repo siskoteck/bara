@@ -30,7 +30,7 @@ function FormulaireInscription() {
   const [afficherMdp, setAfficherMdp] = useState(false);
   const [afficherConfirmMdp, setAfficherConfirmMdp] = useState(false);
 
-  const [metier, setMetier] = useState<string>(METIERS || "Plombier");
+  const [metier, setMetier] = useState<string>(METIERS[0] || "Plombier");
   const [commune, setCommune] = useState("Cocody");
   const [quartier, setQuartier] = useState("");
   const [codeParrain, setCodeParrain] = useState(
@@ -262,6 +262,7 @@ function FormulaireInscription() {
                   </select>
                 </div>
 
+                <div>
                   <label className="block text-sm font-medium mb-1">Sous-quartier</label>
                   <input
                     type="text"
@@ -279,6 +280,7 @@ function FormulaireInscription() {
                 </div>
               </div>
 
+              <div>
                 <label className="block text-sm font-medium mb-1">Code parrain (optionnel)</label>
                 <input
                   type="text"
