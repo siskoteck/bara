@@ -1,0 +1,203 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+
+export function GalerieRealisationsLightbox({
+  photos,
+  nomArtisan,
+}: {
+  photos: string[];
+  nomArtisan: string;
+}) {
+  const [indexOuvert, setIndexOuvert] = useState<number | null>(null);
+  const [decalageX, setDecalageX] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const total = photos.length;
+
+  function allerPrecedente() {
+    setIndexOuvert((prev) => (prev === null ? null : (prev - 1 + total) % total));
+    setDecalageX(0);
+  }
+
+  function allerSuivante() {
+    setIndexOuvert((prev) => (prev === null ? null : (prev + 1) % total));
+    setDecalageX(0);
+  }
+
+  useEffect(() => {
+    if (indexOuvert === null) return;
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setIndexOuvert(null);
+      if (e.key === "ArrowLeft") allerPrecedente();
+      if (e.key === "ArrowRight") allerSuivante();
+    }
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [indexOuvert, total]);
+
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchMove(e: React.TouchEvent) {
+    if (touchStartX.current === null) return;
+    const currentX = e.touches[0]?.clientX ?? touchStartX.current;
+    setDecalageX(currentX - touchStartX.current);
+  }
+
+  function handleTouchEnd() {
+    if (touchStartX.current === null) return;
+    if (decalageX > 45) {
+      allerPrecedente();
+    } else if (decalageX < -45) {
+      allerSuivante();
+    } else {
+      setDecalageX(0);
+    }
+    touchStartX.current = null;
+  }
+
+  return (
+    <>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {photos.map((url, idx) => (
+          <button
+            key={url + idx}
+            type="button"
+            onClick={() => {
+              setDecalageX(0);
+              setIndexOuvert(idx);
+            }}
+            className="group relative overflow-hidden rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={url}
+              alt={`Réalisation ${idx + 1} de ${nomArtisan}`}
+              className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="absolute bottom-2 right-2 bg-black/60 text-white p-1.5 rounded-lg opacity-85 group-hover:opacity-100 transition">
+              <ZoomIn className="w-3.5 h-3.5" />
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {indexOuvert !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/95 flex flex-col justify-between select-none touch-pan-y"
+          onClick={() => setIndexOuvert(null)}
+        >
+          {/* Barre supérieure */}
+          <div
+            className="flex items-center justify-between px-4 py-3 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="text-xs sm:text-sm font-bold">
+              {nomArtisan} •{" "}
+              <span className="text-orange-400 font-extrabold">
+                {indexOuvert + 1} / {total}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIndexOuvert(null)}
+              aria-label="Fermer la visionneuse"
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Zone image tactile (glissement au doigt sur mobile) */}
+          <div
+            className="relative flex-1 flex items-center justify-center px-3 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
+            {total > 1 && (
+              <button
+                type="button"
+                onClick={allerPrecedente}
+                aria-label="Photo précédente"
+                className="hidden sm:flex absolute left-4 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+            )}
+
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photos[indexOuvert]}
+              alt={`Réalisation ${indexOuvert + 1} de ${nomArtisan}`}
+              style={{
+                transform: `translateX(${decalageX}px)`,
+                transition: decalageX === 0 ? "transform 0.2s ease-out" : "none",
+              }}
+              className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
+            />
+
+            {total > 1 && (
+              <button
+                type="button"
+                onClick={allerSuivante}
+                aria-label="Photo suivante"
+                className="hidden sm:flex absolute right-4 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            )}
+          </div>
+
+          {/* Miniatures et indication tactile mobile */}
+          <div
+            className="px-4 py-3 flex flex-col items-center gap-2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {total > 1 && (
+              <>
+                <p className="text-[11px] text-gray-400 sm:hidden">
+                  👈 Glissez avec le doigt pour faire défiler 👉
+                </p>
+                <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
+                  {photos.map((thumb, idx) => (
+                    <button
+                      key={thumb + idx}
+                      type="button"
+                      onClick={() => {
+                        setDecalageX(0);
+                        setIndexOuvert(idx);
+                      }}
+                      className={`w-12 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition ${
+                        idx === indexOuvert
+                          ? "border-orange-500 scale-105"
+                          : "border-transparent opacity-55 hover:opacity-90"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={thumb}
+                        alt={`Miniature ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

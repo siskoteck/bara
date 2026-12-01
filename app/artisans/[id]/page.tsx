@@ -6,6 +6,7 @@ import { MapPin, ArrowLeft, Camera } from "lucide-react";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import { ArtisanProfilActions } from "@/components/artisans/ArtisanProfilActions";
 import { EnvoyerDemandeArtisan } from "@/components/artisans/EnvoyerDemandeArtisan";
+import { GalerieRealisationsLightbox } from "@/components/artisans/GalerieRealisationsLightbox";
 import { SectionAvisArtisan } from "@/components/artisans/SectionAvisArtisan";
 import type { ArtisanRow, AvisRow } from "@/types/database";
 
@@ -228,17 +229,7 @@ export default async function FicheArtisanPage({
             <Camera className="w-4 h-4 text-orange-700" />
             <span>Réalisations ({realisations.length})</span>
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            {realisations.map((url, idx) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={idx}
-                src={url}
-                alt={`Réalisation ${idx + 1} de ${artisan.name}`}
-                className="w-full h-32 sm:h-40 rounded-xl object-cover border border-gray-200"
-              />
-            ))}
-          </div>
+          <GalerieRealisationsLightbox photos={realisations} nomArtisan={artisan.name} />
         </section>
       )}
 
