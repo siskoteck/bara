@@ -40,6 +40,15 @@ export const METIERS = [
   "Pisciniste / Entretien piscine",
   "Foreur / Puisatier",
 
+
+  // Décoration & Événementiel
+  "Décoratrice / Décorateur d'intérieur",
+  "Décoratrice / Décorateur événementiel (Mariage, Dot, Baptême, Anniversaire)",
+  "Décoratrice ballon & arche (Fêtes, Baby shower)",
+  "Décoratrice florale / Fleuriste événementiel",
+  "Décoratrice de table & réception",
+  "Décoratrice rideaux, voilages & linge de maison",
+
   // Mode, Beauté & Services
   "Couturier / Tailleur",
   "Coiffeur / Coiffeuse",
