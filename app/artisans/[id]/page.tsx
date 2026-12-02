@@ -25,7 +25,7 @@ async function chargerArtisan(id: string): Promise<{
 
   const sb = createClient(url, key);
   const [resArt, resAvis] = await Promise.all([
-    sb.from("artisans").select("*").eq("id", id).maybeSingle(),
+    sb.from("artisans_publics").select("*").eq("id", id).maybeSingle(),
     sb
       .from("avis")
       .select("*")
@@ -228,6 +228,7 @@ export default async function FicheArtisanPage({
           artisanMetier={artisan.metier}
           artisanCommune={artisan.commune || "Abidjan"}
           telephone={artisan.telephone}
+          hasPhone={true}
           telephone2={(artisan as unknown as { telephone_2?: string | null }).telephone_2 ?? null}
         />
       </div>

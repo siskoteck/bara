@@ -10,7 +10,7 @@ async function chargerArtisansUrgence(): Promise<Artisan[]> {
 
   const supabase = createClient(url, key);
   const { data } = await supabase
-    .from("artisans")
+    .from("artisans_publics")
     .select("*")
     .neq("disponible", false)
     .order("verifie", { ascending: false })

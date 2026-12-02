@@ -88,7 +88,7 @@ export default async function ServiceCommunePage({
   if (url && key) {
     const sb = createClient(url, key);
     const { data } = await sb
-      .from("artisans")
+      .from("artisans_publics")
       .select("*")
       .ilike("metier", `%${info.metier.split("/")[0].trim()}%`)
       .order("verifie", { ascending: false })

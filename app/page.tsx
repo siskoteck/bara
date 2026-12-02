@@ -13,7 +13,7 @@ async function chargerStatsReelles(): Promise<StatsReellesBara> {
 
   const supabase = createClient(url, key);
   const [resArtisans, resAvis] = await Promise.all([
-    supabase.from("artisans").select("verifie, realisations"),
+    supabase.from("artisans_publics").select("verifie, realisations"),
     supabase.from("avis").select("id", { count: "exact", head: true }),
   ]);
 

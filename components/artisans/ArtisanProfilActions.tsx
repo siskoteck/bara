@@ -14,6 +14,7 @@ export function ArtisanProfilActions({
   artisanCommune,
   telephone,
   telephone2,
+  hasPhone = true,
   recommandationsInitiales = 0,
 }: {
   artisanId: string;
@@ -23,9 +24,12 @@ export function ArtisanProfilActions({
   artisanCommune: string;
   telephone: string | null;
   telephone2?: string | null;
+  hasPhone?: boolean;
   recommandationsInitiales?: number;
 }) {
   const [userId, setUserId] = useState<string | null>(null);
+  const [telLive, setTelLive] = useState<string | null>(telephone);
+  const [tel2Live, setTel2Live] = useState<string | null>(telephone2 ?? null);
   const [dejaRecommande, setDejaRecommande] = useState(false);
   const [nbReco, setNbReco] = useState(recommandationsInitiales);
   const [chargementReco, setChargementReco] = useState(false);
@@ -40,6 +44,15 @@ export function ArtisanProfilActions({
       setUserId(uid);
 
       if (uid) {
+        const { data: secArt } = await supabase
+          .from("artisans_publics")
+          .select("telephone, telephone_2")
+          .eq("id", artisanId)
+          .maybeSingle();
+        if (actif && secArt) {
+          setTelLive(secArt.telephone ?? telephone);
+          setTel2Live(secArt.telephone_2 ?? telephone2 ?? null);
+        }
         const { data: existant } = await supabase
           .from("recommandations_artisans")
           .select("id")
@@ -92,8 +105,8 @@ export function ArtisanProfilActions({
     setChargementReco(false);
   }
 
-  const lienWa = telephone ? genererLienWhatsApp(telephone, artisanName) : "";
-  const digits = (telephone || "").replace(/\D/g, "");
+  const lienWa = telLive ? genererLienWhatsApp(telLive, artisanName) : "";
+  const digits = (telLive || "").replace(/\D/g, "");
   const lienWa8 =
     digits.length === 10 && digits.startsWith("0")
       ? `https://` + `wa.me/225${digits.slice(2)}`
@@ -110,23 +123,23 @@ export function ArtisanProfilActions({
 
   return (
     <div className="space-y-3">
-      {telephone || telephone2 ? (
+      {telLive || tel2Live || hasPhone ? (
         connecte ? (
           <div className="space-y-2">
             <div className="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2.5">
-              {telephone && (
+              {telLive && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-[11px] font-bold text-gray-500">
                       Téléphone principal (WhatsApp &amp; Appel)
                     </p>
                     <p className="text-sm sm:text-base font-black text-gray-900 tracking-wide">
-                      {telephone}
+                      {telLive}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <a
-                      href={`tel:${telephone.replace(/\s+/g, "")}`}
+                      href={`tel:${telLive.replace(/\s+/g, "")}`}
                       className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition"
                     >
                       <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
@@ -145,18 +158,18 @@ export function ArtisanProfilActions({
                 </div>
               )}
 
-              {telephone2 && (
+              {tel2Live && (
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gray-200/80">
                   <div>
                     <p className="text-[11px] font-bold text-gray-500">
                       2e numéro de téléphone (Appel direct)
                     </p>
                     <p className="text-sm sm:text-base font-black text-gray-900 tracking-wide">
-                      {telephone2}
+                      {tel2Live}
                     </p>
                   </div>
                   <a
-                    href={`tel:${telephone2.replace(/\s+/g, "")}`}
+                    href={`tel:${tel2Live.replace(/\s+/g, "")}`}
                     className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0"
                   >
                     <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
@@ -166,7 +179,7 @@ export function ArtisanProfilActions({
               )}
             </div>
 
-            {telephone && lienWa8 && lienWa8 !== lienWa && (
+            {telLive && lienWa8 && lienWa8 !== lienWa && (
               <p className="text-[11px] text-gray-500 text-right">
                 WhatsApp ne s&apos;ouvre pas ?{" "}
                 <a
