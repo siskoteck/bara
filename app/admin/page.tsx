@@ -4,6 +4,7 @@ import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisit
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
@@ -185,6 +186,7 @@ export default function AdminPage() {
           <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
         </Link>
       </div>
+      <AdminResetPasswordBox accent="orange" />
       <div className="my-6"><StatistiquesVisiteursAdmin couleur="orange" /></div>
       </div>
 

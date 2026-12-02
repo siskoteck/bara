@@ -31,6 +31,8 @@ export function EnvoyerDemandeArtisan({
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState("");
   const [envoye, setEnvoye] = useState(false);
+  const [honeypotSite, setHoneypotSite] = useState("");
+  const [ouvertDepuis, setOuvertDepuis] = useState<number>(0);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -50,6 +52,10 @@ export function EnvoyerDemandeArtisan({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErreur("");
+    if (honeypotSite || (ouvertDepuis && Date.now() - ouvertDepuis < 1500)) {
+      setEnvoye(true);
+      return;
+    }
 
     const chiffres = clientTel.replace(/\D/g, "");
     if (chiffres.length < 8) {
@@ -92,6 +98,7 @@ export function EnvoyerDemandeArtisan({
         onClick={() => {
           setEnvoye(false);
           setErreur("");
+          setOuvertDepuis(Date.now());
           setOuvert(true);
         }}
         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-50/80 hover:bg-orange-600 text-orange-800 hover:text-white border border-orange-200 hover:border-orange-600 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition"
@@ -158,6 +165,7 @@ export function EnvoyerDemandeArtisan({
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3">
+                <input type="text" name="site_web_pro" tabIndex={-1} autoComplete="off" value={honeypotSite} onChange={(e) => setHoneypotSite(e.target.value)} className="hidden" />
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">
                     Votre nom *
