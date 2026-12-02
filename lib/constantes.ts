@@ -43,6 +43,7 @@ export const METIERS = [
   "Jardinier / Paysagiste",
   "Tapissier / Garnisseur",
   "Cordonnier",
+  "Réparateur de montre / Horloger",
   "Blanchisseur / Pressing à domicile",
   "Désinsectisation / Dératisation",
   "Vidange fosse septique / Curage",
