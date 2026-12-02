@@ -11,6 +11,10 @@ export const METIERS = [
   "Étanchéiste",
   "Charpentier / Couvreur",
   "Serrurier / Ferronnier / Soudeur",
+  "Poseur de faux plafonds (PVC, Ba13)",
+  "Poseur de pavés & aménagement extérieur",
+  "Vitrier / Miroiterie",
+  "Installateur bâche à eau / Surpresseur / Château d'eau",
 
   // Froid, Électroménager & Énergie
   "Climatisation / Froid",
@@ -19,6 +23,8 @@ export const METIERS = [
   "Installateur groupe électrogène / Onduleur",
   "Installateur caméras & alarmes (Sécurité)",
   "Antenniste / Installateur TV & Canal+",
+  "Installateur & réparateur portail automatique / motorisation",
+  "Installateur fibre optique / Réseau Wi-Fi & domotique",
 
   // Automobile & Transport
   "Mécanicien auto",
@@ -28,6 +34,9 @@ export const METIERS = [
   "Vulcanisateur",
   "Livreur",
   "Déménagement / Transport",
+  "Chauffeur particulier / VTC / Course privée",
+  "Lavage auto / Moto à domicile",
+  "Dépannage & remorquage auto (Dépanneuse)",
 
   // Maison, Jardin & Entretien
   "Nettoyage / Entretien",
@@ -39,6 +48,9 @@ export const METIERS = [
   "Vidange fosse septique / Curage",
   "Pisciniste / Entretien piscine",
   "Foreur / Puisatier",
+  "Aide-ménagère / Femme de ménage / Gouvernante",
+  "Nounou / Garde d'enfants / Baby-sitter",
+  "Cuisinière à domicile / Préparation de repas",
 
 
   // Décoration & Événementiel
@@ -48,14 +60,25 @@ export const METIERS = [
   "Décoratrice florale / Fleuriste événementiel",
   "Décoratrice de table & réception",
   "Décoratrice rideaux, voilages & linge de maison",
+  "DJ / Sonorisation & Éclairage événementiel",
+  "Location de bâches, chaises, tables & vaisselle",
+  "Maître de cérémonie (MC) / Animateur événementiel",
+  "Hôtesse d'accueil événementiel",
+  "Pâtissier / Cake designer (Gâteaux mariage & anniversaire)",
+  "Barman / Serveur événementiel",
 
   // Mode, Beauté & Services
   "Couturier / Tailleur",
   "Coiffeur / Coiffeuse",
   "Esthéticienne / Maquilleuse",
+  "Barbier / Coiffeur homme à domicile",
+  "Prothésiste ongulaire / Manucure & Pédicure à domicile",
+  "Masseur / Masseuse bien-être à domicile",
   "Photographe / Vidéaste",
   "Traiteur / Pâtissier",
   "Informaticien / Réparateur téléphone & PC",
+  "Répétiteur / Soutien scolaire à domicile",
+  "Coach sportif à domicile",
   "Autre",
 ] as const;
 
