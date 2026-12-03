@@ -1,4 +1,3 @@
-export const revalidate = 60;
 import { BannierePromoOraimo } from "@/components/BannierePromoOraimo";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
