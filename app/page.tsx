@@ -1,3 +1,4 @@
+import { BannierePromoOraimo } from "@/components/BannierePromoOraimo";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import { Wrench } from "lucide-react";
@@ -32,6 +33,7 @@ export default async function HomePage() {
   const stats = await chargerStatsReelles();
   return (
     <div className="bg-gray-50/50">
+      <BannierePromoOraimo />
       <HomeSearchSection stats={stats} />
       <BannierePub emplacement="accueil" />
       <ArtisansRecommandes />
