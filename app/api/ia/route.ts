@@ -56,7 +56,7 @@ function verifierAccesIaBara(request: Request): NextResponse | null {
   const autorise =
     source.startsWith("http://localhost:3000") ||
     source.startsWith("https://bara.ci") ||
-    (source.startsWith("https://bara") && source.includes(".vercel.app"));
+    (source.startsWith("https://vercel.app") || (process.env.NEXT_PUBLIC_SITE_URL && source.startsWith(process.env.NEXT_PUBLIC_SITE_URL)));
 
   if (!autorise) {
     return NextResponse.json({ error: "Origine non autorisée." }, { status: 403 });

@@ -27,7 +27,7 @@ export function CarteVisiteArtisan({
 }: CarteVisiteProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [urlFiche, setUrlFiche] = useState<string>(
-    `https://vercel.app{id}`
+    `${SITE_URL}/artisans/${id}`
   );
   const [telechargementEnCours, setTelechargementEnCours] = useState(false);
 
