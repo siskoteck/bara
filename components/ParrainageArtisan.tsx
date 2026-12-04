@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { construireLienPartageWhatsApp } from "@/lib/whatsappPartage";
+import { declencherPartageWhatsApp } from "@/lib/whatsappPartage";
 
 interface ParrainageProps {
   artisanId: string | number;
@@ -119,7 +119,7 @@ export function ParrainageArtisan({
 
         {/* Boutons d'invitation */}
         <div className="flex flex-wrap gap-3 mt-4">
-          <button type="button" onClick={() => { window.location.href = construireLienPartageWhatsApp(messageWhatsApp); }} className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" onClick={() => declencherPartageWhatsApp("Parrainage BARA Abidjan", messageWhatsApp, lienInvitation)} className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
             <span>💬</span> Inviter un collègue sur WhatsApp
           </button>
 

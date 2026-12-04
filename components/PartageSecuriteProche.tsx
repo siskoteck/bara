@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { construireLienPartageWhatsApp } from "@/lib/whatsappPartage";
+import { declencherPartageWhatsApp } from "@/lib/whatsappPartage";
 
 interface PartageSecuriteProps {
   id: string | number;
@@ -55,7 +55,13 @@ export function PartageSecuriteProche({
     .filter((ligne) => ligne !== null)
     .join("\n");
 
-  const lienWhatsApp = construireLienPartageWhatsApp(messageSecurite);
+  async function handlePartageSecurite() {
+    await declencherPartageWhatsApp(
+      `Sécurité BARA - ${nom} (${metier})`,
+      messageSecurite,
+      urlFiche
+    );
+  }
 
   function copierMessage() {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -79,14 +85,13 @@ export function PartageSecuriteProche({
           </p>
 
           <div className="flex flex-wrap gap-2.5 mt-3.5">
-            <a
-              href={lienWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5"
+            <button
+              type="button"
+              onClick={handlePartageSecurite}
+              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5 cursor-pointer"
             >
               <span>📲</span> Partager à un proche sur WhatsApp
-            </a>
+            </button>
 
             <button
               type="button"
