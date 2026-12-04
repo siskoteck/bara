@@ -1,9 +1,18 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/siteUrl";
-import { METIERS, COMMUNES, slugify } from "@/lib/constantes";
+import { METIERS, COMMUNES } from "@/lib/constantes";
 
 const DATE_REFERENCE = new Date("2026-04-01T00:00:00.000Z");
+
+function slugify(texte: string): string {
+  return texte
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routesStatiques: MetadataRoute.Sitemap = [
