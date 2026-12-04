@@ -140,8 +140,9 @@ export default async function FicheArtisanPage({
     ? `https://whatsapp.com{telWa}&text=${encodeURIComponent(messagePreRempli)}`
     : null;
 
-  const realisations = Array.isArray(artisan.realisations)
-    ? artisan.realisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
+  const rawRealisations: unknown = artisan.realisations;
+  const realisations: string[] = Array.isArray(rawRealisations)
+    ? rawRealisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
     : [];
 
   const jsonLd = {
