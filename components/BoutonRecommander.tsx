@@ -17,6 +17,7 @@ export function BoutonRecommander({
   const [compteur, setCompteur] = useState<number>(compteurInitial || 0);
   const [dejaRecommande, setDejaRecommande] = useState(false);
   const [enCours, setEnCours] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   const cleStockage = `bara_reco_${artisanId}`;
 
