@@ -53,7 +53,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
         <div className="relative shrink-0">
           {artisan.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <Image src={artisan.avatar_url} alt={artisan.name} width={64} height={64} className="w-12 h-12 rounded-xl object-cover border border-gray-200" />
+            <Image unoptimized src={artisan.avatar_url} alt={artisan.name} width={64} height={64} className="w-12 h-12 rounded-xl object-cover border border-gray-200" />
           ) : (
             <div className="w-12 h-12 rounded-xl bg-orange-100 text-orange-700 font-black text-sm flex items-center justify-center border border-orange-200">
               {initiales}
