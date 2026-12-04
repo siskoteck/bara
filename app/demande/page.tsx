@@ -344,7 +344,7 @@ export default function DemandePage() {
           <div>
             <label htmlFor="quartier" className="block text-sm font-medium mb-2">
               Sous-quartier{" "}
-              <span className="text-gray-400 font-normal">(facultatif)</span>
+              <span className="text-gray-600 font-normal">(facultatif)</span>
             </label>
             <input
               id="quartier"

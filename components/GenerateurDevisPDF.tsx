@@ -319,7 +319,7 @@ export function GenerateurDevisPDF({
             <button
               type="button"
               onClick={ajouterLigne}
-              className="text-xs font-semibold text-orange-600 hover:underline"
+              className="text-xs font-semibold text-orange-700 hover:underline"
             >
               + Ajouter une ligne (matériel ou prestation)
             </button>
@@ -342,7 +342,7 @@ export function GenerateurDevisPDF({
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-gray-200">
             <div className="text-base font-extrabold text-gray-900">
               Total :{" "}
-              <span className="text-orange-600">
+              <span className="text-orange-700">
                 {formaterFCFA(totalGeneral)}
               </span>
             </div>

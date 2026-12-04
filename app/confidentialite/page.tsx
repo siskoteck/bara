@@ -11,7 +11,7 @@ export default function ConfidentialitePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 text-gray-800">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-orange-700">
           Protection des données
         </span>
         <h1 className="text-3xl font-black text-gray-900 mt-1">
@@ -55,14 +55,14 @@ export default function ConfidentialitePage() {
           compte à tout moment depuis votre espace{" "}
           <Link
             href="/mon-profil"
-            className="text-orange-600 font-semibold hover:underline"
+            className="text-orange-700 font-semibold hover:underline"
           >
             Mon profil
           </Link>{" "}
           ou en écrivant à{" "}
           <a
             href="mailto:cv2tcv2t@gmail.com"
-            className="text-orange-600 font-semibold hover:underline"
+            className="text-orange-700 font-semibold hover:underline"
           >
             cv2tcv2t@gmail.com
           </a>
@@ -73,7 +73,7 @@ export default function ConfidentialitePage() {
       <div className="flex flex-wrap gap-4 text-sm font-bold">
         <Link
           href="/mentions-legales"
-          className="text-orange-600 hover:underline"
+          className="text-orange-700 hover:underline"
         >
           ← Voir les Mentions légales
         </Link>

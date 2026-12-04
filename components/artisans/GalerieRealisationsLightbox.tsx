@@ -198,7 +198,7 @@ export function GalerieRealisationsLightbox({
           >
             {total > 1 && (
               <>
-                <p className="text-xs text-gray-400 sm:hidden">
+                <p className="text-xs text-gray-600 sm:hidden">
                   👈 Glissez avec le doigt pour faire défiler 👉
                 </p>
                 <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">

@@ -63,7 +63,7 @@ export function FallbackErreurBara({
 }) {
   return (
     <div className="bg-white rounded-3xl border border-orange-200 p-8 sm:p-10 text-center max-w-xl mx-auto my-8 shadow-sm">
-      <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mx-auto mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl mx-auto mb-3">
         ⚠️
       </div>
       <h2 className="text-lg font-black text-gray-900">{titre}</h2>

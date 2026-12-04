@@ -50,7 +50,7 @@ export function BoutonRecommander({
       }
     } catch (err) {
       console.error("Erreur recommandation:", err);
-      alert("Impossible d'enregistrer votre recommandation pour le moment.");
+      setFeedback("Impossible d'enregistrer votre recommandation pour le moment.");
     } finally {
       setEnCours(false);
     }

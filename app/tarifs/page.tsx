@@ -102,7 +102,7 @@ export default function TarifsPage() {
                         <p className="text-sm font-medium text-gray-800">
                           {item.prestation}
                         </p>
-                        <p className="text-xs text-gray-400">{item.unite}</p>
+                        <p className="text-xs text-gray-600">{item.unite}</p>
                       </div>
                       <span className="text-xs sm:text-sm font-bold text-gray-900 bg-gray-100 px-3 py-1 rounded-lg shrink-0">
                         {item.prixMin} – {item.prixMax} F
@@ -121,7 +121,7 @@ export default function TarifsPage() {
                 </Link>
                 <Link
                   href="/demande"
-                  className="text-xs font-bold text-orange-600 hover:underline"
+                  className="text-xs font-bold text-orange-700 hover:underline"
                 >
                   Demander un devis
                 </Link>

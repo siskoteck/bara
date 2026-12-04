@@ -139,7 +139,7 @@ export default function MotDePasseOubliePage() {
                 Votre numéro de téléphone (10 chiffres) *
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
+                <Phone className="w-4 h-4 text-gray-600 absolute left-3.5 top-3.5" />
                 <input id="field-page-1"
                   type="tel"
                   required
@@ -172,7 +172,7 @@ export default function MotDePasseOubliePage() {
                 Code de confirmation reçu (6 chiffres) *
               </label>
               <div className="relative">
-                <ShieldCheck className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
+                <ShieldCheck className="w-4 h-4 text-gray-600 absolute left-3.5 top-3.5" />
                 <input id="field-page-2"
                   type="text"
                   inputMode="numeric"

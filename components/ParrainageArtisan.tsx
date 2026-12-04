@@ -107,7 +107,7 @@ export function ParrainageArtisan({
             </span>
             <span
               className={
-                recompenseDebloquee ? "text-green-600" : "text-orange-600"
+                recompenseDebloquee ? "text-green-600" : "text-orange-700"
               }
             >
               {recompenseDebloquee

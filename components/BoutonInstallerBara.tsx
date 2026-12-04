@@ -34,7 +34,7 @@ export function BoutonInstallerBara() {
     () => false
   );
 
-  useEffect(() => {
+  useEffect(() => { if (typeof navigator !== "undefined" && "serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(() => {}); }
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
@@ -94,7 +94,7 @@ export function BoutonInstallerBara() {
           type="button"
           onClick={fermerBanniere}
           aria-label="Fermer"
-          className="w-6 h-6 rounded-full hover:bg-white/10 text-gray-400 hover:text-white text-xs font-bold flex items-center justify-center shrink-0"
+          className="w-6 h-6 rounded-full hover:bg-white/10 text-gray-600 hover:text-white text-xs font-bold flex items-center justify-center shrink-0"
         >
           ✕
         </button>

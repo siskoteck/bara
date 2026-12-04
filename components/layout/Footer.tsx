@@ -15,7 +15,7 @@ export function Footer() {
                 Abidjan
               </span>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;annuaire des artisans qualifiés et vérifiés à Abidjan.
               Trouvez rapidement un professionnel de confiance près de chez vous.
             </p>
@@ -82,7 +82,7 @@ export function Footer() {
             <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3">
               Assistance & Badge Vérifié
             </h3>
-            <p className="text-xs text-gray-400 leading-relaxed mb-3">
+            <p className="text-xs text-gray-600 leading-relaxed mb-3">
               Une question, un partenariat publicitaire ou une demande de badge
               vérifié ? Écrivez-nous directement sur WhatsApp.
             </p>

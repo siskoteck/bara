@@ -217,7 +217,7 @@ export default async function FicheArtisanPage({
               <span className="font-extrabold text-orange-700">{artisan.metier}</span>
               <span className="text-gray-300">•</span>
               <span className="inline-flex items-center gap-1 text-gray-600">
-                <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-gray-600 shrink-0" />
                 <span>
                   {artisan.commune || "Abidjan"}
                   {artisan.quartier ? ` (${artisan.quartier})` : ""}
@@ -275,7 +275,7 @@ export default async function FicheArtisanPage({
         <h2 className="text-sm sm:text-base font-black text-gray-900">Infos pratiques</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           <div className="flex items-start gap-2.5 bg-gray-50 rounded-xl p-3 border border-gray-100">
-            <MapPin className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+            <MapPin className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
             <div>
               <p className="font-extrabold text-gray-800">Zone d&apos;intervention</p>
               <p className="text-gray-600 mt-0.5">

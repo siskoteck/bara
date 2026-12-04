@@ -171,7 +171,7 @@ export function AnnuaireArtisansClient({
               type="checkbox"
               checked={uniquementDisponibles}
               onChange={(e) => setUniquementDisponibles(e.target.checked)}
-              className="rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+              className="rounded border-gray-300 text-orange-700 focus:ring-orange-500"
             />
             <span>🟢 Afficher uniquement les artisans disponibles maintenant</span>
           </label>
@@ -183,7 +183,7 @@ export function AnnuaireArtisansClient({
             <button
               type="button"
               onClick={reinitialiserFiltres}
-              className="text-xs font-bold text-orange-600 hover:underline"
+              className="text-xs font-bold text-orange-700 hover:underline"
             >
               ✕ Tout effacer
             </button>
@@ -204,7 +204,7 @@ export function AnnuaireArtisansClient({
                 className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
               >
                 <span>Métier : {filtreMetier}</span>
-                <span aria-hidden="true" className="text-orange-600 font-black">×</span>
+                <span aria-hidden="true" className="text-orange-700 font-black">×</span>
               </button>
             )}
 
@@ -215,7 +215,7 @@ export function AnnuaireArtisansClient({
                 className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
               >
                 <span>Commune : {filtreCommune}</span>
-                <span aria-hidden="true" className="text-orange-600 font-black">×</span>
+                <span aria-hidden="true" className="text-orange-700 font-black">×</span>
               </button>
             )}
 
@@ -226,7 +226,7 @@ export function AnnuaireArtisansClient({
                 className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
               >
                 <span>Recherche : « {recherche.trim()} »</span>
-                <span aria-hidden="true" className="text-orange-600 font-black">×</span>
+                <span aria-hidden="true" className="text-orange-700 font-black">×</span>
               </button>
             )}
 

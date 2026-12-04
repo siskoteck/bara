@@ -157,7 +157,7 @@ function FormulaireInscription() {
               <button
                 type="button"
                 onClick={() => setModeIdentifiant((m) => (m === "whatsapp" ? "email" : "whatsapp"))}
-                className="text-xs font-semibold text-orange-600 hover:underline"
+                className="text-xs font-semibold text-orange-700 hover:underline"
               >
                 {modeIdentifiant === "whatsapp" ? "+ Ajouter aussi un e-mail" : "WhatsApp uniquement"}
               </button>
@@ -306,7 +306,7 @@ function FormulaireInscription() {
 
         <p className="text-center text-sm text-gray-600 mt-6">
           Déjà inscrit ?{" "}
-          <Link href="/auth/login" className="text-orange-600 font-semibold hover:underline">
+          <Link href="/auth/login" className="text-orange-700 font-semibold hover:underline">
             Se connecter
           </Link>
         </p>

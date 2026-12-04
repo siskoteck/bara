@@ -66,7 +66,7 @@ export default function ReinitialiserPage() {
             </p>
             <Link
               href="/auth/mot-de-passe-oublie"
-              className="text-orange-600 font-medium hover:underline"
+              className="text-orange-700 font-medium hover:underline"
             >
               Nouvelle demande
             </Link>

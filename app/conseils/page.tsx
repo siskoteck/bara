@@ -62,7 +62,7 @@ export default function ConseilsPage() {
           <button
             type="button"
             onClick={() => setArticleOuvert(null)}
-            className="text-sm font-semibold text-orange-600 hover:underline"
+            className="text-sm font-semibold text-orange-700 hover:underline"
           >
             ← Retour à tous les conseils
           </button>
@@ -72,7 +72,7 @@ export default function ConseilsPage() {
             <span className="bg-orange-50 text-orange-700 text-xs font-bold px-3 py-1 rounded-full">
               {articleOuvert.categorie}
             </span>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-600">
               • Lecture : {articleOuvert.tempsLecture}
             </span>
           </div>
@@ -147,7 +147,7 @@ export default function ConseilsPage() {
                   <span className="inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 text-xs font-bold px-3 py-1 rounded-full">
                     <span>{article.icone}</span> {article.categorie}
                   </span>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-600">
                     {article.tempsLecture}
                   </span>
                 </div>
@@ -167,7 +167,7 @@ export default function ConseilsPage() {
                     setArticleOuvert(article);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="text-sm font-bold text-orange-600 hover:underline"
+                  className="text-sm font-bold text-orange-700 hover:underline"
                 >
                   Lire le guide complet →
                 </button>

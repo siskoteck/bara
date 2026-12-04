@@ -121,7 +121,7 @@ export default function AuthButtons() {
             <span
               className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
                 pathname.startsWith("/mon-profil")
-                  ? "bg-white text-orange-600"
+                  ? "bg-white text-orange-700"
                   : "bg-emerald-600 text-white"
               }`}
             >

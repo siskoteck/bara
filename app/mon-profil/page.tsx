@@ -413,7 +413,7 @@ export default function MonProfilPage() {
             <div>
               <label htmlFor="quartier" className="block text-sm font-medium mb-1">
                 Sous-quartier{" "}
-                <span className="text-gray-400 font-normal">(suggestion auto)</span>
+                <span className="text-gray-600 font-normal">(suggestion auto)</span>
               </label>
               <input
                 id="quartier"

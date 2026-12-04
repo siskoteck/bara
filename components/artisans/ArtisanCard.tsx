@@ -108,7 +108,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
             </span>
           )}
           {!(artisan.recommandations ?? 0) && (
-            <span className="text-xs font-semibold text-gray-400 hover:text-orange-700">
+            <span className="text-xs font-semibold text-gray-600 hover:text-orange-700">
               Voir la fiche →
             </span>
           )}

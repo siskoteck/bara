@@ -101,7 +101,7 @@ export default function AProposPage() {
           </Link>
           <Link
             href="/auth/register"
-            className="bg-white text-orange-600 border border-orange-300 px-6 py-3 rounded-xl font-semibold hover:bg-orange-50 transition"
+            className="bg-white text-orange-700 border border-orange-300 px-6 py-3 rounded-xl font-semibold hover:bg-orange-50 transition"
           >
             Créer mon profil artisan
           </Link>

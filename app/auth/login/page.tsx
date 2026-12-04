@@ -114,7 +114,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={handleMotDePasseOublie}
-                className="text-xs font-semibold text-orange-600 hover:underline"
+                className="text-xs font-semibold text-orange-700 hover:underline"
               >
                 Mot de passe oublié ?
               </button>
@@ -135,7 +135,7 @@ export default function LoginPage() {
 
         <p className="text-center text-sm text-gray-600 mt-6">
           Pas encore de compte ?{" "}
-          <Link href="/auth/register" className="text-orange-600 font-semibold hover:underline">
+          <Link href="/auth/register" className="text-orange-700 font-semibold hover:underline">
             Créer un compte
           </Link>
         </p>

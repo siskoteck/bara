@@ -208,7 +208,7 @@ export default function AdminPage() {
           <p className="text-xs font-semibold text-gray-500 uppercase">
             Demandes
           </p>
-          <p className="text-3xl font-extrabold text-orange-600 mt-1">
+          <p className="text-3xl font-extrabold text-orange-700 mt-1">
             {demandes.length}
           </p>
         </div>
@@ -315,7 +315,7 @@ export default function AdminPage() {
                       {a.name}
                     </td>
                     <td className="py-3 px-2">
-                      <span className="text-orange-600 font-semibold">
+                      <span className="text-orange-700 font-semibold">
                         {a.metier}
                       </span>{" "}
                       • {a.commune || "Abidjan"}
@@ -399,7 +399,7 @@ export default function AdminPage() {
                   <p className="font-bold text-gray-900">
                     {m.nom} ({m.email})
                   </p>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-600">
                     {new Date(m.created_at).toLocaleDateString("fr-FR")}
                   </span>
                 </div>

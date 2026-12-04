@@ -184,7 +184,7 @@ export function CarteVisiteArtisan({
         <div className="p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-left space-y-2">
             <div className="flex items-center justify-center sm:justify-start gap-2">
-              <span className="font-extrabold text-orange-600 text-sm tracking-tight">
+              <span className="font-extrabold text-orange-700 text-sm tracking-tight">
                 BARA
               </span>
               <span className="text-xs font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded-full">
@@ -200,7 +200,7 @@ export function CarteVisiteArtisan({
             <h3 className="text-xl font-bold text-gray-900">
               {nom || "Artisan BARA"}
             </h3>
-            <p className="text-sm font-semibold text-orange-600">{metier}</p>
+            <p className="text-sm font-semibold text-orange-700">{metier}</p>
             <p className="text-xs text-gray-600">📍 {localisation}</p>
             {telephone && (
               <p className="text-sm font-bold text-gray-800">📞 {telephone}</p>
@@ -214,7 +214,7 @@ export function CarteVisiteArtisan({
                 alt="QR Code profil BARA"
                 className="w-28 h-28 rounded-lg" width={160} height={160} />
             ) : (
-              <div className="w-28 h-28 flex items-center justify-center text-xs text-gray-400">
+              <div className="w-28 h-28 flex items-center justify-center text-xs text-gray-600">
                 Génération...
               </div>
             )}

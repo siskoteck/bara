@@ -79,7 +79,7 @@ export default function CommentCaMarchePage() {
             </Link>
             <Link
               href="/demande"
-              className="flex-1 text-center border border-orange-600 text-orange-600 px-4 py-3 rounded-xl font-semibold hover:bg-orange-50 transition text-sm"
+              className="flex-1 text-center border border-orange-600 text-orange-700 px-4 py-3 rounded-xl font-semibold hover:bg-orange-50 transition text-sm"
             >
               Poster une demande
             </Link>

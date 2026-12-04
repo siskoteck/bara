@@ -179,7 +179,7 @@ export default function MesDemandesPage() {
                         )}
                       </div>
 
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-gray-600">
                         {new Date(demande.created_at).toLocaleDateString("fr-FR")}
                       </span>
                     </div>

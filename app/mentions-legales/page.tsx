@@ -11,7 +11,7 @@ export default function MentionsLegalesPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 text-gray-800">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-orange-700">
           Informations juridiques
         </span>
         <h1 className="text-3xl font-black text-gray-900 mt-1">
@@ -40,7 +40,7 @@ export default function MentionsLegalesPage() {
             <strong>Contact e-mail :</strong>{" "}
             <a
               href="mailto:cv2tcv2t@gmail.com"
-              className="text-orange-600 font-semibold hover:underline"
+              className="text-orange-700 font-semibold hover:underline"
             >
               cv2tcv2t@gmail.com
             </a>
@@ -86,7 +86,7 @@ export default function MentionsLegalesPage() {
       </section>
 
       <div className="flex flex-wrap gap-4 text-sm font-bold">
-        <Link href="/confidentialite" className="text-orange-600 hover:underline">
+        <Link href="/confidentialite" className="text-orange-700 hover:underline">
           Consulter la Politique de confidentialité →
         </Link>
         <Link href="/contact" className="text-gray-600 hover:underline">

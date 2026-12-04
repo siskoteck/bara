@@ -188,7 +188,7 @@ export function AvisArtisanSection({
                   {item.commentaire}
                 </p>
               )}
-              <p className="text-xs text-gray-400 mt-2">
+              <p className="text-xs text-gray-600 mt-2">
                 {new Date(item.created_at).toLocaleDateString("fr-FR", {
                   day: "numeric",
                   month: "long",

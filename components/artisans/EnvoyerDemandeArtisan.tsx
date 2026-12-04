@@ -125,7 +125,7 @@ export function EnvoyerDemandeArtisan({
               <button
                 type="button"
                 onClick={() => setOuvert(false)}
-                className="p-1.5 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100"
+                className="p-1.5 rounded-full text-gray-600 hover:text-gray-700 hover:bg-gray-100"
               >
                 <X className="w-5 h-5" />
               </button>

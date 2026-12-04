@@ -151,7 +151,7 @@ export function ArtisanProfilActions({
                       href={`tel:${telLive.replace(/\s+/g, "")}`}
                       className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition"
                     >
-                      <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
+                      <PhoneCall className="w-3.5 h-3.5 text-orange-700" />
                       <span>Appeler</span>
                     </a>
                     <a
@@ -181,7 +181,7 @@ export function ArtisanProfilActions({
                     href={`tel:${tel2Live.replace(/\s+/g, "")}`}
                     className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-gray-300 text-gray-900 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0"
                   >
-                    <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
+                    <PhoneCall className="w-3.5 h-3.5 text-orange-700" />
                     <span>Appeler</span>
                   </a>
                 </div>
