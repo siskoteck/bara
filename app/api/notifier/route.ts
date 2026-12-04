@@ -60,8 +60,8 @@ export async function POST(request: Request) {
 
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
-      from: "BARA Abidjan <onboarding@resend.dev>",
-      to: ["cv2tcv2t@gmail.com"],
+      from: process.env.RESEND_FROM_EMAIL || "BARA Abidjan <notifications@bara.ci>",
+      to: [process.env.ADMIN_NOTIFICATION_EMAIL || "contact@bara.ci"],
       replyTo: replyToValide,
       subject: sujet,
       text: contenu,

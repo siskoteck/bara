@@ -5,6 +5,7 @@ import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
 import { useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { encoderCheminPriveDemande } from "@/lib/storagePrive";
 import { compresserImage } from "@/lib/compressionImage";
 import { EnregistreurVocal } from "@/components/EnregistreurVocal";
 import Captcha, { CAPTCHA_ACTIF } from "@/components/Captcha";
@@ -62,20 +63,24 @@ export default function DemandePage() {
     const budgetSaisi = ((formData.get("budget") as string) || "").trim() || null;
     const quartierPropre = quartierSaisi.trim() || null;
 
-    // 1. Upload et compression des photos de panne
+    const { data: sessionPrecheck } = await supabase.auth.getSession();
+    const uidPrecheck = sessionPrecheck.session?.user?.id;
+    if (!uidPrecheck) {
+      setError("Connectez-vous à votre compte BARA pour envoyer une demande sécurisée.");
+      setLoading(false);
+      return;
+    }
+
+    // 1. Upload et compression des photos de panne dans le bucket privé
     const urlsPhotos: string[] = [];
     try {
       for (const fichier of fichiersPhotos) {
         const fichierOpti = await compresserImage(fichier, 1200, 0.8);
-        const chemin =
-          "demandes/panne-" +
-          Date.now() +
-          "-" +
-          Math.random().toString(36).slice(2, 7) +
-          ".jpg";
+        const uuidPhoto = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+        const chemin = `${uidPrecheck}/${uuidPhoto}.jpg`;
 
         const { error: uploadError } = await supabase.storage
-          .from("avatars")
+          .from("demandes-privees")
           .upload(chemin, fichierOpti, {
             contentType: "image/jpeg",
             upsert: false,
@@ -83,11 +88,7 @@ export default function DemandePage() {
 
         if (uploadError) throw uploadError;
 
-        const { data: urlData } = supabase.storage
-          .from("avatars")
-          .getPublicUrl(chemin);
-
-        urlsPhotos.push(urlData.publicUrl);
+        urlsPhotos.push(encoderCheminPriveDemande(chemin));
       }
     } catch (uploadErr: unknown) {
       const msg = uploadErr instanceof Error ? uploadErr.message : "Réessayez sans photo.";
@@ -100,29 +101,27 @@ export default function DemandePage() {
     let audioUrlPublic: string | null = null;
     if (fichierAudio) {
       try {
-        const ext = fichierAudio.name.split(".").pop() || "webm";
-        const cheminAudio =
-          "vocaux/note-" +
-          Date.now() +
-          "-" +
-          Math.random().toString(36).slice(2, 7) +
-          "." +
-          ext;
+        const mimesAutorises: Record<string, string> = {
+          "audio/webm": "webm",
+          "audio/ogg": "ogg",
+          "audio/mp4": "m4a",
+          "audio/mpeg": "mp3",
+        };
+        const typeAudio = fichierAudio.type && mimesAutorises[fichierAudio.type] ? fichierAudio.type : "audio/webm";
+        const ext = mimesAutorises[typeAudio];
+        const uuidAudio = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+        const cheminAudio = `${uidPrecheck}/vocal-${uuidAudio}.${ext}`;
 
         const { error: audioUploadError } = await supabase.storage
-          .from("avatars")
+          .from("demandes-privees")
           .upload(cheminAudio, fichierAudio, {
-            contentType: fichierAudio.type || "audio/webm",
+            contentType: typeAudio,
             upsert: false,
           });
 
         if (audioUploadError) throw audioUploadError;
 
-        const { data: audioData } = supabase.storage
-          .from("avatars")
-          .getPublicUrl(cheminAudio);
-
-        audioUrlPublic = audioData.publicUrl;
+        audioUrlPublic = encoderCheminPriveDemande(cheminAudio);
       } catch (audioErr: unknown) {
       const msg = audioErr instanceof Error ? audioErr.message : "Réessayez.";
       setError("Impossible d'envoyer la note vocale : " + msg);

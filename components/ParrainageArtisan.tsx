@@ -50,7 +50,7 @@ export function ParrainageArtisan({
       const { count } = await supabase
         .from("artisans_publics")
         .select("id", { count: "exact", head: true })
-        .eq("parrain_code", codeFinal);
+        .eq("parrain_code", codeFinal).eq("verifie", true);
 
       if (typeof count === "number") {
         setNbFilleuls(count);
