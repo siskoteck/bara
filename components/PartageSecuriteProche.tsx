@@ -54,7 +54,7 @@ export function PartageSecuriteProche({
     .filter((ligne) => ligne !== null)
     .join("\n");
 
-  const lienWhatsApp = `https://whatsapp.com{encodeURIComponent(messageSecurite)}`;
+  const lienWhatsApp = "https://whatsapp.com" + encodeURIComponent(messageSecurite);
 
   function copierMessage() {
     navigator.clipboard.writeText(messageSecurite);
