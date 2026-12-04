@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/dashboard", destination: "/mon-profil", permanent: true },
+      { source: "/dashboard/:path*", destination: "/mon-profil", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

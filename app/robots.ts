@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "/confidentialite",
           "/cgu",
         ],
-        disallow: ["/admin", "/dashboard/", "/mon-profil", "/mes-demandes", "/api/", "/auth/"],
+        disallow: ["/admin", "/mon-profil", "/mes-demandes", "/api/", "/auth/"],
       },
     ],
     sitemap: "https://bara-six-beta.vercel.app/sitemap.xml",
