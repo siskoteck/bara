@@ -28,7 +28,7 @@ export function PartageSecuriteProche({
   const origine =
     typeof window !== "undefined"
       ? window.location.origin
-      : "https://bara-six-beta.vercel.app";
+      : "https://vercel.app";
   const urlFiche = `${origine}/artisans/${id}`;
 
   const localisation = [commune || "Abidjan", quartier]
@@ -54,12 +54,21 @@ export function PartageSecuriteProche({
     .filter((ligne) => ligne !== null)
     .join("\n");
 
-  const lienWhatsApp = "https://whatsapp.com" + encodeURIComponent(messageSecurite);
+  function ouvrirWhatsAppSecurite() {
+    const waUrl = new URL("https://whatsapp.com");
+    waUrl.searchParams.set("text", messageSecurite);
+    const popup = window.open(waUrl.toString(), "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.href = waUrl.toString();
+    }
+  }
 
   function copierMessage() {
-    navigator.clipboard.writeText(messageSecurite);
-    setCopie(true);
-    setTimeout(() => setCopie(false), 2500);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(messageSecurite);
+      setCopie(true);
+      setTimeout(() => setCopie(false), 2500);
+    }
   }
 
   return (
@@ -76,19 +85,18 @@ export function PartageSecuriteProche({
           </p>
 
           <div className="flex flex-wrap gap-2.5 mt-3.5">
-            <a
-              href={lienWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5"
+            <button
+              type="button"
+              onClick={ouvrirWhatsAppSecurite}
+              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5 cursor-pointer"
             >
               <span>📲</span> Partager à un proche sur WhatsApp
-            </a>
+            </button>
 
             <button
               type="button"
               onClick={copierMessage}
-              className="bg-white hover:bg-blue-100/50 text-blue-900 border border-blue-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition"
+              className="bg-white hover:bg-blue-100/50 text-blue-900 border border-blue-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer"
             >
               {copie ? "✅ Infos copiées !" : "📋 Copier les infos"}
             </button>

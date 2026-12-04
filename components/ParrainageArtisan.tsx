@@ -37,7 +37,7 @@ export function ParrainageArtisan({
     lienInvitation,
   ].join("\n");
 
-  const urlWhatsApp = "https://whatsapp.com" + encodeURIComponent(messageWhatsApp);
+  const waPar = new URL("https://whatsapp.com"); waPar.searchParams.set("text", messageWhatsApp); const urlWhatsApp = waPar.toString();
 
   useEffect(() => {
     async function compterFilleuls() {
