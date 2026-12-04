@@ -1,43 +1,43 @@
 import { NextResponse } from "next/server";
 
+const TURNSTILE_VERIFY_URL =
+  "https://cloudflare.com";
+
 export async function POST(request: Request) {
   try {
-    const { token } = (await request.json()) as { token?: string };
     const secret = process.env.TURNSTILE_SECRET_KEY;
-
-    // Si la clé secrète Turnstile n'est pas configurée sur Vercel, ne pas bloquer l'envoi
     if (!secret) {
-      return NextResponse.json({ success: true, mode: "skip" });
+      return NextResponse.json({ success: true, skipped: true });
     }
+
+    const body = await request.json();
+    const token = typeof body?.token === "string" ? body.token.trim() : "";
 
     if (!token) {
       return NextResponse.json(
-        { success: false, error: "Jeton anti-spam manquant." },
+        { success: false, error: "Jeton anti-robot manquant." },
         { status: 400 }
       );
     }
 
-    const res = await fetch(
-      "https://cloudflare.com",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ secret, response: token }),
-      }
-    );
+    const formData = new URLSearchParams();
+    formData.append("secret", secret);
+    formData.append("response", token);
 
-    const data = (await res.json()) as { success?: boolean };
-    if (!data.success) {
-      return NextResponse.json(
-        { success: false, error: "Échec de la vérification anti-spam." },
-        { status: 403 }
-      );
-    }
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    if (ip) formData.append("remoteip", ip);
 
-    return NextResponse.json({ success: true });
+    const res = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData.toString(),
+    });
+
+    const data = await res.json();
+    return NextResponse.json({ success: Boolean(data?.success) });
   } catch {
     return NextResponse.json(
-      { success: false, error: "Erreur lors du contrôle anti-spam." },
+      { success: false, error: "Erreur de vérification Turnstile." },
       { status: 500 }
     );
   }

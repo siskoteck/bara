@@ -12,7 +12,6 @@ export async function POST(request: Request) {
     const origineValide =
       source.startsWith("http://localhost:3000") ||
       source.startsWith("https://bara.ci") ||
-      source.startsWith("https://bara.ci") ||
       (source.startsWith("https://bara") && source.includes(".vercel.app"));
 
     if (!origineValide) {

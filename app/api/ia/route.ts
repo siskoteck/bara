@@ -1,4 +1,4 @@
-﻿import https from "node:https";
+import https from "node:https";
 import { NextResponse } from "next/server";
 
 export const maxDuration = 30;
@@ -46,7 +46,37 @@ function appelerGeminiRapide(
   });
 }
 
+const historiqueIaIP = new Map<string, number[]>();
+
+function verifierAccesIaBara(request: Request): NextResponse | null {
+  const origin = request.headers.get("origin") || "";
+  const referer = request.headers.get("referer") || "";
+  const source = origin || referer;
+
+  const autorise =
+    source.startsWith("http://localhost:3000") ||
+    source.startsWith("https://bara.ci") ||
+    (source.startsWith("https://bara") && source.includes(".vercel.app"));
+
+  if (!autorise) {
+    return NextResponse.json({ error: "Origine non autorisée." }, { status: 403 });
+  }
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
+  const maintenant = Date.now();
+  const recents = (historiqueIaIP.get(ip) || []).filter((t) => maintenant - t < 60 * 1000);
+  if (recents.length >= 12) {
+    return NextResponse.json(
+      { error: "Trop de requêtes IA. Réessayez dans une minute." },
+      { status: 429 }
+    );
+  }
+  historiqueIaIP.set(ip, [...recents, maintenant]);
+  return null;
+}
 export async function POST(req: Request) {
+  const blocage = verifierAccesIaBara(req);
+  if (blocage) return blocage;
   try {
     const apiKey = (process.env.GEMINI_API_KEY || "")
       .replace(/["'\s\r\n]/g, "")
