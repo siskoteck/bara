@@ -7,7 +7,7 @@ import type { Artisan } from "@/lib/types";
 
 async function chargerArtisansServeur(): Promise<Artisan[]> {
   "use cache";
-  cacheLife("seconds");
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return [];
@@ -15,7 +15,7 @@ async function chargerArtisansServeur(): Promise<Artisan[]> {
   const supabase = createClient(url, key);
   const { data } = await supabase
     .from("artisans_publics")
-    .select("*")
+    .select("id, created_at, user_id, name, metier, commune, quartier, disponible, note, avis, recommandations, avatar_url, verifie, description, realisations")
     .order("verifie", { ascending: false })
     .order("created_at", { ascending: false });
 
