@@ -212,7 +212,7 @@ export default function MotDePasseOubliePage() {
             Vous préférez confirmer votre numéro directement sur WhatsApp ?
           </p>
           <a
-            href="https://wa.me"
+            href="https://wa.me/22507249678"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-green-600 text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl transition"

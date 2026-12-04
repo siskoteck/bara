@@ -119,7 +119,7 @@ export function ArtisanProfilActions({
       : `https://` + `bara-six-beta` + `.vercel.app/artisans/${artisanId}`;
 
   const textePartage = `🛡️ Partage de sécurité BARA Abidjan : J'ai contacté ${artisanName} (${artisanMetier} à ${artisanCommune}${telLive ? ` - Tél : ${telLive}` : ""}). Fiche vérifiable ici : ${urlFiche}`;
-  const lienPartageWa = `https://whatsapp.com{encodeURIComponent(textePartage)}`;
+  const lienPartageWa = `https://wa.me{encodeURIComponent(textePartage)}`;
 
   function copierPartageSecurite() {
     if (typeof navigator !== "undefined" && navigator.clipboard) {

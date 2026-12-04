@@ -138,7 +138,7 @@ export default async function FicheArtisanPage({
   if (telWa.length === 10 && telWa.startsWith("0")) telWa = "225" + telWa;
   const messagePreRempli = `Bonjour, je vous contacte via BARA pour un besoin en ${artisan.metier} à ${artisan.commune || "Abidjan"}.`;
   const lienWaDirect = telWa
-    ? `https://whatsapp.com{telWa}&text=${encodeURIComponent(messagePreRempli)}`
+    ? `https://wa.me{telWa}?text=${encodeURIComponent(messagePreRempli)}`
     : null;
 
   const rawRealisations: unknown = artisan.realisations;

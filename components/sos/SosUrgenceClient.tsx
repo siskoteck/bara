@@ -54,7 +54,7 @@ export function SosUrgenceClient({ artisansInitiaux }: { artisansInitiaux: Artis
           Fuite d&apos;eau, coupure électrique, panne de climatisation ou porte bloquée : contactez directement un artisan disponible près de chez vous sur WhatsApp.
             </p>
           </div>
-          <a href="https://wa.me" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-green-600 text-white font-black text-sm sm:text-base px-6 py-4 rounded-2xl shadow-lg transition shrink-0">
+          <a href="https://wa.me/22507249678" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-green-600 text-white font-black text-sm sm:text-base px-6 py-4 rounded-2xl shadow-lg transition shrink-0">
             <MessageCircle className="w-6 h-6" />
             <span>SOS WhatsApp BARA Direct</span>
           </a>
