@@ -104,9 +104,9 @@ export function AvatarUpload({
           JPG, PNG ou WebP jusqu&apos;à 15 Mo (optimisation automatique).
         </p>
 
-        <label className="inline-block mt-3 cursor-pointer bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-semibold px-4 py-2 rounded-lg transition">
+        <label htmlFor="field-avatarupload-1" className="inline-block mt-3 cursor-pointer bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-semibold px-4 py-2 rounded-lg transition">
           {uploading ? "Compression et envoi..." : "📷 Changer ma photo"}
-          <input
+          <input id="field-avatarupload-1"
             type="file"
             accept="image/*"
             onChange={handleFileChange}

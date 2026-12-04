@@ -96,7 +96,7 @@ export function GalerieRealisationsLightbox({
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </span>
                 </span>
-                <span className="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">
+                <span className="absolute bottom-2 left-2 bg-black/70 text-white text-xs font-extrabold px-2 py-0.5 rounded">
                   Vidéo
                 </span>
               </>
@@ -203,7 +203,7 @@ export function GalerieRealisationsLightbox({
           >
             {total > 1 && (
               <>
-                <p className="text-[11px] text-gray-400 sm:hidden">
+                <p className="text-xs text-gray-400 sm:hidden">
                   👈 Glissez avec le doigt pour faire défiler 👉
                 </p>
                 <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">

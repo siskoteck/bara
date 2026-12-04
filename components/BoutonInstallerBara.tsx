@@ -84,7 +84,7 @@ export function BoutonInstallerBara() {
           <button
             type="button"
             onClick={lancerInstallation}
-            className="bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-black px-2.5 py-1 rounded-full transition shrink-0"
+            className="bg-orange-600 hover:bg-orange-500 text-white text-xs font-black px-2.5 py-1 rounded-full transition shrink-0"
           >
             {estIOS ? "Aide" : "Installer"}
           </button>

@@ -239,10 +239,10 @@ export function GenerateurDevisPDF({
           {/* Infos Client */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="field-generateurdevispdf-1" className="block text-xs font-semibold text-gray-700 mb-1">
                 Nom du client
               </label>
-              <input
+              <input id="field-generateurdevispdf-1"
                 type="text"
                 value={nomClient}
                 onChange={(e) => setNomClient(e.target.value)}
@@ -251,10 +251,10 @@ export function GenerateurDevisPDF({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="field-generateurdevispdf-2" className="block text-xs font-semibold text-gray-700 mb-1">
                 Téléphone du client (optionnel)
               </label>
-              <input
+              <input id="field-generateurdevispdf-2"
                 type="tel"
                 value={telephoneClient}
                 onChange={(e) => setTelephoneClient(e.target.value)}
@@ -327,10 +327,10 @@ export function GenerateurDevisPDF({
 
           {/* Garantie / Condition */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label htmlFor="field-generateurdevispdf-3" className="block text-xs font-semibold text-gray-700 mb-1">
               Mention ou garantie (optionnel)
             </label>
-            <input
+            <input id="field-generateurdevispdf-3"
               type="text"
               value={garantie}
               onChange={(e) => setGarantie(e.target.value)}

@@ -130,7 +130,7 @@ export function ArtisanProfilActions({
               {telLive && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-bold text-gray-500">
+                    <p className="text-xs font-bold text-gray-500">
                       Téléphone principal (WhatsApp &amp; Appel)
                     </p>
                     <p className="text-sm sm:text-base font-black text-gray-900 tracking-wide">
@@ -161,7 +161,7 @@ export function ArtisanProfilActions({
               {tel2Live && (
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gray-200/80">
                   <div>
-                    <p className="text-[11px] font-bold text-gray-500">
+                    <p className="text-xs font-bold text-gray-500">
                       2e numéro de téléphone (Appel direct)
                     </p>
                     <p className="text-sm sm:text-base font-black text-gray-900 tracking-wide">
@@ -180,7 +180,7 @@ export function ArtisanProfilActions({
             </div>
 
             {telLive && lienWa8 && lienWa8 !== lienWa && (
-              <p className="text-[11px] text-gray-500 text-right">
+              <p className="text-xs text-gray-500 text-right">
                 WhatsApp ne s&apos;ouvre pas ?{" "}
                 <a
                   href={lienWa8}
@@ -237,7 +237,7 @@ export function ArtisanProfilActions({
           href={lienPartageWa}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-gray-500 hover:text-green-700 hover:bg-gray-50 border border-gray-200 font-semibold text-[11px] py-1.5 px-3 rounded-full transition ml-auto"
+          className="inline-flex items-center gap-1.5 text-gray-500 hover:text-green-700 hover:bg-gray-50 border border-gray-200 font-semibold text-xs py-1.5 px-3 rounded-full transition ml-auto"
         >
           <Share2 className="w-3 h-3" />
           <span>Partager sur WhatsApp</span>

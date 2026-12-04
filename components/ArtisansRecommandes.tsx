@@ -1,3 +1,4 @@
+import Image from "next/image";
 "use client";
 
 import Link from "next/link";
@@ -113,11 +114,7 @@ export function ArtisansRecommandes({ artisansInitiaux = [] }: { artisansInitiau
                   <div className="flex items-center gap-4 mb-4">
                     {artisan.avatar_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={artisan.avatar_url}
-                        alt={artisan.name}
-                        className="w-16 h-16 rounded-full object-cover border-2 border-orange-500 shrink-0"
-                      />
+                      <Image src={artisan.avatar_url} alt={artisan.name} width={64} height={64} className="w-16 h-16 rounded-full object-cover border-2 border-orange-500 shrink-0" />
                     ) : (
                       <div className="w-16 h-16 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-lg font-bold border border-orange-200 shrink-0">
                         {initiales}

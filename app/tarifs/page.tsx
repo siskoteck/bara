@@ -87,7 +87,7 @@ export default function TarifsPage() {
                       {guide.metier}
                     </h2>
                   </div>
-                  <span className="text-[11px] font-semibold bg-orange-50 text-orange-700 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold bg-orange-50 text-orange-700 px-2.5 py-1 rounded-full">
                     Déplacement : {guide.deplacementMoyen}
                   </span>
                 </div>
@@ -102,7 +102,7 @@ export default function TarifsPage() {
                         <p className="text-sm font-medium text-gray-800">
                           {item.prestation}
                         </p>
-                        <p className="text-[11px] text-gray-400">{item.unite}</p>
+                        <p className="text-xs text-gray-400">{item.unite}</p>
                       </div>
                       <span className="text-xs sm:text-sm font-bold text-gray-900 bg-gray-100 px-3 py-1 rounded-lg shrink-0">
                         {item.prixMin} – {item.prixMax} F

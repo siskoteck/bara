@@ -281,9 +281,9 @@ export default function DemandePage() {
               </p>
             </div>
 
-            <label className="cursor-pointer bg-white border border-orange-300 text-orange-700 hover:bg-orange-50 text-xs font-semibold px-4 py-2 rounded-lg transition">
+            <label htmlFor="field-page-1" className="cursor-pointer bg-white border border-orange-300 text-orange-700 hover:bg-orange-50 text-xs font-semibold px-4 py-2 rounded-lg transition">
               + Choisir des photos
-              <input
+              <input id="field-page-1"
                 type="file"
                 accept="image/*"
                 multiple

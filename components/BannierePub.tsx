@@ -48,7 +48,7 @@ export function BannierePub({
   return (
     <div className="max-w-6xl mx-auto px-4 my-8">
       <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white">
-        <span className="absolute top-2 right-2 bg-black/60 text-white text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
+        <span className="absolute top-2 right-2 bg-black/60 text-white text-xs uppercase tracking-wider px-2 py-0.5 rounded">
           Sponsorisé • {banniere.partenaire}
         </span>
 

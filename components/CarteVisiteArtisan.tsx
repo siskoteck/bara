@@ -185,11 +185,11 @@ export function CarteVisiteArtisan({
               <span className="font-extrabold text-orange-600 text-sm tracking-tight">
                 BARA
               </span>
-              <span className="text-[10px] font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold bg-orange-50 text-orange-700 px-2 py-0.5 rounded-full">
                 ABIDJAN
               </span>
               {verifie && (
-                <span className="text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">
                   ✓ Vérifié
                 </span>
               )}
@@ -219,7 +219,7 @@ export function CarteVisiteArtisan({
                 Génération...
               </div>
             )}
-            <span className="text-[10px] font-semibold text-gray-500 mt-1.5">
+            <span className="text-xs font-semibold text-gray-500 mt-1.5">
               Scanner pour voir ma fiche
             </span>
           </div>

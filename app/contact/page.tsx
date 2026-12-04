@@ -139,10 +139,10 @@ export default function ContactBaraPage() {
               />
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
                   Votre nom *
                 </label>
-                <input
+                <input id="field-page-1"
                   type="text"
                   required
                   value={nom}
@@ -154,10 +154,10 @@ export default function ContactBaraPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                     Téléphone / WhatsApp *
                   </label>
-                  <input
+                  <input id="field-page-2"
                     type="tel"
                     required
                     value={telephone}
@@ -168,10 +168,10 @@ export default function ContactBaraPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
                     E-mail (optionnel)
                   </label>
-                  <input
+                  <input id="field-page-3"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -182,10 +182,10 @@ export default function ContactBaraPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
                   Sujet
                 </label>
-                <select
+                <select id="field-page-4"
                   value={sujet}
                   onChange={(e) => setSujet(e.target.value)}
                   className="w-full border border-gray-300 focus:border-orange-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm bg-white"
@@ -199,10 +199,10 @@ export default function ContactBaraPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label htmlFor="field-page-5" className="block text-xs font-bold text-gray-700 mb-1">
                   Votre message *
                 </label>
-                <textarea
+                <textarea id="field-page-5"
                   rows={4}
                   required
                   value={message}

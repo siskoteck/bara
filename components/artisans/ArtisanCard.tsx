@@ -1,3 +1,4 @@
+import Image from "next/image";
 "use client";
 
 import Link from "next/link";
@@ -52,11 +53,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
         <div className="relative shrink-0">
           {artisan.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={artisan.avatar_url}
-              alt={artisan.name}
-              className="w-12 h-12 rounded-xl object-cover border border-gray-200"
-            />
+            <Image src={artisan.avatar_url} alt={artisan.name} width={64} height={64} className="w-12 h-12 rounded-xl object-cover border border-gray-200" />
           ) : (
             <div className="w-12 h-12 rounded-xl bg-orange-100 text-orange-700 font-black text-sm flex items-center justify-center border border-orange-200">
               {initiales}
@@ -81,7 +78,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
           <p className="text-xs text-gray-600 mt-0.5 flex items-center gap-1.5 truncate">
             <span className="font-bold text-orange-700 truncate">{artisan.metier}
             {artisan.metier === "Livreur" && (artisan as unknown as { type_vehicule?: string | null }).type_vehicule && (
-              <span className="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-50 text-orange-800 border border-orange-200">
+              <span className="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-extrabold bg-orange-50 text-orange-800 border border-orange-200">
                 {(artisan as unknown as { type_vehicule?: string }).type_vehicule === "Vélo"
                   ? "🚲 Vélo"
                   : (artisan as unknown as { type_vehicule?: string }).type_vehicule === "Moto"
@@ -111,7 +108,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
             </span>
           )}
           {!(artisan.recommandations ?? 0) && (
-            <span className="text-[11px] font-semibold text-gray-400 hover:text-orange-700">
+            <span className="text-xs font-semibold text-gray-400 hover:text-orange-700">
               Voir la fiche →
             </span>
           )}

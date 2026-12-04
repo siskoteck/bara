@@ -44,8 +44,8 @@ export default function AvisForm({ artisanId, clientId, onSuccess }: AvisFormPro
       <h3 className="font-semibold text-lg">Laisser un avis</h3>
 
       <div>
-        <label className="block text-sm mb-1">Note</label>
-        <select
+        <label htmlFor="field-avisform-1" className="block text-sm mb-1">Note</label>
+        <select id="field-avisform-1"
           value={note}
           onChange={(e) => setNote(Number(e.target.value))}
           className="border rounded-lg px-3 py-2"
@@ -59,8 +59,8 @@ export default function AvisForm({ artisanId, clientId, onSuccess }: AvisFormPro
       </div>
 
       <div>
-        <label className="block text-sm mb-1">Commentaire (optionnel)</label>
-        <textarea
+        <label htmlFor="field-avisform-2" className="block text-sm mb-1">Commentaire (optionnel)</label>
+        <textarea id="field-avisform-2"
           value={commentaire}
           onChange={(e) => setCommentaire(e.target.value)}
           rows={3}

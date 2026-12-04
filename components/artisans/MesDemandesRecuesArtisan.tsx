@@ -83,13 +83,13 @@ export function MesDemandesRecuesArtisan({ userId }: { userId: string }) {
                     <p className="text-sm font-black text-gray-900">
                       {d.client_nom} <span className="text-xs font-semibold text-gray-500">• {d.commune}</span>
                     </p>
-                    <p className="text-[11px] text-gray-400">
+                    <p className="text-xs text-gray-400">
                       {new Date(d.created_at).toLocaleDateString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {d.urgence === "urgente" && (
-                      <span className="bg-red-100 text-red-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                      <span className="bg-red-100 text-red-700 text-xs font-extrabold px-2 py-0.5 rounded-full">
                         🚨 URGENT
                       </span>
                     )}

@@ -112,7 +112,7 @@ export function EnvoyerDemandeArtisan({
           <div className="bg-white rounded-3xl border border-gray-200 max-w-md w-full p-6 shadow-xl space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">
                   Demande directe • Gratuit
                 </span>
                 <h3 className="text-lg font-black text-gray-900 mt-1.5">
@@ -167,10 +167,10 @@ export function EnvoyerDemandeArtisan({
               <form onSubmit={handleSubmit} className="space-y-3">
                 <input type="text" name="site_web_pro" tabIndex={-1} autoComplete="off" value={honeypotSite} onChange={(e) => setHoneypotSite(e.target.value)} className="hidden" />
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-envoyerdemandeartisan-1" className="block text-xs font-bold text-gray-700 mb-1">
                     Votre nom *
                   </label>
-                  <input
+                  <input id="field-envoyerdemandeartisan-1"
                     type="text"
                     required
                     value={clientNom}
@@ -182,10 +182,10 @@ export function EnvoyerDemandeArtisan({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">
+                    <label htmlFor="field-envoyerdemandeartisan-2" className="block text-xs font-bold text-gray-700 mb-1">
                       Votre téléphone / WhatsApp *
                     </label>
-                    <input
+                    <input id="field-envoyerdemandeartisan-2"
                       type="tel"
                       required
                       value={clientTel}
@@ -196,10 +196,10 @@ export function EnvoyerDemandeArtisan({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">
+                    <label htmlFor="field-envoyerdemandeartisan-3" className="block text-xs font-bold text-gray-700 mb-1">
                       Votre commune *
                     </label>
-                    <select
+                    <select id="field-envoyerdemandeartisan-3"
                       value={commune}
                       onChange={(e) => setCommune(e.target.value)}
                       className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white"
@@ -244,10 +244,10 @@ export function EnvoyerDemandeArtisan({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-envoyerdemandeartisan-4" className="block text-xs font-bold text-gray-700 mb-1">
                     Décrivez votre besoin *
                   </label>
-                  <textarea
+                  <textarea id="field-envoyerdemandeartisan-4"
                     required
                     rows={3}
                     value={description}

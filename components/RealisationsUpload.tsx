@@ -144,9 +144,9 @@ export function RealisationsUpload({
         </div>
 
         {photosActuelles.length < MAX_MEDIAS && (
-          <label className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+          <label htmlFor="field-realisationsupload-1" className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
             {uploading ? "Envoi en cours..." : "+ Ajouter photos / vidéos"}
-            <input
+            <input id="field-realisationsupload-1"
               type="file"
               accept="image/*,video/mp4,video/webm,video/quicktime"
               multiple
@@ -173,7 +173,7 @@ export function RealisationsUpload({
                     preload="metadata"
                     className="w-full h-full object-cover opacity-85"
                   />
-                  <span className="absolute bottom-1 left-1 bg-black/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                  <span className="absolute bottom-1 left-1 bg-black/75 text-white text-xs font-bold px-1.5 py-0.5 rounded">
                     ▶ Vidéo
                   </span>
                 </div>

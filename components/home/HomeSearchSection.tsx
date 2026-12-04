@@ -135,7 +135,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
             <Link key={nom} href={`/artisans?metier=${encodeURIComponent(nom)}`} className="group bg-white border border-gray-200 hover:border-orange-500 rounded-2xl p-5 text-center shadow-xs hover:shadow-md transition-all flex flex-col items-center gap-2">
               <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 group-hover:bg-orange-600 group-hover:text-white flex items-center justify-center transition-colors"><Icone className="w-6 h-6" /></div>
               <span className="font-extrabold text-sm text-gray-900 group-hover:text-orange-700 transition-colors">{nom}</span>
-              <span className="text-[11px] text-gray-600 line-clamp-1">{desc}</span>
+              <span className="text-xs text-gray-600 line-clamp-1">{desc}</span>
             </Link>
           ))}
         </div>

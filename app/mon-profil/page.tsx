@@ -316,8 +316,8 @@ export default function MonProfilPage() {
                   : "🟠 Vous apparaissez comme actuellement occupé."}
               </p>
             </div>
-            <label className="inline-flex items-center cursor-pointer shrink-0">
-              <input
+            <label htmlFor="field-page-1" className="inline-flex items-center cursor-pointer shrink-0">
+              <input id="field-page-1"
                 type="checkbox"
                 checked={disponible}
                 onChange={(e) => setDisponible(e.target.checked)}
@@ -451,7 +451,7 @@ export default function MonProfilPage() {
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="07 00 00 00 00"
             />
-            <p className="text-[11px] text-emerald-700 font-semibold mt-1">
+            <p className="text-xs text-emerald-700 font-semibold mt-1">
               * Obligatoire — Ce 1er numéro doit être actif sur WhatsApp.
             </p>
             <label htmlFor="telephone_2" className="block text-sm font-medium mt-3 mb-1">
@@ -465,7 +465,7 @@ export default function MonProfilPage() {
               placeholder="Ex: 05 00 00 00 00 ou 01 00 00 00 00"
               className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm"
             />
-            <p className="text-[11px] text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 mt-1">
               Optionnel — Pour les appels directs uniquement (pas besoin d&apos;être sur WhatsApp).
             </p>
           </div>
@@ -500,7 +500,7 @@ export default function MonProfilPage() {
                 <strong>icône QR Code</strong> (à côté de votre nom) →{" "}
                 <strong>Partager (en haut à droite) → Copier</strong>.
               </p>
-              <p className="text-[11px] text-green-800 italic">
+              <p className="text-xs text-green-800 italic">
                 💡 Sur <strong>WhatsApp Business</strong> : <strong>Paramètres / Réglages → Outils professionnels → Lien court → Copier le lien</strong>.
               </p>
             </div>

@@ -77,7 +77,7 @@ export function SosUrgenceClient({ artisansInitiaux }: { artisansInitiaux: Artis
             <PhoneCall className="w-5 h-5 text-red-600" />
             <span>Numéros d&apos;urgence officiels (Côte d&apos;Ivoire)</span>
           </h2>
-          <span className="text-[11px] font-semibold text-gray-500">Appuyez sur un numéro pour appeler immédiatement</span>
+          <span className="text-xs font-semibold text-gray-500">Appuyez sur un numéro pour appeler immédiatement</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {NUMEROS_URGENCE_OFFICIELS.map(({ service, numero, detail, Icone }) => (
@@ -87,7 +87,7 @@ export function SosUrgenceClient({ artisansInitiaux }: { artisansInitiaux: Artis
                 <span className="text-xl font-black text-red-700">{numero}</span>
               </div>
               <p className="text-xs font-extrabold text-gray-900">{service}</p>
-              <p className="text-[11px] text-gray-600 mt-0.5">{detail}</p>
+              <p className="text-xs text-gray-600 mt-0.5">{detail}</p>
             </a>
           ))}
         </div>

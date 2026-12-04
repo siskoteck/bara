@@ -154,10 +154,10 @@ export function SectionAvisArtisan({
             </div>
 
             <div className="flex-1">
-              <label className="block text-xs font-bold text-gray-600 mb-1">
+              <label htmlFor="field-sectionavisartisan-1" className="block text-xs font-bold text-gray-600 mb-1">
                 Votre nom ou prénom *
               </label>
-              <input
+              <input id="field-sectionavisartisan-1"
                 type="text"
                 required
                 value={auteur}
@@ -169,10 +169,10 @@ export function SectionAvisArtisan({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-600 mb-1">
+            <label htmlFor="field-sectionavisartisan-2" className="block text-xs font-bold text-gray-600 mb-1">
               Votre retour d&apos;expérience *
             </label>
-            <textarea
+            <textarea id="field-sectionavisartisan-2"
               rows={3}
               required
               value={commentaire}
@@ -214,7 +214,7 @@ export function SectionAvisArtisan({
                   <span className="font-extrabold text-sm text-gray-900">
                     {av.auteur || "Client BARA"}
                   </span>
-                  <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
                     Client vérifié
                   </span>
                 </div>

@@ -40,7 +40,7 @@ function HeaderContenu() {
             <span className="text-2xl font-black tracking-tight text-orange-600">
               BARA
             </span>
-            <span className="text-[11px] font-extrabold bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-extrabold bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">
               Abidjan
             </span>
           </Link>
@@ -85,7 +85,7 @@ function HeaderContenu() {
         aria-label="Navigation mobile BARA"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
       >
-        <div className="grid grid-cols-5 items-center text-[11px]">
+        <div className="grid grid-cols-5 items-center text-xs">
           <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
             <span className="text-lg leading-none">🏠</span>
             <span>Accueil</span>
@@ -109,7 +109,7 @@ function HeaderContenu() {
             >
               🚨
             </span>
-            <span className="text-[10px] font-extrabold text-red-600 mt-0.5">
+            <span className="text-xs font-extrabold text-red-600 mt-0.5">
               SOS
             </span>
           </Link>

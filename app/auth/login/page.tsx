@@ -77,10 +77,10 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label htmlFor="field-page-1" className="block text-sm font-medium mb-1">
               Numéro WhatsApp ou Adresse e-mail
             </label>
-            <input
+            <input id="field-page-1"
               type="text"
               required
               value={identifiant}
@@ -91,9 +91,9 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Mot de passe</label>
+            <label htmlFor="field-page-2" className="block text-sm font-medium mb-1">Mot de passe</label>
             <div className="relative">
-              <input
+              <input id="field-page-2"
                 type={afficherMdp ? "text" : "password"}
                 required
                 value={password}

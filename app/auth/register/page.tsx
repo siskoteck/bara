@@ -144,8 +144,8 @@ function FormulaireInscription() {
           <input type="text" name="site_web" tabIndex={-1} autoComplete="off" className="hidden" />
 
           <div>
-            <label className="block text-sm font-medium mb-1">Nom complet *</label>
-            <input
+            <label htmlFor="field-page-1" className="block text-sm font-medium mb-1">Nom complet *</label>
+            <input id="field-page-1"
               type="text"
               required
               value={nom}
@@ -157,7 +157,7 @@ function FormulaireInscription() {
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-sm font-medium">Numéro WhatsApp *</label>
+              <label htmlFor="field-page-2" className="block text-sm font-medium">Numéro WhatsApp *</label>
               <button
                 type="button"
                 onClick={() => setModeIdentifiant((m) => (m === "whatsapp" ? "email" : "whatsapp"))}
@@ -166,7 +166,7 @@ function FormulaireInscription() {
                 {modeIdentifiant === "whatsapp" ? "+ Ajouter aussi un e-mail" : "WhatsApp uniquement"}
               </button>
             </div>
-            <input
+            <input id="field-page-2"
               type="tel"
               required
               value={telephone}
@@ -174,15 +174,15 @@ function FormulaireInscription() {
               placeholder="Ex: 07 00 00 00 00"
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
             />
-            <p className="text-[11px] text-emerald-700 font-semibold mt-1">
+            <p className="text-xs text-emerald-700 font-semibold mt-1">
               Ce numéro remplira automatiquement votre contact WhatsApp sur votre profil.
             </p>
           </div>
 
           {modeIdentifiant === "email" && (
             <div>
-              <label className="block text-sm font-medium mb-1">Adresse e-mail *</label>
-              <input
+              <label htmlFor="field-page-3" className="block text-sm font-medium mb-1">Adresse e-mail *</label>
+              <input id="field-page-3"
                 type="email"
                 required
                 value={email}
@@ -194,9 +194,9 @@ function FormulaireInscription() {
           )}
 
           <div>
-            <label className="block text-sm font-medium mb-1">Mot de passe (6 caractères min.) *</label>
+            <label htmlFor="field-page-4" className="block text-sm font-medium mb-1">Mot de passe (6 caractères min.) *</label>
             <div className="relative">
-              <input
+              <input id="field-page-4"
                 type={afficherMdp ? "text" : "password"}
                 required
                 minLength={6}
@@ -216,9 +216,9 @@ function FormulaireInscription() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Confirmer le mot de passe *</label>
+            <label htmlFor="field-page-5" className="block text-sm font-medium mb-1">Confirmer le mot de passe *</label>
             <div className="relative">
-              <input
+              <input id="field-page-5"
                 type={afficherConfirmMdp ? "text" : "password"}
                 required
                 minLength={6}
@@ -240,8 +240,8 @@ function FormulaireInscription() {
           {typeCompte === "artisan" && (
             <div className="space-y-4 pt-3 border-t border-gray-100">
               <div>
-                <label className="block text-sm font-medium mb-1">Métier principal *</label>
-                <select
+                <label htmlFor="field-page-6" className="block text-sm font-medium mb-1">Métier principal *</label>
+                <select id="field-page-6"
                   value={metier}
                   onChange={(e) => setMetier(e.target.value)}
                   className="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-white"
@@ -254,8 +254,8 @@ function FormulaireInscription() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium mb-1">Commune *</label>
-                  <select
+                  <label htmlFor="field-page-7" className="block text-sm font-medium mb-1">Commune *</label>
+                  <select id="field-page-7"
                     value={commune}
                     onChange={(e) => { setCommune(e.target.value); setQuartier(""); }}
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-white"
@@ -267,8 +267,8 @@ function FormulaireInscription() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1">Sous-quartier</label>
-                  <input
+                  <label htmlFor="field-page-8" className="block text-sm font-medium mb-1">Sous-quartier</label>
+                  <input id="field-page-8"
                     type="text"
                     list="liste-quartiers-register"
                     value={quartier}
@@ -285,8 +285,8 @@ function FormulaireInscription() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1">Code parrain (optionnel)</label>
-                <input
+                <label htmlFor="field-page-9" className="block text-sm font-medium mb-1">Code parrain (optionnel)</label>
+                <input id="field-page-9"
                   type="text"
                   value={codeParrain}
                   onChange={(e) => setCodeParrain(e.target.value.toUpperCase())}

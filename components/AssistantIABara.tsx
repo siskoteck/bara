@@ -76,7 +76,7 @@ export function AssistantIABara() {
               <span className="text-lg">✨</span>
               <div>
                 <p className="text-xs font-extrabold">Assistant IA BARA</p>
-                <p className="text-[10px] text-orange-100">
+                <p className="text-xs text-orange-100">
                   Diagnostic panne &amp; estimation FCFA
                 </p>
               </div>

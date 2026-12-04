@@ -166,8 +166,8 @@ export function AnnuaireArtisansClient({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <label className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700 cursor-pointer">
-            <input
+          <label htmlFor="field-annuaireartisansclient-1" className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700 cursor-pointer">
+            <input id="field-annuaireartisansclient-1"
               type="checkbox"
               checked={uniquementDisponibles}
               onChange={(e) => setUniquementDisponibles(e.target.checked)}
@@ -195,7 +195,7 @@ export function AnnuaireArtisansClient({
           recherche.trim() !== "" ||
           uniquementDisponibles) && (
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
-            <span className="text-[11px] font-bold text-gray-500">Filtres actifs :</span>
+            <span className="text-xs font-bold text-gray-500">Filtres actifs :</span>
 
             {filtreMetier !== "Tous" && (
               <button

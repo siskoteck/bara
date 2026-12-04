@@ -56,10 +56,10 @@ export function ChangerMotDePasse() {
         <form onSubmit={handleChangerMotDePasse} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="field-changermotdepasse-1" className="block text-xs font-semibold text-gray-700 mb-1">
                 Nouveau mot de passe *
               </label>
-              <input
+              <input id="field-changermotdepasse-1"
                 type="password"
                 required
                 minLength={6}
@@ -71,10 +71,10 @@ export function ChangerMotDePasse() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="field-changermotdepasse-2" className="block text-xs font-semibold text-gray-700 mb-1">
                 Confirmer le mot de passe *
               </label>
-              <input
+              <input id="field-changermotdepasse-2"
                 type="password"
                 required
                 minLength={6}

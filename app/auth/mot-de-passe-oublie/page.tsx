@@ -135,12 +135,12 @@ export default function MotDePasseOubliePage() {
         {etape === "saisie" ? (
           <form onSubmit={handleEnvoyerCodeSms} className="space-y-4">
             <div>
-              <label className="block text-xs font-extrabold text-gray-800 mb-1.5">
+              <label htmlFor="field-page-1" className="block text-xs font-extrabold text-gray-800 mb-1.5">
                 Votre numéro de téléphone (10 chiffres) *
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
-                <input
+                <input id="field-page-1"
                   type="tel"
                   required
                   value={telephone}
@@ -168,12 +168,12 @@ export default function MotDePasseOubliePage() {
         ) : (
           <form onSubmit={handleVerifierCode} className="space-y-4">
             <div>
-              <label className="block text-xs font-extrabold text-gray-800 mb-1.5">
+              <label htmlFor="field-page-2" className="block text-xs font-extrabold text-gray-800 mb-1.5">
                 Code de confirmation reçu (6 chiffres) *
               </label>
               <div className="relative">
                 <ShieldCheck className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
-                <input
+                <input id="field-page-2"
                   type="text"
                   inputMode="numeric"
                   maxLength={6}

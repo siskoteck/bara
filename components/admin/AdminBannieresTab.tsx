@@ -190,7 +190,7 @@ export function AdminBannieresTab({ bannieres, setBannieres }: Props) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                      className={`text-xs font-extrabold px-2 py-0.5 rounded-full ${
                         b.actif
                           ? "bg-green-100 text-green-800"
                           : "bg-gray-200 text-gray-700"

@@ -162,17 +162,17 @@ export default function QrInscriptionPage() {
               Génération du QR Code...
             </div>
           )}
-          <p className="text-[11px] font-mono text-gray-500 break-all">
+          <p className="text-xs font-mono text-gray-500 break-all">
             {urlInscription}
           </p>
         </div>
 
         {/* Code parrain optionnel */}
         <div className="text-left">
-          <label className="block text-xs font-bold text-gray-700 mb-1">
+          <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
             Intégrer un code parrain (optionnel)
           </label>
-          <input
+          <input id="field-page-1"
             type="text"
             value={codeParrain}
             onChange={(e) => setCodeParrain(e.target.value.toUpperCase())}
