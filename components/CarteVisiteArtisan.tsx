@@ -1,4 +1,5 @@
 "use client";
+import { SITE_URL } from "@/lib/siteUrl";
 import Image from "next/image";
 
 import { useEffect, useState } from "react";

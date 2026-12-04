@@ -1,4 +1,5 @@
 "use client";
+import { SITE_URL } from "@/lib/siteUrl";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";

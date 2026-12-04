@@ -1,4 +1,5 @@
 "use client";
+import { SITE_URL } from "@/lib/siteUrl";
 
 import { useState } from "react";
 import { declencherPartageWhatsApp } from "@/lib/whatsappPartage";
