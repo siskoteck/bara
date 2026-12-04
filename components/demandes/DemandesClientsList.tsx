@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -168,13 +169,10 @@ export function DemandesClientsList({
                   {Array.isArray(demande.photos) && demande.photos.length > 0 && (
                     <div className="flex gap-2 overflow-x-auto pt-1">
                       {demande.photos.map((url, i) => (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          key={i}
+                                                <Image unoptimized key={i}
                           src={url}
                           alt={`Photo besoin ${i + 1}`}
-                          className="w-20 h-20 rounded-xl object-cover border border-gray-200 shrink-0"
-                        />
+                          className="w-20 h-20 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                       ))}
                     </div>
                   )}

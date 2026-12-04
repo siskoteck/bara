@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -190,12 +191,9 @@ export default async function FicheArtisanPage({
         <div className="flex items-center gap-4">
           <div className="relative shrink-0">
             {artisan.avatar_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={artisan.avatar_url}
+                            <Image unoptimized src={artisan.avatar_url}
                 alt={artisan.name}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-gray-200"
-              />
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-gray-200" width={160} height={160} />
             ) : (
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-orange-100 text-orange-700 font-black text-2xl sm:text-3xl flex items-center justify-center border border-orange-200">
                 {initiales}
@@ -396,14 +394,9 @@ export default async function FicheArtisanPage({
                 className="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-orange-400 hover:bg-orange-50/30 transition"
               >
                 {sim.avatar_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={sim.avatar_url}
+                                    <Image unoptimized src={sim.avatar_url}
                     alt={sim.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-11 h-11 rounded-xl object-cover border border-gray-200 shrink-0"
-                  />
+                    className="w-11 h-11 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-orange-100 text-orange-700 font-black text-sm flex items-center justify-center shrink-0">
                     {(sim.name || "A").slice(0, 2).toUpperCase()}

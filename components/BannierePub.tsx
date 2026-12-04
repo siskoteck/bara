@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -59,12 +60,9 @@ export function BannierePub({
           onClick={enregistrerClic}
           className="block"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={banniere.image_url}
+                    <Image unoptimized src={banniere.image_url}
             alt={`Publicité ${banniere.partenaire}`}
-            className="w-full h-32 sm:h-44 object-cover hover:opacity-95 transition"
-          />
+            className="w-full h-32 sm:h-44 object-cover hover:opacity-95 transition" width={160} height={160} />
         </a>
       </div>
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -86,12 +87,9 @@ export function AvatarUpload({
   return (
     <div className="p-4 rounded-xl border border-gray-200 bg-gray-50 flex flex-col sm:flex-row items-center gap-4">
       {urlActuelle ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={urlActuelle}
+                <Image unoptimized src={urlActuelle}
           alt={nom}
-          className="w-20 h-20 rounded-full object-cover border-2 border-orange-500 shrink-0"
-        />
+          className="w-20 h-20 rounded-full object-cover border-2 border-orange-500 shrink-0" width={160} height={160} />
       ) : (
         <div className="w-20 h-20 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xl font-bold border border-orange-200 shrink-0">
           {initiales}

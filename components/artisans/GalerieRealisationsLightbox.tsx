@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight, ZoomIn, Play } from "lucide-react";
@@ -102,12 +103,9 @@ export function GalerieRealisationsLightbox({
               </>
             ) : (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={url}
+                                <Image unoptimized src={url}
                   alt={`Réalisation ${idx + 1} de ${nomArtisan}`}
-                  className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                  className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105" width={160} height={160} />
                 <span className="absolute bottom-2 right-2 bg-black/60 text-white p-1.5 rounded-lg opacity-85 group-hover:opacity-100 transition">
                   <ZoomIn className="w-3.5 h-3.5" />
                 </span>
@@ -176,12 +174,9 @@ export function GalerieRealisationsLightbox({
                   className="max-h-[75vh] max-w-full rounded-xl shadow-2xl bg-black"
                 />
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={photos[indexOuvert]}
+                                <Image unoptimized src={photos[indexOuvert]}
                   alt={`Réalisation ${indexOuvert + 1} de ${nomArtisan}`}
-                  className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
-                />
+                  className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl" width={160} height={160} />
               )}
             </div>
 
@@ -226,12 +221,9 @@ export function GalerieRealisationsLightbox({
                           <Play className="w-4 h-4 fill-current" />
                         </div>
                       ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={thumb}
+                                                <Image unoptimized src={thumb}
                           alt={`Miniature ${idx + 1}`}
-                          className="w-full h-full object-cover"
-                        />
+                          className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                       )}
                     </button>
                   ))}

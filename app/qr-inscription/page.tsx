@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -63,7 +64,7 @@ export default function QrInscriptionPage() {
       146
     );
 
-    const img = new Image();
+    const img = document.createElement("img");
     img.onload = () => {
       ctx.drawImage(img, 175, 245, 550, 550);
 
@@ -151,12 +152,9 @@ export default function QrInscriptionPage() {
         {/* Visuel QR Code */}
         <div className="flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-orange-200 rounded-2xl p-6 space-y-3">
           {qrDataUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={qrDataUrl}
+                        <Image unoptimized src={qrDataUrl}
               alt="QR Code inscription BARA Abidjan"
-              className="w-60 h-60 sm:w-64 sm:h-64 rounded-xl bg-white p-2 shadow-xs"
-            />
+              className="w-60 h-60 sm:w-64 sm:h-64 rounded-xl bg-white p-2 shadow-xs" width={160} height={160} />
           ) : (
             <div className="w-60 h-60 flex items-center justify-center text-xs text-gray-400">
               Génération du QR Code...

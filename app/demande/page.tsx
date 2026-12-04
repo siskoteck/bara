@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
 import { useState } from "react";
@@ -297,12 +298,9 @@ export default function DemandePage() {
             <div className="flex gap-3 mt-4">
               {apercusPhotos.map((src, idx) => (
                 <div key={src} className="relative w-24 h-24">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
+                                    <Image unoptimized src={src}
                     alt={`Aperçu ${idx + 1}`}
-                    className="w-full h-full object-cover rounded-lg border border-gray-200"
-                  />
+                    className="w-full h-full object-cover rounded-lg border border-gray-200" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   <button
                     type="button"
                     onClick={() => retirerPhoto(idx)}

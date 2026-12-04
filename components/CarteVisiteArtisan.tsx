@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
@@ -131,7 +132,7 @@ export function CarteVisiteArtisan({
       );
 
       // 8. Dessiner le QR Code local sur le canvas
-      const imgQr = new Image();
+      const imgQr = document.createElement("img");
       await new Promise<void>((resolve, reject) => {
         imgQr.onload = () => resolve();
         imgQr.onerror = () => reject(new Error("Erreur image QR"));
@@ -208,12 +209,9 @@ export function CarteVisiteArtisan({
           {/* QR Code local */}
           <div className="flex flex-col items-center bg-gray-50 p-3 rounded-xl border border-gray-200 shrink-0">
             {qrDataUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={qrDataUrl}
+                            <Image unoptimized src={qrDataUrl}
                 alt="QR Code profil BARA"
-                className="w-28 h-28 rounded-lg"
-              />
+                className="w-28 h-28 rounded-lg" width={160} height={160} />
             ) : (
               <div className="w-28 h-28 flex items-center justify-center text-xs text-gray-400">
                 Génération...

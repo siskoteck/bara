@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -212,12 +213,9 @@ export default function MesDemandesPage() {
                             rel="noopener noreferrer"
                             title="Cliquer pour agrandir la photo"
                           >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={photoUrl}
+                                                        <Image unoptimized src={photoUrl}
                               alt={`Photo panne ${idx + 1}`}
-                              className="w-24 h-24 object-cover rounded-xl border border-gray-200 hover:opacity-90 transition"
-                            />
+                              className="w-24 h-24 object-cover rounded-xl border border-gray-200 hover:opacity-90 transition" width={160} height={160} />
                           </a>
                         ))}
                       </div>
@@ -325,12 +323,9 @@ export default function MesDemandesPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={photoUrl}
+                                                    <Image unoptimized src={photoUrl}
                             alt={`Ma photo ${idx + 1}`}
-                            className="w-16 h-16 object-cover rounded-lg border border-gray-200"
-                          />
+                            className="w-16 h-16 object-cover rounded-lg border border-gray-200" width={160} height={160} />
                         </a>
                       ))}
                     </div>

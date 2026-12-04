@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -178,12 +179,9 @@ export function RealisationsUpload({
                   </span>
                 </div>
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={url}
+                                <Image unoptimized src={url}
                   alt={`Réalisation ${index + 1}`}
-                  className="w-full h-full object-cover rounded-lg border border-gray-200"
-                />
+                  className="w-full h-full object-cover rounded-lg border border-gray-200" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
               )}
 
               <button
