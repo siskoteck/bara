@@ -110,6 +110,252 @@ export async function generateMetadata({
     },
   };
 }
+
+export default async function FicheArtisanPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const { artisan, avisListe, similaires } = await chargerArtisan(id);
+
+  if (!artisan) {
+    notFound();
+  }
+
+  const initiales = (artisan.name || "BA")
+    .split(" ")
+    .map((n) => n.at(0) || "")
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  const estDisponible = artisan.disponible !== false;
+  const estNouveau =
+    Date.now() - new Date(artisan.created_at).getTime() < 30 * 24 * 60 * 60 * 1000;
+
+  let telWa = (artisan.telephone || "").replace(/\D/g, "");
+  if (telWa.length === 10 && telWa.startsWith("0")) telWa = "225" + telWa;
+  const messagePreRempli = `Bonjour, je vous contacte via BARA pour un besoin en ${artisan.metier} à ${artisan.commune || "Abidjan"}.`;
+  const lienWaDirect = telWa
+    ? `https://whatsapp.com{telWa}&text=${encodeURIComponent(messagePreRempli)}`
+    : null;
+
+  const realisations = Array.isArray(artisan.realisations)
+    ? artisan.realisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
+    : [];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: artisan.name,
+    description: artisan.description || `${artisan.metier} à ${artisan.commune || "Abidjan"}`,
+    image: artisan.avatar_url || undefined,
+    url: `${SITE_URL}/artisans/${artisan.id}`,
+    telephone: artisan.telephone || undefined,
+    areaServed: {
+      "@type": "City",
+      name: artisan.commune || "Abidjan",
+      addressCountry: "CI",
+    },
+    ...(Number(artisan.avis ?? 0) > 0 && Number(artisan.note ?? 0) > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(artisan.note).toFixed(1),
+            reviewCount: Number(artisan.avis),
+          },
+        }
+      : {}),
+  };
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[85vh]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* 1. Sticky header mobile */}
+      <div className="sticky top-14 z-20 sm:hidden -mx-4 px-4 py-2.5 bg-white/95 backdrop-blur-md border-b border-gray-200 flex items-center justify-between gap-2.5 shadow-2xs">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {artisan.avatar_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={artisan.avatar_url}
+              alt={artisan.name}
+              className="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0"
+            />
+          ) : (
+            <div className="w-9 h-9 rounded-full bg-orange-100 text-orange-700 font-black text-xs flex items-center justify-center shrink-0">
+              {initiales}
+            </div>
+          )}
+          <div className="min-w-0">
+            <div className="flex items-center gap-1">
+              <p className="text-xs font-black text-gray-900 truncate">{artisan.name}</p>
+              {artisan.verifie && <BadgeVerifie taille="sm" />}
+            </div>
+            <p className="text-[10px] font-semibold text-orange-700 truncate">{artisan.metier}</p>
+          </div>
+        </div>
+
+        {lienWaDirect ? (
+          <a
+            href={lienWaDirect}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-xs"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </a>
+        ) : (
+          <Link
+            href={`/auth/login?redirect=/artisans/${artisan.id}`}
+            className="shrink-0 bg-orange-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full"
+          >
+            Contacter
+          </Link>
+        )}
+      </div>
+
+      <Link
+        href="/artisans"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-orange-700"
+      >
+        <ArrowLeft className="w-3.5 h-3.5" />
+        <span>Retour aux artisans</span>
+      </Link>
+
+      {/* 2. Hero */}
+      <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="flex items-center gap-4">
+          <div className="relative shrink-0">
+            {artisan.avatar_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={artisan.avatar_url}
+                alt={artisan.name}
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-gray-200"
+              />
+            ) : (
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-orange-100 text-orange-700 font-black text-2xl sm:text-3xl flex items-center justify-center border border-orange-200">
+                {initiales}
+              </div>
+            )}
+            <span
+              title={estDisponible ? "En ligne" : "Occupé"}
+              className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${
+                estDisponible ? "bg-emerald-500" : "bg-gray-400"
+              }`}
+            />
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <h1 className="text-xl sm:text-2xl font-black text-gray-900 truncate">
+              {artisan.name}
+            </h1>
+
+            <p className="text-xs sm:text-sm text-gray-600 flex flex-wrap items-center gap-1.5">
+              <span className="font-extrabold text-orange-700">{artisan.metier}</span>
+              <span className="text-gray-300">•</span>
+              <span className="inline-flex items-center gap-1 text-gray-600">
+                <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                <span>
+                  {artisan.commune || "Abidjan"}
+                  {artisan.quartier ? ` (${artisan.quartier})` : ""}
+                </span>
+              </span>
+            </p>
+
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              {artisan.verifie && (
+                <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Artisan vérifié</span>
+                </span>
+              )}
+
+              {estNouveau && (
+                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  <Sparkles className="w-3 h-3 text-amber-500" />
+                  <span>Nouveau sur BARA</span>
+                </span>
+              )}
+
+              <span
+                className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                  estDisponible
+                    ? "bg-green-50 text-green-700 border border-green-200"
+                    : "bg-gray-100 text-gray-600"
+                }`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    estDisponible ? "bg-emerald-500" : "bg-gray-400"
+                  }`}
+                />
+                <span>{estDisponible ? "En ligne" : "Occupé"}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. À propos */}
+      <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-2">
+        <h2 className="text-sm sm:text-base font-black text-gray-900">À propos</h2>
+        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          {artisan.description?.trim() ||
+            `${artisan.name} est un professionnel spécialisé en ${artisan.metier} intervenant à ${
+              artisan.commune || "Abidjan"
+            } et dans les communes voisines. Travail soigné, respect des délais et devis transparent avant intervention.`}
+        </p>
+      </section>
+
+      {/* 4. Infos pratiques */}
+      <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
+        <h2 className="text-sm sm:text-base font-black text-gray-900">Infos pratiques</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div className="flex items-start gap-2.5 bg-gray-50 rounded-xl p-3 border border-gray-100">
+            <MapPin className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-extrabold text-gray-800">Zone d&apos;intervention</p>
+              <p className="text-gray-600 mt-0.5">
+                {artisan.commune || "Tout Abidjan"}
+                {artisan.quartier ? ` (${artisan.quartier})` : ""} et environs
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2.5 bg-gray-50 rounded-xl p-3 border border-gray-100">
+            <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-extrabold text-gray-800">Horaires habituels</p>
+              <p className="text-gray-600 mt-0.5">Lun – Sam • 07h30 – 19h00 (Urgences sur appel)</p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2.5 bg-gray-50 rounded-xl p-3 border border-gray-100">
+            <Banknote className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-extrabold text-gray-800">Tarifs indicatifs</p>
+              <p className="text-gray-600 mt-0.5">Devis gratuit et transparent avant démarrage</p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2.5 bg-gray-50 rounded-xl p-3 border border-gray-100">
+            <Award className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-extrabold text-gray-800">Expérience & Garantie</p>
+              <p className="text-gray-600 mt-0.5">
+                {artisan.verifie ? "Profil contrôlé BARA Abidjan" : "Artisan local qualifié à Abidjan"}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
       {/* 5. Portfolio / Réalisations (galerie avec zoom) */}
       {realisations.length > 0 && (
         <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
