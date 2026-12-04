@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
-import { MapPin, ArrowLeft, Camera } from "lucide-react";
+import { MapPin, ArrowLeft, Camera, ShieldCheck, Clock, MessageCircle } from "lucide-react";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import { ArtisanProfilActions } from "@/components/artisans/ArtisanProfilActions";
 import { EnvoyerDemandeArtisan } from "@/components/artisans/EnvoyerDemandeArtisan";
@@ -15,13 +15,14 @@ const SITE_URL = "https://" + "bara-six-beta" + ".vercel.app";
 async function chargerArtisan(id: string): Promise<{
   artisan: ArtisanRow | null;
   avisListe: AvisRow[];
+  similaires: ArtisanRow[];
 }> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!url || !key) return { artisan: null, avisListe: [] };
+  if (!url || !key) return { artisan: null, avisListe: [], similaires: [] };
 
   const sb = createClient(url, key);
   const [resArt, resAvis] = await Promise.all([
@@ -34,9 +35,24 @@ async function chargerArtisan(id: string): Promise<{
       .limit(20),
   ]);
 
+  const artisanData = (resArt.data as ArtisanRow | null) ?? null;
+  let similaires: ArtisanRow[] = [];
+
+  if (artisanData) {
+    const { data: simData } = await sb
+      .from("artisans_publics")
+      .select("id, name, metier, commune, quartier, avatar_url, verifie, note, avis")
+      .neq("id", id)
+      .or(`metier.eq."${artisanData.metier}",commune.eq."${artisanData.commune || "Abidjan"}"`)
+      .order("verifie", { ascending: false })
+      .limit(3);
+    similaires = (simData as ArtisanRow[]) || [];
+  }
+
   return {
-    artisan: (resArt.data as ArtisanRow | null) ?? null,
+    artisan: artisanData,
     avisListe: (resAvis.data as AvisRow[]) || [],
+    similaires,
   };
 }
 
@@ -91,7 +107,7 @@ export default async function FicheArtisanPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { artisan, avisListe } = await chargerArtisan(id);
+  const { artisan, avisListe, similaires } = await chargerArtisan(id);
 
   if (!artisan) {
     notFound();
@@ -105,6 +121,14 @@ export default async function FicheArtisanPage({
     .toUpperCase();
 
   const estDisponible = artisan.disponible !== false;
+  let telWa = (artisan.telephone || "").replace(/\D/g, "");
+  if (telWa.length === 10 && telWa.startsWith("0")) telWa = "225" + telWa;
+  const lienWaDirect = telWa
+    ? `https://whatsapp.com${telWa}&text=${encodeURIComponent(
+        `Bonjour ${artisan.name}, j'ai trouvé votre profil (${artisan.metier}) sur BARA Abidjan et j'aimerais un devis.`
+      )}`
+    : null;
+
   const realisations = Array.isArray(artisan.realisations)
     ? artisan.realisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
     : [];
@@ -211,6 +235,23 @@ export default async function FicheArtisanPage({
           </p>
         )}
 
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-600">
+          <div className="flex items-center gap-1.5 bg-gray-50 rounded-xl px-2.5 py-2">
+            <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+            <span className="truncate font-semibold">Zone : {artisan.commune || "Tout Abidjan"}</span>
+          </div>
+          <div className="flex items-center gap-1.5 bg-gray-50 rounded-xl px-2.5 py-2">
+            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span className="truncate font-semibold">Réponse rapide</span>
+          </div>
+          <div className="col-span-2 sm:col-span-1 flex items-center gap-1.5 bg-gray-50 rounded-xl px-2.5 py-2">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            <span className="truncate font-semibold">
+              {artisan.verifie ? "Identité vérifiée" : "Devis gratuit"}
+            </span>
+          </div>
+        </div>
+
         <EnvoyerDemandeArtisan
           artisanId={artisan.id}
           artisanUserId={artisan.user_id}
@@ -248,6 +289,65 @@ export default async function FicheArtisanPage({
         artisanUserId={artisan.user_id}
         avisInitiaux={avisListe}
       />
+
+      {similaires.length > 0 && (
+        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm sm:text-base font-black text-gray-900">
+              Artisans similaires à Abidjan
+            </h2>
+            <Link
+              href="/artisans"
+              className="text-xs font-bold text-orange-700 hover:underline"
+            >
+              Tout voir →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {similaires.map((sim) => (
+              <Link
+                key={sim.id}
+                href={`/artisans/${sim.id}`}
+                className="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-orange-400 hover:bg-orange-50/30 transition"
+              >
+                {sim.avatar_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={sim.avatar_url}
+                    alt={sim.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 rounded-xl object-cover border border-gray-200 shrink-0"
+                  />
+                ) : (
+                  <div className="w-11 h-11 rounded-xl bg-orange-100 text-orange-700 font-black text-sm flex items-center justify-center shrink-0">
+                    {(sim.name || "A").slice(0, 2).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold text-gray-900 truncate">{sim.name}</p>
+                  <p className="text-[11px] font-semibold text-orange-700 truncate">{sim.metier}</p>
+                  <p className="text-[10px] text-gray-500 truncate">📍 {sim.commune || "Abidjan"}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {lienWaDirect && (
+        <div className="sm:hidden fixed bottom-16 inset-x-3 z-30">
+          <a
+            href={lienWaDirect}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs py-3 px-4 rounded-2xl shadow-lg"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Contacter {artisan.name} sur WhatsApp</span>
+          </a>
+        </div>
+      )}
     </div>
   );
 }
