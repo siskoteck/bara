@@ -6,7 +6,7 @@ import { MapPin, Star, BadgeCheck, Lock, MessageCircle } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { genererLienWhatsApp } from "@/lib/whatsapp";
 
-interface Artisan {
+export interface ArtisanRecommande {
   id: string;
   name: string;
   metier: string;
@@ -20,29 +20,29 @@ interface Artisan {
   verifie?: boolean | null;
 }
 
-export function ArtisansRecommandes() {
-  const [artisans, setArtisans] = useState<Artisan[]>([]);
+export function ArtisansRecommandes({ artisansInitiaux = [] }: { artisansInitiaux?: ArtisanRecommande[] }) {
+  const [artisans, setArtisans] = useState<ArtisanRecommande[]>(artisansInitiaux);
   const [utilisateurConnecte, setUtilisateurConnecte] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(artisansInitiaux.length === 0);
 
   useEffect(() => {
     let actif = true;
 
     async function chargerArtisans() {
-      const [resSession, resArtisans] = await Promise.all([
-        supabase.auth.getSession(),
-        supabase
-          .from("artisans")
-          .select("*")
-          .order("verifie", { ascending: false })
-          .limit(6),
-      ]);
-
+      const resSession = await supabase.auth.getSession();
       if (!actif) return;
-
       setUtilisateurConnecte(Boolean(resSession.data.session?.user));
-      if (!resArtisans.error && resArtisans.data) {
-        setArtisans(resArtisans.data);
+
+      if (artisansInitiaux.length === 0) {
+        const resArtisans = await supabase
+          .from("artisans")
+          .select("id, name, metier, commune, quartier, disponible, note, avis, telephone, avatar_url, verifie")
+          .order("verifie", { ascending: false })
+          .limit(6);
+        if (!actif) return;
+        if (!resArtisans.error && resArtisans.data) {
+          setArtisans(resArtisans.data);
+        }
       }
       setLoading(false);
     }
@@ -57,7 +57,7 @@ export function ArtisansRecommandes() {
       actif = false;
       listener.subscription.unsubscribe();
     };
-  }, []);
+  }, [artisansInitiaux]);
 
   if (loading) {
     return (

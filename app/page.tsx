@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import { Wrench } from "lucide-react";
 import { HomeSearchSection, type StatsReellesBara } from "@/components/home/HomeSearchSection";
-import { ArtisansRecommandes } from "@/components/ArtisansRecommandes";
+import { ArtisansRecommandes, type ArtisanRecommande } from "@/components/ArtisansRecommandes";
 import { BannierePub } from "@/components/BannierePub";
 
 async function chargerStatsReelles(): Promise<StatsReellesBara> {
@@ -29,14 +29,31 @@ async function chargerStatsReelles(): Promise<StatsReellesBara> {
   return { artisansVerifies, photosRealisations, avisClients: resAvis.count || 0 };
 }
 
+async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]> {
+  "use cache";
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return [];
+
+  const supabase = createClient(url, key);
+  const { data } = await supabase
+    .from("artisans_publics")
+    .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie")
+    .order("verifie", { ascending: false })
+    .limit(6);
+
+  if (!Array.isArray(data)) return [];
+  return data.map((row) => ({ ...row, telephone: null })) as ArtisanRecommande[];
+}
+
 export default async function HomePage() {
-  const stats = await chargerStatsReelles();
+  const [stats, artisansInitiaux] = await Promise.all([chargerStatsReelles(), chargerArtisansRecommandesServeur()]);
   return (
     <div className="bg-gray-50/50">
       <BannierePromoOraimo />
       <HomeSearchSection stats={stats} />
       <BannierePub emplacement="accueil" />
-      <ArtisansRecommandes />
+      <ArtisansRecommandes artisansInitiaux={artisansInitiaux} />
       <section className="max-w-6xl mx-auto px-4 py-14">
         <div className="bg-gray-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
           <div>
