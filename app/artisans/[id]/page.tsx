@@ -175,49 +175,6 @@ export default async function FicheArtisanPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. Sticky header mobile */}
-      <div className="sticky top-14 z-20 sm:hidden -mx-4 px-4 py-2.5 bg-white/95 backdrop-blur-md border-b border-gray-200 flex items-center justify-between gap-2.5 shadow-2xs">
-        <div className="flex items-center gap-2.5 min-w-0">
-          {artisan.avatar_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={artisan.avatar_url}
-              alt={artisan.name}
-              className="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0"
-            />
-          ) : (
-            <div className="w-9 h-9 rounded-full bg-orange-100 text-orange-700 font-black text-xs flex items-center justify-center shrink-0">
-              {initiales}
-            </div>
-          )}
-          <div className="min-w-0">
-            <div className="flex items-center gap-1">
-              <p className="text-xs font-black text-gray-900 truncate">{artisan.name}</p>
-              {artisan.verifie && <BadgeVerifie taille="sm" />}
-            </div>
-            <p className="text-[10px] font-semibold text-orange-700 truncate">{artisan.metier}</p>
-          </div>
-        </div>
-
-        {lienWaDirect ? (
-          <a
-            href={lienWaDirect}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-xs"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>WhatsApp</span>
-          </a>
-        ) : (
-          <Link
-            href={`/auth/login?redirect=/artisans/${artisan.id}`}
-            className="shrink-0 bg-orange-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full"
-          >
-            Contacter
-          </Link>
-        )}
-      </div>
 
       <Link
         href="/artisans"
