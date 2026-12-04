@@ -37,7 +37,7 @@ export function ParrainageArtisan({
     lienInvitation,
   ].join("\n");
 
-  const urlWhatsApp = `https://wa.me{encodeURIComponent(
+  const urlWhatsApp = `https://whatsapp.com{encodeURIComponent(
     messageWhatsApp
   )}`;
 
