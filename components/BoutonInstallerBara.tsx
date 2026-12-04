@@ -62,19 +62,21 @@ export function BoutonInstallerBara() {
 
   return (
     <>
-      <div className="inline-flex items-center gap-1.5">
+      <div className="inline-flex items-center rounded-full border border-orange-200 bg-orange-50/90 p-0.5 shadow-2xs">
         <button
           type="button"
           onClick={() => (deferredPrompt ? lancerInstallationNative() : setModaleOuverte(true))}
-          className="inline-flex items-center gap-1.5 bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition cursor-pointer"
+          title="Installer l'application BARA Abidjan"
+          className="inline-flex items-center gap-1 bg-orange-700 hover:bg-orange-800 text-white text-xs font-extrabold px-2.5 py-1 rounded-full transition cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5" />
-          <span>Installer l&apos;app</span>
+          <Download className="w-3 h-3" />
+          <span>App</span>
         </button>
         <Link
           href="/installer"
-          title="QR Code d'installation de l'application BARA"
-          className="inline-flex items-center justify-center bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 p-1.5 rounded-full transition"
+          title="QR Code d'installation BARA"
+          aria-label="QR Code d'installation BARA"
+          className="inline-flex items-center justify-center text-orange-800 hover:bg-orange-100 px-1.5 py-1 rounded-full transition"
         >
           <QrCode className="w-3.5 h-3.5" />
         </Link>

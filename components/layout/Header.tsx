@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import AuthButtons from "./AuthButtons";
+import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
 
 function HeaderContenu() {
   const pathname = usePathname() || "/";
@@ -36,14 +37,17 @@ function HeaderContenu() {
     <>
       <header className="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40 w-full overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-2 shrink-0">
-            <span className="text-2xl font-black tracking-tight text-orange-700">
-              BARA
-            </span>
-            <span className="text-xs font-extrabold bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">
-              Abidjan
-            </span>
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-1.5">
+              <span className="text-2xl font-black tracking-tight text-orange-700">
+                BARA
+              </span>
+              <span className="hidden sm:inline-block text-xs font-extrabold bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full">
+                Abidjan
+              </span>
+            </Link>
+            <BoutonInstallerBara />
+          </div>
 
           <nav
             aria-label="Navigation principale"

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -49,7 +48,6 @@ export default function RootLayout({
         <main className="flex-1 min-h-screen">{children}</main>
         <Footer />
         <BoutonWhatsAppSupport />
-              <BoutonInstallerBara />
               <Analytics />
         <Suspense fallback={null}><TrackerVisite /></Suspense>
       </body>
