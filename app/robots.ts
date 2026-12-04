@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: [
           "/",
           "/artisans",
-          "/artisans/",
+          "/artisans/", "/services/",
           "/sos-urgence",
           "/demandes-clients",
           "/demande",

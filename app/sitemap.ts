@@ -52,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const sb = createClient(url, key);
   const { data } = await sb
-    .from("artisans")
+    .from("artisans_publics")
     .select("id, created_at, derniere_activite")
     .order("verifie", { ascending: false })
     .order("created_at", { ascending: false })
