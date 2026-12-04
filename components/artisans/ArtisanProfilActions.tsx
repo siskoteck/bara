@@ -33,6 +33,7 @@ export function ArtisanProfilActions({
   const [dejaRecommande, setDejaRecommande] = useState(false);
   const [nbReco, setNbReco] = useState(recommandationsInitiales);
   const [chargementReco, setChargementReco] = useState(false);
+  const [lienSecuriteCopie, setLienSecuriteCopie] = useState(false);
 
   useEffect(() => {
     let actif = true;
@@ -117,9 +118,16 @@ export function ArtisanProfilActions({
       ? window.location.href
       : `https://` + `bara-six-beta` + `.vercel.app/artisans/${artisanId}`;
 
-  const textePartage = `Découvrez ${artisanName} (${artisanMetier} à ${artisanCommune}) sur BARA Abidjan : ${urlFiche}`;
-  const lienPartageWa =
-    `https://` + `wa.me/?text=${encodeURIComponent(textePartage)}`;
+  const textePartage = `🛡️ Partage de sécurité BARA Abidjan : J'ai contacté ${artisanName} (${artisanMetier} à ${artisanCommune}${telLive ? ` - Tél : ${telLive}` : ""}). Fiche vérifiable ici : ${urlFiche}`;
+  const lienPartageWa = `https://whatsapp.com{encodeURIComponent(textePartage)}`;
+
+  function copierPartageSecurite() {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(textePartage);
+      setLienSecuriteCopie(true);
+      setTimeout(() => setLienSecuriteCopie(false), 2500);
+    }
+  }
 
   return (
     <div className="space-y-3">
@@ -233,15 +241,24 @@ export function ArtisanProfilActions({
           )
         )}
 
-        <a
-          href={lienPartageWa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-gray-500 hover:text-green-700 hover:bg-gray-50 border border-gray-200 font-semibold text-xs py-1.5 px-3 rounded-full transition ml-auto"
-        >
-          <Share2 className="w-3 h-3" />
-          <span>Partager sur WhatsApp</span>
-        </a>
+        <div className="flex flex-wrap items-center gap-2 ml-auto">
+          <button
+            type="button"
+            onClick={copierPartageSecurite}
+            className="inline-flex items-center gap-1.5 text-gray-600 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 border border-gray-200 font-semibold text-xs py-1.5 px-3 rounded-full transition"
+          >
+            <span>{lienSecuriteCopie ? "✅ Lien copié !" : "📋 Copier"}</span>
+          </button>
+          <a
+            href={lienPartageWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold text-xs py-1.5 px-3 rounded-full transition"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span>Partage sécurité WhatsApp</span>
+          </a>
+        </div>
       </div>
     </div>
   );

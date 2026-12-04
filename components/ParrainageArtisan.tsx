@@ -54,7 +54,7 @@ export function ParrainageArtisan({
     }
 
     compterFilleuls();
-  }, [codeFinal]);
+  }, [artisanId, codeFinal, codeParrainage]);
 
   function copierLien() {
     navigator.clipboard.writeText(lienInvitation);
