@@ -32,18 +32,23 @@ export function ParrainageArtisan({
   )}`;
 
   const messageWhatsApp = [
-    `Salut collègue ! 👋`,
+    "Salut collègue ! 👋",
     `Je suis inscrit sur *BARA Abidjan* (${nomArtisan}) pour trouver des clients sans intermédiaire.`,
     `Inscris-toi gratuitement avec mon code parrain *${codeFinal}* ici :`,
     lienInvitation,
   ].join("\n");
 
-  const waPar = new URL("https://whatsapp.com"); waPar.searchParams.set("text", messageWhatsApp); const urlWhatsApp = waPar.toString();
-
   useEffect(() => {
     async function compterFilleuls() {
+      if (!codeParrainage && artisanId) {
+        await supabase
+          .from("artisans")
+          .update({ code_parrainage: codeFinal })
+          .eq("id", artisanId);
+      }
+
       const { count } = await supabase
-        .from("artisans")
+        .from("artisans_publics")
         .select("id", { count: "exact", head: true })
         .eq("parrain_code", codeFinal);
 
@@ -55,11 +60,22 @@ export function ParrainageArtisan({
     compterFilleuls();
   }, [artisanId, codeFinal, codeParrainage]);
 
-  function copierLien() {
-    navigator.clipboard.writeText(lienInvitation);
-    setCopie(true);
-    setTimeout(() => setCopie(false), 2500);
+  async function handleInviterWhatsApp() {
+    await declencherPartageWhatsApp(
+      "Parrainage BARA Abidjan",
+      messageWhatsApp,
+      lienInvitation
+    );
   }
+
+  function copierLien() {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(lienInvitation);
+      setCopie(true);
+      setTimeout(() => setCopie(false), 2500);
+    }
+  }
+
   const objectif = 3;
   const progression = Math.min(100, Math.round((nbFilleuls / objectif) * 100));
   const recompenseDebloquee = nbFilleuls >= objectif;
@@ -83,7 +99,6 @@ export function ParrainageArtisan({
           commune.
         </p>
 
-        {/* Barre de progression des filleuls */}
         <div className="mt-4 bg-white p-4 rounded-xl border border-orange-100">
           <div className="flex items-center justify-between text-xs font-bold mb-1.5">
             <span className="text-gray-700">
@@ -117,16 +132,19 @@ export function ParrainageArtisan({
           )}
         </div>
 
-        {/* Boutons d'invitation */}
         <div className="flex flex-wrap gap-3 mt-4">
-          <button type="button" onClick={() => declencherPartageWhatsApp("Parrainage BARA Abidjan", messageWhatsApp, lienInvitation)} className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+          <button
+            type="button"
+            onClick={handleInviterWhatsApp}
+            className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+          >
             <span>💬</span> Inviter un collègue sur WhatsApp
           </button>
 
           <button
             type="button"
             onClick={copierLien}
-            className="bg-white hover:bg-orange-50 text-gray-800 border border-gray-300 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition"
+            className="bg-white hover:bg-orange-50 text-gray-800 border border-gray-300 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer"
           >
             {copie ? "✅ Lien copié !" : "🔗 Copier mon lien d'invitation"}
           </button>
