@@ -1,12 +1,7 @@
-export function ouvrirPartageWhatsApp(message: string) {
-  if (typeof window === "undefined") return;
+export function construireLienPartageWhatsApp(message: string): string {
   const enc = encodeURIComponent(message);
-  const estMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const url = estMobile
-    ? `https://wa.me${enc}`
-    : `https://whatsapp.com${enc}`;
-  const popup = window.open(url, "_blank", "noopener,noreferrer");
-  if (!popup) {
-    window.location.href = url;
+  if (typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    return "https://wa.me" + enc;
   }
+  return "https://whatsapp.com" + enc;
 }
