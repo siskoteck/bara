@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import { ArtisanProfilActions } from "@/components/artisans/ArtisanProfilActions";
+import { PartageSecuriteProche } from "@/components/PartageSecuriteProche";
 import { EnvoyerDemandeArtisan } from "@/components/artisans/EnvoyerDemandeArtisan";
 import { GalerieRealisationsLightbox } from "@/components/artisans/GalerieRealisationsLightbox";
 import { SectionAvisArtisan } from "@/components/artisans/SectionAvisArtisan";
@@ -370,6 +371,16 @@ export default async function FicheArtisanPage({
           telephone={artisan.telephone}
           hasPhone={true}
           telephone2={(artisan as unknown as { telephone_2?: string | null }).telephone_2 ?? null}
+        />
+        <PartageSecuriteProche
+          id={artisan.id}
+          nom={artisan.name}
+          metier={artisan.metier}
+          commune={artisan.commune}
+          quartier={artisan.quartier}
+          telephone={artisan.telephone}
+          verifie={artisan.verifie}
+          estConnecte={true}
         />
       </section>
       {/* 8. Artisans similaires (même métier / même commune) */}

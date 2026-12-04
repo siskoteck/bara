@@ -28,7 +28,7 @@ export function PartageSecuriteProche({
   const origine =
     typeof window !== "undefined"
       ? window.location.origin
-      : "https://vercel.app";
+      : "https://bara-six-beta.vercel.app";
   const urlFiche = `${origine}/artisans/${id}`;
 
   const localisation = [commune || "Abidjan", quartier]
@@ -54,7 +54,7 @@ export function PartageSecuriteProche({
     .filter((ligne) => ligne !== null)
     .join("\n");
 
-  const lienWhatsApp = `https://wa.me{encodeURIComponent(messageSecurite)}`;
+  const lienWhatsApp = `https://whatsapp.com{encodeURIComponent(messageSecurite)}`;
 
   function copierMessage() {
     navigator.clipboard.writeText(messageSecurite);
