@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ouvrirPartageWhatsApp } from "@/lib/whatsappPartage";
 
 interface PartageSecuriteProps {
   id: string | number;
@@ -55,12 +56,7 @@ export function PartageSecuriteProche({
     .join("\n");
 
   function ouvrirWhatsAppSecurite() {
-    const waUrl = new URL("https://whatsapp.com");
-    waUrl.searchParams.set("text", messageSecurite);
-    const popup = window.open(waUrl.toString(), "_blank", "noopener,noreferrer");
-    if (!popup) {
-      window.location.href = waUrl.toString();
-    }
+    ouvrirPartageWhatsApp(messageSecurite);
   }
 
   function copierMessage() {

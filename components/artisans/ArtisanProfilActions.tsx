@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MessageCircle, Share2, Lock, ThumbsUp, PhoneCall } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { genererLienWhatsApp } from "@/lib/whatsapp";
+import { ouvrirPartageWhatsApp } from "@/lib/whatsappPartage";
 
 export function ArtisanProfilActions({
   artisanId,
@@ -249,15 +250,10 @@ export function ArtisanProfilActions({
           >
             <span>{lienSecuriteCopie ? "✅ Lien copié !" : "📋 Copier"}</span>
           </button>
-          <a
-            href={lienPartageWa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold text-xs py-1.5 px-3 rounded-full transition"
-          >
+          <button type="button" onClick={() => ouvrirPartageWhatsApp(textePartage)} className="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold text-xs py-1.5 px-3 rounded-full transition cursor-pointer">
             <Share2 className="w-3.5 h-3.5" />
             <span>Partage sécurité WhatsApp</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
