@@ -1,13 +1,8 @@
+import { normaliserNumeroCI, resoudreEmailIdentifiantBara } from "@/lib/identite";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
-function resoudreEmailBara(saisie: string): string {
-  const val = saisie.trim();
-  if (val.includes("@")) return val.toLowerCase();
-  const chiffres = val.replace(/\D/g, "");
-  const norm = chiffres.startsWith("225") && chiffres.length >= 13 ? chiffres : chiffres.length === 10 ? "225" + chiffres : chiffres;
-  return `${norm}@whatsapp.bara.ci`;
-}
+
 
 export async function POST(req: Request) {
   const authHeader = req.headers.get("authorization") || "";
@@ -47,7 +42,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Identifiant requis et mot de passe de 6 caractères minimum." }, { status: 400 });
   }
 
-  const emailCible = resoudreEmailBara(identifiant);
+  const emailCible = resoudreEmailIdentifiantBara(identifiant);
   const sbAdmin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 
   let cible: { id: string; email?: string } | undefined;

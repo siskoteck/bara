@@ -1,4 +1,5 @@
 "use client";
+import { normaliserNumeroCI, resoudreEmailIdentifiantBara } from "@/lib/identite";
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
@@ -7,12 +8,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE, MOYENS_LIVRAISON } from "@/lib/constantes";
 
-function normaliserNumeroCI(saisie: string): string {
-  const chiffres = saisie.replace(/\D/g, "");
-  if (chiffres.startsWith("225") && chiffres.length >= 13) return chiffres;
-  if (chiffres.length === 10) return "225" + chiffres;
-  return chiffres;
-}
+
 
 function FormulaireInscription() {
   const router = useRouter();
