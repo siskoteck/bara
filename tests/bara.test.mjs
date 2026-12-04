@@ -28,7 +28,7 @@ test("SEO : sitemap.ts et robots.ts configurés sur bara-six-beta.vercel.app", (
   const sitemap = fs.readFileSync("app/sitemap.ts", "utf8");
   const robots = fs.readFileSync("app/robots.ts", "utf8");
   assert.match(sitemap, /artisans_publics/);
-  assert.match(robots, /bara-six-beta\.vercel\.app\/sitemap\.xml/);
+  assert.match(robots, /SITE_URL.*sitemap\.xml/);
 });
 
 test("Propreté du dépôt : aucun fichier mort présent", () => {

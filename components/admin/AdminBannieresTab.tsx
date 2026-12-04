@@ -45,7 +45,7 @@ export function AdminBannieresTab({ bannieres, setBannieres }: Props) {
       .single();
 
     if (error) {
-      alert("Erreur lors de l'ajout : " + error.message);
+      console.warn("Erreur lors de l'ajout : " + error.message);
     } else if (data) {
       setBannieres((prev) => [data as BanniereAdmin, ...prev]);
       setTitreBan("");

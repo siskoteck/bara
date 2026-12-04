@@ -160,7 +160,7 @@ export function CarteVisiteArtisan({
       document.body.removeChild(lien);
     } catch (err) {
       console.error("Erreur téléchargement carte:", err);
-      alert("Impossible de télécharger la carte sur ce navigateur.");
+      console.warn("Impossible de télécharger la carte sur ce navigateur.");
     } finally {
       setTelechargementEnCours(false);
     }
@@ -242,7 +242,7 @@ export function CarteVisiteArtisan({
           type="button"
           onClick={() => {
             navigator.clipboard.writeText(urlFiche);
-            alert("Lien copié : " + urlFiche);
+            console.warn("Lien copié : " + urlFiche);
           }}
           className="border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition"
         >

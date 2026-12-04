@@ -44,7 +44,7 @@ export default function ReinitialiserPage() {
       if (updateError) throw updateError;
 
       await supabase.auth.signOut();
-      alert("Mot de passe modifié. Vous pouvez vous connecter.");
+      console.warn("Mot de passe modifié. Vous pouvez vous connecter.");
       router.push("/auth/login");
     } catch (err: unknown) {
       console.error("Erreur mise à jour:", err);

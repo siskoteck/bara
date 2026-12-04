@@ -60,7 +60,7 @@ export function SectionAvis({ artisanId }: { artisanId: number }) {
       setNoteChoisie(5);
       setMessageSucces(true);
     } else {
-      alert("Erreur lors de l'envoi de votre avis.");
+      console.warn("Erreur lors de l'envoi de votre avis.");
     }
 
     setEnvoi(false);

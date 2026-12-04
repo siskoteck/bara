@@ -26,12 +26,12 @@ export function SupprimerCompteButton() {
       if (error) throw error;
 
       await supabase.auth.signOut();
-      alert("Votre compte a bien été supprimé.");
+      console.warn("Votre compte a bien été supprimé.");
       router.replace("/");
       router.refresh();
     } catch (err: any) {
       console.error("Erreur suppression compte:", err);
-      alert(
+      console.warn(
         "Impossible de supprimer le compte : " +
           (err.message || "Erreur inconnue")
       );
