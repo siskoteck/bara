@@ -2,7 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
-import { MapPin, ArrowLeft, Camera, ShieldCheck, Clock, MessageCircle } from "lucide-react";
+import {
+  MapPin,
+  ArrowLeft,
+  Camera,
+  ShieldCheck,
+  Clock,
+  MessageCircle,
+  Banknote,
+  Award,
+  Sparkles,
+} from "lucide-react";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import { ArtisanProfilActions } from "@/components/artisans/ArtisanProfilActions";
 import { EnvoyerDemandeArtisan } from "@/components/artisans/EnvoyerDemandeArtisan";
@@ -100,157 +110,45 @@ export async function generateMetadata({
     },
   };
 }
+      {/* 5. Portfolio / Réalisations (galerie avec zoom) */}
+      {realisations.length > 0 && (
+        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
+          <h2 className="text-sm sm:text-base font-black text-gray-900 flex items-center gap-1.5">
+            <Camera className="w-4 h-4 text-orange-700" />
+            <span>Réalisations & Chantiers ({realisations.length})</span>
+          </h2>
+          <GalerieRealisationsLightbox photos={realisations} nomArtisan={artisan.name} />
+        </section>
+      )}
 
-export default async function FicheArtisanPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const { artisan, avisListe, similaires } = await chargerArtisan(id);
-
-  if (!artisan) {
-    notFound();
-  }
-
-  const initiales = (artisan.name || "BA")
-    .split(" ")
-    .map((n) => n.at(0) || "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  const estDisponible = artisan.disponible !== false;
-  let telWa = (artisan.telephone || "").replace(/\D/g, "");
-  if (telWa.length === 10 && telWa.startsWith("0")) telWa = "225" + telWa;
-  const lienWaDirect = telWa
-    ? `https://whatsapp.com${telWa}&text=${encodeURIComponent(
-        `Bonjour ${artisan.name}, j'ai trouvé votre profil (${artisan.metier}) sur BARA Abidjan et j'aimerais un devis.`
-      )}`
-    : null;
-
-  const realisations = Array.isArray(artisan.realisations)
-    ? artisan.realisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
-    : [];
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    name: artisan.name,
-    description: artisan.description || `${artisan.metier} à ${artisan.commune || "Abidjan"}`,
-    image: artisan.avatar_url || undefined,
-    url: `${SITE_URL}/artisans/${artisan.id}`,
-    telephone: artisan.telephone || undefined,
-    areaServed: {
-      "@type": "City",
-      name: artisan.commune || "Abidjan",
-      addressCountry: "CI",
-    },
-    ...(Number(artisan.avis ?? 0) > 0 && Number(artisan.note ?? 0) > 0
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: Number(artisan.note).toFixed(1),
-            reviewCount: Number(artisan.avis),
-          },
-        }
-      : {}),
-  };
-
-  return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[85vh]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      {/* 6. Avis clients */}
+      <SectionAvisArtisan
+        artisanId={artisan.id}
+        artisanUserId={artisan.user_id}
+        avisInitiaux={avisListe}
       />
-      <Link
-        href="/artisans"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-orange-700"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" />
-        <span>Artisans</span>
-      </Link>
-
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-4">
-        <div className="flex items-center gap-3.5 sm:gap-4">
-          <div className="relative shrink-0">
-            {artisan.avatar_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={artisan.avatar_url}
-                alt={artisan.name}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-gray-200"
-              />
-            ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-orange-100 text-orange-700 font-black text-xl sm:text-2xl flex items-center justify-center border border-orange-200">
-                {initiales}
-              </div>
-            )}
-            <span
-              title={estDisponible ? "Disponible" : "Occupé"}
-              className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${
-                estDisponible ? "bg-emerald-500" : "bg-gray-400"
-              }`}
-            />
-          </div>
-
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center gap-1.5">
-              <h1 className="text-lg sm:text-2xl font-black text-gray-900 truncate">
-                {artisan.name}
-              </h1>
-              {artisan.verifie && <BadgeVerifie taille="sm" />}
-            </div>
-
-            <p className="text-xs sm:text-sm text-gray-600 flex flex-wrap items-center gap-1.5">
-              <span className="font-extrabold text-orange-700">{artisan.metier}</span>
-              {artisan.metier === "Livreur" && (artisan as unknown as { type_vehicule?: string | null }).type_vehicule && (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800">
-                  {(artisan as unknown as { type_vehicule?: string }).type_vehicule === "Vélo"
-                    ? "🚲 Vélo"
-                    : (artisan as unknown as { type_vehicule?: string }).type_vehicule === "Moto"
-                    ? "🏍️ Moto"
-                    : "🚗 Véhicule"}
-                </span>
-              )}
-              <span className="text-gray-300">•</span>
-              <span className="inline-flex items-center gap-1 text-gray-600">
-                <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                <span>
-                  {artisan.commune || "Abidjan"}
-                  {artisan.quartier ? ` (${artisan.quartier})` : ""}
-                </span>
-              </span>
-            </p>
-
-            <p className="text-[11px] font-semibold text-gray-500">
-              {estDisponible ? "🟢 Disponible maintenant" : "⚪ Actuellement occupé"}
-            </p>
-          </div>
-        </div>
-
-        {artisan.description && (
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pt-1 border-t border-gray-100">
-            {artisan.description}
+      {/* 7. CTA principal : gros bouton WhatsApp + message pré-rempli & demande */}
+      <section className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl border border-emerald-200 p-4 sm:p-6 shadow-xs space-y-4">
+        <div>
+          <h2 className="text-base sm:text-lg font-black text-gray-900">
+            Besoin d&apos;une intervention rapide ?
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
+            Discutez directement avec {artisan.name} sans intermédiaire ni commission.
           </p>
-        )}
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-600">
-          <div className="flex items-center gap-1.5 bg-gray-50 rounded-xl px-2.5 py-2">
-            <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-            <span className="truncate font-semibold">Zone : {artisan.commune || "Tout Abidjan"}</span>
-          </div>
-          <div className="flex items-center gap-1.5 bg-gray-50 rounded-xl px-2.5 py-2">
-            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="truncate font-semibold">Réponse rapide</span>
-          </div>
-          <div className="col-span-2 sm:col-span-1 flex items-center gap-1.5 bg-gray-50 rounded-xl px-2.5 py-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-            <span className="truncate font-semibold">
-              {artisan.verifie ? "Identité vérifiée" : "Devis gratuit"}
-            </span>
-          </div>
         </div>
+
+        {lienWaDirect && (
+          <a
+            href={lienWaDirect}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-sm sm:text-base py-3.5 px-6 rounded-2xl shadow-md transition active:scale-[0.99]"
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span>Contacter sur WhatsApp</span>
+          </a>
+        )}
 
         <EnvoyerDemandeArtisan
           artisanId={artisan.id}
@@ -272,24 +170,8 @@ export default async function FicheArtisanPage({
           hasPhone={true}
           telephone2={(artisan as unknown as { telephone_2?: string | null }).telephone_2 ?? null}
         />
-      </div>
-
-      {realisations.length > 0 && (
-        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
-          <h2 className="text-sm sm:text-base font-black text-gray-900 flex items-center gap-1.5">
-            <Camera className="w-4 h-4 text-orange-700" />
-            <span>Réalisations ({realisations.length})</span>
-          </h2>
-          <GalerieRealisationsLightbox photos={realisations} nomArtisan={artisan.name} />
-        </section>
-      )}
-
-      <SectionAvisArtisan
-        artisanId={artisan.id}
-        artisanUserId={artisan.user_id}
-        avisInitiaux={avisListe}
-      />
-
+      </section>
+      {/* 8. Artisans similaires (même métier / même commune) */}
       {similaires.length > 0 && (
         <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
@@ -300,7 +182,7 @@ export default async function FicheArtisanPage({
               href="/artisans"
               className="text-xs font-bold text-orange-700 hover:underline"
             >
-              Tout voir →
+              Tout l&apos;annuaire →
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -333,20 +215,6 @@ export default async function FicheArtisanPage({
             ))}
           </div>
         </section>
-      )}
-
-      {lienWaDirect && (
-        <div className="sm:hidden fixed bottom-16 inset-x-3 z-30">
-          <a
-            href={lienWaDirect}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs py-3 px-4 rounded-2xl shadow-lg"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Contacter {artisan.name} sur WhatsApp</span>
-          </a>
-        </div>
       )}
     </div>
   );
