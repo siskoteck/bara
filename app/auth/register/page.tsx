@@ -90,22 +90,7 @@ function FormulaireInscription() {
       });
       if (signUpError) throw signUpError;
 
-      if (authData.user && typeCompte === "artisan") {
-        await supabase.from("artisans").upsert(
-          [{
-            user_id: authData.user.id,
-            name: nom.trim(),
-            metier,
-            type_vehicule: metier === "Livreur" ? typeVehicule : null,
-            commune,
-            quartier: quartier.trim() || null,
-            telephone: telNettoye,
-            disponible: true,
-            parrain_code: codeParrain.trim().toUpperCase() || null,
-          }],
-          { onConflict: "user_id" }
-        );
-      }
+      // La création du profil artisan et du rôle est désormais assurée automatiquement côté base par le trigger SQL on_auth_user_created_bara
 
       router.push(typeCompte === "artisan" ? "/mon-profil" : "/");
       router.refresh();
