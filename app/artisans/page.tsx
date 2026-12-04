@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { createClient } from "@supabase/supabase-js";
@@ -9,7 +10,7 @@ async function chargerArtisansServeur(): Promise<Artisan[]> {
   "use cache";
   cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = SUPABASE_PUBLIC_KEY;
   if (!url || !key) return [];
 
   const supabase = createClient(url, key);

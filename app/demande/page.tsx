@@ -5,6 +5,7 @@ import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
 import { useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { normaliserNumeroCI } from "@/lib/identite";
 import { encoderCheminPriveDemande } from "@/lib/storagePrive";
 import { compresserImage } from "@/lib/compressionImage";
 import { EnregistreurVocal } from "@/components/EnregistreurVocal";
@@ -60,6 +61,17 @@ export default function DemandePage() {
     const metierChoisi = formData.get("categorie") as string;
     const descriptionSaisie = (formData.get("description") as string).trim();
     const telephoneSaisi = (formData.get("telephone") as string).trim();
+    const telNorm = normaliserNumeroCI(telephoneSaisi);
+    if (telNorm.length < 10) {
+      setError("Veuillez saisir un numéro de téléphone valide en Côte d'Ivoire (10 chiffres).");
+      setLoading(false);
+      return;
+    }
+    if (fichiersPhotos.length > 5) {
+      setError("Vous pouvez joindre au maximum 5 photos.");
+      setLoading(false);
+      return;
+    }
     const budgetSaisi = ((formData.get("budget") as string) || "").trim() || null;
     const quartierPropre = quartierSaisi.trim() || null;
 

@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { SITE_URL } from "@/lib/siteUrl";
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
@@ -5,7 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 
 function getSupabaseServer() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+  const key = SUPABASE_PUBLIC_KEY || "";
   if (!url || !key) return null;
   return createClient(url, key);
 }

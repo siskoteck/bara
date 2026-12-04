@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
@@ -11,7 +12,7 @@ export async function POST(req: Request) {
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)!;
+  const anonKey = SUPABASE_PUBLIC_KEY;
   const sb = createClient(url, anonKey, {
     global: { headers: { Authorization: `Bearer ${token}` } },
   });

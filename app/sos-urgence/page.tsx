@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { createClient } from "@supabase/supabase-js";
 import { SosUrgenceClient } from "@/components/sos/SosUrgenceClient";
 import type { Artisan } from "@/lib/types";
@@ -5,7 +6,7 @@ import type { Artisan } from "@/lib/types";
 async function chargerArtisansUrgence(): Promise<Artisan[]> {
   "use cache";
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = SUPABASE_PUBLIC_KEY;
   if (!url || !key) return [];
 
   const supabase = createClient(url, key);

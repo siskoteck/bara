@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import {
@@ -8,7 +9,7 @@ import {
 async function chargerDemandesServeur(): Promise<DemandeClientItem[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    SUPABASE_PUBLIC_KEY;
   if (!url || !key) return [];
 
   const cookieStore = await cookies();

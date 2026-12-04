@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -31,7 +32,7 @@ async function chargerArtisan(id: string): Promise<{
 }> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    SUPABASE_PUBLIC_KEY;
 
   if (!url || !key) return { artisan: null, avisListe: [], similaires: [] };
 
