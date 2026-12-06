@@ -41,8 +41,7 @@ export function ArtisansRecommandes({
 
   useEffect(() => {
     supabase
-      .from("artisans_publics")
-      .select("id, name, metier, commune, quartier, avatar_url, verifie, note, avis, realisations")
+      .from("artisans_publics").select("*")
       .order("verifie", { ascending: false })
       .limit(12)
       .then(({ data }) => {

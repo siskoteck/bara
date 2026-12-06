@@ -17,7 +17,7 @@ async function chargerStatsReelles(): Promise<StatsReellesBara> {
 
   const supabase = createClient(url, key);
   const [resArtisans, resAvis] = await Promise.all([
-    supabase.from("artisans_publics").select("verifie, realisations"),
+    supabase.from("artisans_publics").select("*"),
     supabase.from("avis").select("id", { count: "exact", head: true }),
   ]);
 
@@ -41,8 +41,7 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
 
   const supabase = createClient(url, key);
   const { data } = await supabase
-    .from("artisans_publics")
-    .select("id, name, metier, commune, quartier, avatar_url, verifie, note, avis, realisations")
+    .from("artisans_publics").select("*")
     .order("verifie", { ascending: false })
     .limit(12);
 
