@@ -42,12 +42,12 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
   const supabase = createClient(url, key);
   const { data } = await supabase
     .from("artisans_publics")
-    .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie, realisations")
+    .select("id, name, metier, commune, quartier, avatar_url, verifie, note, avis, realisations")
     .order("verifie", { ascending: false })
     .limit(6);
 
   if (!Array.isArray(data)) return [];
-  return data.map((row) => ({ ...row, telephone: null })) as ArtisanRecommande[];
+  return data.map((row) => ({ ...row, disponible: true, telephone: null })) as ArtisanRecommande[];
 }
 
 export default async function HomePage() {

@@ -42,7 +42,7 @@ export function ArtisansRecommandes({
   useEffect(() => {
     supabase
       .from("artisans_publics")
-      .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie, realisations")
+      .select("id, name, metier, commune, quartier, avatar_url, verifie, note, avis, realisations")
       .order("verifie", { ascending: false })
       .limit(12)
       .then(({ data }) => {
@@ -54,7 +54,7 @@ export function ArtisansRecommandes({
             if (nbB !== nbA) return nbB - nbA;
             return (b.verifie ? 1 : 0) - (a.verifie ? 1 : 0);
           });
-          setArtisans(tries.slice(0, 6).map((r) => ({ ...r, telephone: null })) as ArtisanRecommande[]);
+          setArtisans(tries.slice(0, 6).map((r) => ({ ...r, disponible: true, telephone: null })) as ArtisanRecommande[]);
         }
       });
   }, []);
