@@ -18,7 +18,18 @@ export interface ArtisanRecommande {
   avis?: number | null;
   avatar_url?: string | null;
   verifie?: boolean | null;
-  realisations?: string[] | null;
+  realisations?: string[] | string | null;
+}
+
+function extrairePhotos(val: unknown): string[] {
+  if (Array.isArray(val)) return val.filter((x): x is string => typeof x === "string" && x.trim().length > 0);
+  if (typeof val === "string" && val.trim().startsWith("[")) {
+    try {
+      const parsed = JSON.parse(val);
+      if (Array.isArray(parsed)) return parsed.filter((x): x is string => typeof x === "string" && x.trim().length > 0);
+    } catch {}
+  }
+  return [];
 }
 
 export function ArtisansRecommandes({
@@ -29,23 +40,24 @@ export function ArtisansRecommandes({
   const [artisans, setArtisans] = useState<ArtisanRecommande[]>(artisansInitiaux);
 
   useEffect(() => {
-    setArtisans(artisansInitiaux);
-    const manqueRealisations = artisansInitiaux.some(
-      (a) => !Array.isArray(a.realisations)
-    );
-    if (!manqueRealisations && artisansInitiaux.length > 0) return;
-
     supabase
       .from("artisans_publics")
       .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie, realisations")
       .order("verifie", { ascending: false })
-      .limit(6)
+      .limit(12)
       .then(({ data }) => {
         if (Array.isArray(data) && data.length > 0) {
-          setArtisans(data.map((r) => ({ ...r, telephone: null })) as ArtisanRecommande[]);
+          // Trier pour mettre en avant les artisans qui ont des réalisations en photo
+          const tries = [...data].sort((a, b) => {
+            const nbA = extrairePhotos(a.realisations).length;
+            const nbB = extrairePhotos(b.realisations).length;
+            if (nbB !== nbA) return nbB - nbA;
+            return (b.verifie ? 1 : 0) - (a.verifie ? 1 : 0);
+          });
+          setArtisans(tries.slice(0, 6).map((r) => ({ ...r, telephone: null })) as ArtisanRecommande[]);
         }
       });
-  }, [artisansInitiaux]);
+  }, []);
 
   if (!artisans || artisans.length === 0) return null;
 
@@ -77,9 +89,7 @@ export function ArtisansRecommandes({
             .slice(0, 2)
             .toUpperCase();
 
-          const photos = Array.isArray(artisan.realisations)
-            ? artisan.realisations.filter(Boolean).slice(0, 3)
-            : [];
+          const photos = extrairePhotos(artisan.realisations).slice(0, 3);
 
           const noteVal =
             typeof artisan.note === "number" && artisan.note > 0
@@ -97,11 +107,11 @@ export function ArtisansRecommandes({
                   <div className="relative shrink-0">
                     {artisan.avatar_url ? (
                       <Image
+                        unoptimized
                         src={artisan.avatar_url}
                         alt={artisan.name}
                         width={60}
                         height={60}
-                        sizes="60px"
                         className="w-15 h-15 rounded-2xl object-cover border border-gray-200"
                       />
                     ) : (
@@ -166,10 +176,10 @@ export function ArtisansRecommandes({
                           className="relative h-16 rounded-xl overflow-hidden border border-gray-200 bg-gray-100 block"
                         >
                           <Image
+                            unoptimized
                             src={photoUrl}
                             alt={`Chantier ${artisan.name} ${idx + 1}`}
                             fill
-                            sizes="110px"
                             className="object-cover hover:scale-105 transition"
                           />
                         </Link>
