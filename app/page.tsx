@@ -42,7 +42,7 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
   const supabase = createClient(url, key);
   const { data } = await supabase
     .from("artisans_publics")
-    .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie")
+    .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie, realisations")
     .order("verifie", { ascending: false })
     .limit(6);
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import { Home, Wrench, Siren, Wallet, ClipboardList } from "lucide-react";
 import AuthButtons from "./AuthButtons";
 import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
 
@@ -24,13 +25,13 @@ function HeaderContenu() {
   function styleLienDesktop(href: string) {
     return estActif(href)
       ? "bg-orange-50 text-orange-700 font-extrabold px-3 py-2 rounded-xl transition"
-      : "text-gray-700 hover:text-orange-600 hover:bg-gray-50 font-semibold px-3 py-2 rounded-xl transition whitespace-nowrap";
+      : "text-gray-700 hover:text-orange-700 hover:bg-gray-50 font-semibold px-3 py-2 rounded-xl transition whitespace-nowrap";
   }
 
   function styleOngletMobile(href: string) {
     return estActif(href)
-      ? "flex flex-col items-center justify-center gap-0.5 text-orange-700 font-extrabold"
-      : "flex flex-col items-center justify-center gap-0.5 text-gray-500 hover:text-orange-600 font-medium";
+      ? "flex flex-col items-center justify-center gap-1 text-orange-700 font-extrabold"
+      : "flex flex-col items-center justify-center gap-1 text-gray-600 hover:text-orange-700 font-semibold";
   }
 
   return (
@@ -70,13 +71,13 @@ function HeaderContenu() {
             </Link>
             <Link
               href="/sos-urgence"
-              className={`ml-1 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap ${
+              className={`ml-1 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap ${
                 estActif("/sos-urgence")
                   ? "bg-red-600 text-white shadow-xs"
                   : "bg-red-50 text-red-700 hover:bg-red-100 border border-red-200/80"
               }`}
             >
-              <span>🚨</span>
+              <Siren className="w-3.5 h-3.5" />
               <span>SOS</span>
             </Link>
           </nav>
@@ -91,12 +92,12 @@ function HeaderContenu() {
       >
         <div className="grid grid-cols-5 items-center text-xs">
           <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
-            <span className="text-lg leading-none">🏠</span>
+            <Home className="w-5 h-5" />
             <span>Accueil</span>
           </Link>
 
           <Link href="/artisans" className={styleOngletMobile("/artisans")}>
-            <span className="text-lg leading-none">🛠️</span>
+            <Wrench className="w-5 h-5" />
             <span>Artisans</span>
           </Link>
 
@@ -105,26 +106,26 @@ function HeaderContenu() {
             className="flex flex-col items-center justify-center -mt-5"
           >
             <span
-              className={`animate-bara-sos w-12 h-12 rounded-2xl text-white shadow-lg flex items-center justify-center text-xl font-black border-4 border-white active:scale-95 transition ${
+              className={`animate-bara-sos w-12 h-12 rounded-2xl text-white shadow-lg flex items-center justify-center border-4 border-white active:scale-95 transition ${
                 estActif("/sos-urgence")
                   ? "bg-red-700"
                   : "bg-red-600 hover:bg-red-700"
               }`}
             >
-              🚨
+              <Siren className="w-6 h-6" />
             </span>
-            <span className="text-xs font-extrabold text-red-600 mt-0.5">
+            <span className="text-xs font-extrabold text-red-700 mt-0.5">
               SOS
             </span>
           </Link>
 
           <Link href="/tarifs" className={styleOngletMobile("/tarifs")}>
-            <span className="text-lg leading-none">💰</span>
+            <Wallet className="w-5 h-5" />
             <span>Tarifs</span>
           </Link>
 
           <Link href="/demande" className={styleOngletMobile("/demande")}>
-            <span className="text-lg leading-none">📋</span>
+            <ClipboardList className="w-5 h-5" />
             <span>Demande</span>
           </Link>
         </div>

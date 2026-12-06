@@ -1,31 +1,52 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
-  Droplets, Zap, Snowflake, Hammer, BrickWall, Paintbrush,
-  Grid2x2, Car, Search, MapPin, ShieldCheck, Camera,
-  MessageSquareHeart, Wrench, ArrowRight,
+  Search,
+  MapPin,
+  ShieldCheck,
+  Camera,
+  Star,
+  Droplets,
+  Zap,
+  Snowflake,
+  Hammer,
+  Paintbrush,
+  Car,
+  KeyRound,
+  LayoutGrid,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { METIERS, COMMUNES } from "@/lib/constantes";
-
-const CATEGORIES_POPULAIRES = [
-  { nom: "Plombier", Icone: Droplets, desc: "Fuites, robinetterie, sanitaires" },
-  { nom: "Électricien", Icone: Zap, desc: "Pannes, tableaux, éclairage" },
-  { nom: "Climatisation / Froid", Icone: Snowflake, desc: "Entretien split, gaz, frigo" },
-  { nom: "Menuisier bois", Icone: Hammer, desc: "Portes, placards, meubles" },
-  { nom: "Maçon", Icone: BrickWall, desc: "Construction, rénovation, dalles" },
-  { nom: "Peintre en bâtiment", Icone: Paintbrush, desc: "Intérieur, façade, décoration" },
-  { nom: "Carreleur", Icone: Grid2x2, desc: "Pose sol, mur, salle de bain" },
-  { nom: "Mécanicien auto", Icone: Car, desc: "Diagnostic, entretien auto" },
-];
 
 export interface StatsReellesBara {
   artisansVerifies: number;
   photosRealisations: number;
   avisClients: number;
 }
+
+const URGENCES_RAPIDES = [
+  { label: "Clim / Split", metier: "Climatisation / Froid", icon: Snowflake, ton: "bg-cyan-50 text-cyan-800 border-cyan-200 hover:bg-cyan-100" },
+  { label: "Fuite d'eau", metier: "Plombier", icon: Droplets, ton: "bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100" },
+  { label: "Panne élec", metier: "Électricien", icon: Zap, ton: "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100" },
+  { label: "Serrure", metier: "Serrurier / Ferronnier / Soudeur", icon: KeyRound, ton: "bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100" },
+  { label: "Mécanique", metier: "Mécanicien auto", icon: Car, ton: "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100" },
+];
+
+const METIERS_VITRINE = [
+  { titre: "Plombier", desc: "Fuites, sanitaires", tarif: "Dès 5 000 FCFA", icon: Droplets, badge: "bg-blue-100 text-blue-700" },
+  { titre: "Électricien", desc: "Pannes, tableaux", tarif: "Dès 5 000 FCFA", icon: Zap, badge: "bg-amber-100 text-amber-700" },
+  { titre: "Climatisation / Froid", desc: "Entretien split, gaz", tarif: "Dès 10 000 FCFA", icon: Snowflake, badge: "bg-cyan-100 text-cyan-700" },
+  { titre: "Menuisier bois", desc: "Portes, placards", tarif: "Sur devis", icon: Hammer, badge: "bg-orange-100 text-orange-700" },
+  { titre: "Peintre en bâtiment", desc: "Intérieur, façade", tarif: "Sur devis", icon: Paintbrush, badge: "bg-purple-100 text-purple-700" },
+  { titre: "Carreleur", desc: "Sol, salle de bain", tarif: "Sur devis", icon: LayoutGrid, badge: "bg-teal-100 text-teal-700" },
+  { titre: "Mécanicien auto", desc: "Diagnostic, entretien", tarif: "Dès 10 000 FCFA", icon: Car, badge: "bg-emerald-100 text-emerald-700" },
+  { titre: "Serrurier / Ferronnier / Soudeur", desc: "Portails, serrures", tarif: "Dès 5 000 FCFA", icon: KeyRound, badge: "bg-rose-100 text-rose-700" },
+];
+
 export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
   const router = useRouter();
   const [metierChoisi, setMetierChoisi] = useState("");
@@ -36,108 +57,180 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
     const params = new URLSearchParams();
     if (metierChoisi) params.set("metier", metierChoisi);
     if (communeChoisie) params.set("commune", communeChoisie);
-    const query = params.toString();
-    router.push(query ? `/artisans?${query}` : "/artisans");
+    const qs = params.toString();
+    router.push(qs ? `/artisans?${qs}` : "/artisans");
   }
-
-  const aDesStatsReelles =
-    stats.artisansVerifies > 0 || stats.photosRealisations > 0 || stats.avisClients > 0;
 
   return (
     <>
-      <section className="bg-gradient-to-br from-orange-600 via-orange-600 to-amber-600 text-white pt-10 pb-14 sm:pt-16 sm:pb-20">
-        <div className="animate-bara-fade-up max-w-5xl mx-auto px-4 text-center">
-          <span className="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 text-white text-xs font-extrabold px-3.5 py-1 rounded-full mb-4">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>DISTRICT D&apos;ABIDJAN • 13 COMMUNES</span>
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-black mb-4 leading-tight tracking-tight">
-            Trouvez un artisan de confiance à Abidjan
-          </h1>
-          <p className="text-orange-50 text-base sm:text-lg mb-7 max-w-2xl mx-auto">
-            Plombiers, électriciens, maçons, menuisiers ou frigoristes près de chez vous. Contact direct et gratuit sur WhatsApp.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8 max-w-lg mx-auto">
-            <Link href="/artisans" className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-white text-orange-800 hover:bg-orange-50 font-black text-sm px-6 py-3.5 rounded-2xl shadow-md transition">
-              <Search className="w-4 h-4" />
-              <span>Je cherche un artisan</span>
-            </Link>
-            <Link href="/auth/register" className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-md transition">
-              <Wrench className="w-4 h-4" />
-              <span>Je suis artisan</span>
-            </Link>
+      <section className="bg-gradient-to-b from-orange-50/90 via-white to-gray-50/40 pt-6 pb-10 px-4 border-b border-orange-100/80">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="inline-flex items-center gap-1.5 bg-white border border-orange-200 text-orange-800 text-xs font-extrabold px-3 py-1 rounded-full shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-orange-700" />
+              <span>District d&apos;Abidjan • 13 Communes • Contact WhatsApp Direct</span>
+            </span>
           </div>
-          <form onSubmit={lancerRecherche} className="bg-white p-3 rounded-2xl shadow-xl max-w-3xl mx-auto flex flex-col sm:flex-row gap-3 text-gray-800">
-            <select aria-label="Choisir un métier" value={metierChoisi} onChange={(e) => setMetierChoisi(e.target.value)} className="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white font-medium">
-              <option value="">Quel métier recherchez-vous ?</option>
-              {METIERS.map((m) => (<option key={m} value={m}>{m}</option>))}
-            </select>
-            <select aria-label="Choisir une commune" value={communeChoisie} onChange={(e) => setCommuneChoisie(e.target.value)} className="sm:w-52 border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white font-medium">
-              <option value="">Toutes les communes</option>
-              {COMMUNES.map((c) => (<option key={c} value={c}>{c}</option>))}
-            </select>
-            <button type="submit" className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold px-6 py-3 rounded-xl transition shrink-0">
-              <Search className="w-4 h-4" />
+
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight">
+            Un artisan de confiance{" "}
+            <span className="text-orange-700">près de chez vous</span>, en 2 minutes.
+          </h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-2.5 max-w-2xl leading-relaxed">
+            Plombiers, électriciens, frigoristes, maçons ou mécaniciens vérifiés à Abidjan. Discutez gratuitement sur WhatsApp, sans aucun intermédiaire.
+          </p>
+
+          <form
+            onSubmit={lancerRecherche}
+            className="mt-6 bg-white p-2.5 sm:p-3 rounded-3xl border border-gray-200 shadow-lg shadow-orange-950/5 grid grid-cols-1 md:grid-cols-12 gap-2.5"
+          >
+            <div className="md:col-span-5 relative flex items-center">
+              <Search className="w-4 h-4 text-orange-700 absolute left-3.5 pointer-events-none" />
+              <label htmlFor="bara-hero-metier" className="sr-only">
+                Quel métier recherchez-vous ?
+              </label>
+              <select
+                id="bara-hero-metier"
+                value={metierChoisi}
+                onChange={(e) => setMetierChoisi(e.target.value)}
+                className="w-full pl-10 pr-3 py-3.5 rounded-2xl bg-gray-50 hover:bg-gray-100/80 border border-gray-200 text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-600"
+              >
+                <option value="">Quel métier recherchez-vous ?</option>
+                {METIERS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="md:col-span-4 relative flex items-center">
+              <MapPin className="w-4 h-4 text-orange-700 absolute left-3.5 pointer-events-none" />
+              <label htmlFor="bara-hero-commune" className="sr-only">
+                Dans quelle commune ?
+              </label>
+              <select
+                id="bara-hero-commune"
+                value={communeChoisie}
+                onChange={(e) => setCommuneChoisie(e.target.value)}
+                className="w-full pl-10 pr-3 py-3.5 rounded-2xl bg-gray-50 hover:bg-gray-100/80 border border-gray-200 text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-600"
+              >
+                <option value="">Toutes les communes d&apos;Abidjan</option>
+                {COMMUNES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="md:col-span-3 bg-orange-700 hover:bg-orange-800 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+            >
               <span>Rechercher</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-        </div>
-      </section>      {aDesStatsReelles && (
-        <section className="max-w-5xl mx-auto px-4 -mt-6 relative z-10">
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {stats.artisansVerifies > 0 && (
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><ShieldCheck className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-lg font-black text-gray-900">{stats.artisansVerifies} artisan{stats.artisansVerifies > 1 ? "s" : ""} vérifié{stats.artisansVerifies > 1 ? "s" : ""}</p>
-                  <p className="text-xs text-gray-600">Identité &amp; WhatsApp contrôlés</p>
-                </div>
-              </div>
-            )}
-            {stats.photosRealisations > 0 && (
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center shrink-0"><Camera className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-lg font-black text-gray-900">{stats.photosRealisations} photo{stats.photosRealisations > 1 ? "s" : ""} de chantiers</p>
-                  <p className="text-xs text-gray-600">Réalisations réelles à Abidjan</p>
-                </div>
-              </div>
-            )}
-            {stats.avisClients > 0 && (
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0"><MessageSquareHeart className="w-5 h-5" /></div>
-                <div>
-                  <p className="text-lg font-black text-gray-900">{stats.avisClients} avis client{stats.avisClients > 1 ? "s" : ""}</p>
-                  <p className="text-xs text-gray-600">Retours après intervention</p>
-                </div>
-              </div>
-            )}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-gray-600 mr-1">Urgences :</span>
+            {URGENCES_RAPIDES.map((u) => {
+              const Icone = u.icon;
+              return (
+                <Link
+                  key={u.label}
+                  href={`/artisans?metier=${encodeURIComponent(u.metier)}`}
+                  className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border transition ${u.ton}`}
+                >
+                  <Icone className="w-3.5 h-3.5" />
+                  <span>{u.label}</span>
+                </Link>
+              );
+            })}
           </div>
-        </section>
-      )}
-      <section className="max-w-6xl mx-auto px-4 mt-6">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-          <span className="inline-flex items-center gap-1 text-xs font-extrabold text-gray-600 shrink-0"><MapPin className="w-3.5 h-3.5 text-orange-700" /><span>Communes :</span></span>
-          <Link href="/artisans" className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-orange-600 text-white shrink-0">Tout Abidjan</Link>
-          {COMMUNES.map((c) => (<Link key={c} href={`/artisans?commune=${encodeURIComponent(c)}`} className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700 hover:border-orange-500 hover:text-orange-700 shrink-0 transition">{c}</Link>))}
+
+          <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl">
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-3 flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm sm:text-base font-black text-gray-900 leading-none">
+                  {stats.artisansVerifies} vérifiés
+                </p>
+                <p className="text-xs text-gray-600 mt-1">Identité contrôlée</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-3 flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center shrink-0">
+                <Camera className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm sm:text-base font-black text-gray-900 leading-none">
+                  {stats.photosRealisations} photos
+                </p>
+                <p className="text-xs text-gray-600 mt-1">Chantiers réels</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-3 flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                <Star className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm sm:text-base font-black text-gray-900 leading-none">
+                  100 % Gratuit
+                </p>
+                <p className="text-xs text-gray-600 mt-1">Zéro commission</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-      <section className="max-w-6xl mx-auto px-4 py-12">
-        <div className="flex items-center justify-between mb-6">
+
+      <section className="max-w-6xl mx-auto px-4 pt-10 pb-4">
+        <div className="flex items-end justify-between gap-2 mb-5">
           <div>
-            <h2 className="text-2xl font-black text-gray-900">Métiers populaires à Abidjan</h2>
-            <p className="text-xs sm:text-sm text-gray-600 mt-0.5">Sélectionnez une spécialité pour voir les artisans disponibles</p>
+            <h2 className="text-xl sm:text-2xl font-black text-gray-900">
+              Métiers les plus demandés à Abidjan
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
+              Tarifs indicatifs transparents • Sélectionnez une spécialité
+            </p>
           </div>
-          <Link href="/artisans" className="inline-flex items-center gap-1 text-xs sm:text-sm text-orange-700 font-extrabold hover:underline shrink-0"><span>Tout l&apos;annuaire</span><ArrowRight className="w-4 h-4" /></Link>
+          <Link
+            href="/artisans"
+            className="text-xs sm:text-sm font-extrabold text-orange-700 hover:underline shrink-0"
+          >
+            Tout l&apos;annuaire →
+          </Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {CATEGORIES_POPULAIRES.map(({ nom, Icone, desc }) => (
-            <Link key={nom} href={`/artisans?metier=${encodeURIComponent(nom)}`} className="group bg-white border border-gray-200 hover:border-orange-500 rounded-2xl p-5 text-center shadow-xs hover:shadow-md transition-all flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 group-hover:bg-orange-600 group-hover:text-white flex items-center justify-center transition-colors"><Icone className="w-6 h-6" /></div>
-              <span className="font-extrabold text-sm text-gray-900 group-hover:text-orange-700 transition-colors">{nom}</span>
-              <span className="text-xs text-gray-600 line-clamp-1">{desc}</span>
-            </Link>
-          ))}
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {METIERS_VITRINE.map((item) => {
+            const Icone = item.icon;
+            return (
+              <Link
+                key={item.titre}
+                href={`/artisans?metier=${encodeURIComponent(item.titre)}`}
+                className="group bg-white hover:bg-orange-50/40 rounded-2xl border border-gray-200 hover:border-orange-300 p-4 transition shadow-2xs flex flex-col justify-between"
+              >
+                <div>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${item.badge}`}>
+                    <Icone className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-sm font-extrabold text-gray-900 group-hover:text-orange-700 leading-snug">
+                    {item.titre}
+                  </h3>
+                  <p className="text-xs text-gray-600 mt-1">{item.desc}</p>
+                </div>
+                <span className="mt-3 inline-block text-xs font-extrabold text-orange-800 bg-orange-50 border border-orange-200/80 px-2.5 py-1 rounded-lg w-fit">
+                  {item.tarif}
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </>
