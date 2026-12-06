@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
             <head>
         {process.env.NEXT_PUBLIC_SUPABASE_URL && (
           <>
@@ -40,6 +40,7 @@ export default function RootLayout({
           </>
         )}
       </head>
+      <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("bara-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >

@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Home, Wrench, Siren, Wallet, ClipboardList } from "lucide-react";
 import AuthButtons from "./AuthButtons";
 import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
+import { BoutonTheme } from "@/components/BoutonTheme";
 
 function HeaderContenu() {
   const pathname = usePathname() || "/";
@@ -48,6 +49,7 @@ function HeaderContenu() {
               </span>
             </Link>
             <BoutonInstallerBara />
+            <BoutonTheme />
           </div>
 
           <nav
