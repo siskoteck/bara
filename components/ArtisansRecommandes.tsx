@@ -21,12 +21,23 @@ export interface ArtisanRecommande {
   realisations?: string[] | string | null;
 }
 
+function estUrlImage(u: string): boolean {
+  const propre = u.split("?")[0].toLowerCase().trim();
+  if (!propre) return false;
+  if (/\.(mp4|webm|mov|avi|mkv|m4v|3gp)$/.test(propre)) return false;
+  return true;
+}
+
 function extrairePhotos(val: unknown): string[] {
-  if (Array.isArray(val)) return val.filter((x): x is string => typeof x === "string" && x.trim().length > 0);
+  if (Array.isArray(val)) {
+    return val.filter((x): x is string => typeof x === "string" && estUrlImage(x));
+  }
   if (typeof val === "string" && val.trim().startsWith("[")) {
     try {
       const parsed = JSON.parse(val);
-      if (Array.isArray(parsed)) return parsed.filter((x): x is string => typeof x === "string" && x.trim().length > 0);
+      if (Array.isArray(parsed)) {
+        return parsed.filter((x): x is string => typeof x === "string" && estUrlImage(x));
+      }
     } catch {}
   }
   return [];
@@ -167,7 +178,7 @@ export function ArtisansRecommandes({
                       <Camera className="w-3.5 h-3.5 text-orange-700" />
                       <span>Réalisations récentes ({photos.length})</span>
                     </p>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className={`grid gap-2 ${photos.length === 1 ? "grid-cols-1" : photos.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                       {photos.map((photoUrl, idx) => (
                         <Link
                           key={idx}

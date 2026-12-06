@@ -46,7 +46,7 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
     .limit(12);
 
   if (!Array.isArray(data)) return [];
-  const tries = [...data].sort((a, b) => (Array.isArray(b.realisations) ? b.realisations.length : 0) - (Array.isArray(a.realisations) ? a.realisations.length : 0));
+  const tries = [...data].sort((a, b) => (Array.isArray(b.realisations) ? b.realisations.filter((u: unknown) => typeof u === "string" && !/\.(mp4|webm|mov|avi|mkv|m4v|3gp)$/i.test(u.split("?")[0])).length : 0) - (Array.isArray(a.realisations) ? a.realisations.filter((u: unknown) => typeof u === "string" && !/\.(mp4|webm|mov|avi|mkv|m4v|3gp)$/i.test(u.split("?")[0])).length : 0));
   return tries.slice(0, 6).map((row) => ({ ...row, disponible: true, telephone: null })) as ArtisanRecommande[];
 }
 
