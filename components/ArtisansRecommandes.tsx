@@ -173,14 +173,15 @@ export function ArtisansRecommandes({
                         <Link
                           key={idx}
                           href={`/artisans/${artisan.id}`}
-                          className="relative h-16 rounded-xl overflow-hidden border border-gray-200 bg-gray-100 block"
+                          className="h-16 w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-100 block"
                         >
                           <Image
                             unoptimized
                             src={photoUrl}
                             alt={`Chantier ${artisan.name} ${idx + 1}`}
-                            fill
-                            className="object-cover hover:scale-105 transition"
+                            width={140}
+                            height={90}
+                            className="w-full h-16 object-cover hover:scale-105 transition"
                           />
                         </Link>
                       ))}

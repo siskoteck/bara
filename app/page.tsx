@@ -44,10 +44,11 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
     .from("artisans_publics")
     .select("id, name, metier, commune, quartier, avatar_url, verifie, note, avis, realisations")
     .order("verifie", { ascending: false })
-    .limit(6);
+    .limit(12);
 
   if (!Array.isArray(data)) return [];
-  return data.map((row) => ({ ...row, disponible: true, telephone: null })) as ArtisanRecommande[];
+  const tries = [...data].sort((a, b) => (Array.isArray(b.realisations) ? b.realisations.length : 0) - (Array.isArray(a.realisations) ? a.realisations.length : 0));
+  return tries.slice(0, 6).map((row) => ({ ...row, disponible: true, telephone: null })) as ArtisanRecommande[];
 }
 
 export default async function HomePage() {
