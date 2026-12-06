@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, MapPin, Star, MessageCircle, ArrowRight, Camera } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
 export interface ArtisanRecommande {
   id: string | number;
@@ -24,7 +26,28 @@ export function ArtisansRecommandes({
 }: {
   artisansInitiaux?: ArtisanRecommande[];
 }) {
-  if (!artisansInitiaux || artisansInitiaux.length === 0) return null;
+  const [artisans, setArtisans] = useState<ArtisanRecommande[]>(artisansInitiaux);
+
+  useEffect(() => {
+    setArtisans(artisansInitiaux);
+    const manqueRealisations = artisansInitiaux.some(
+      (a) => !Array.isArray(a.realisations)
+    );
+    if (!manqueRealisations && artisansInitiaux.length > 0) return;
+
+    supabase
+      .from("artisans_publics")
+      .select("id, name, metier, commune, quartier, disponible, note, avis, avatar_url, verifie, realisations")
+      .order("verifie", { ascending: false })
+      .limit(6)
+      .then(({ data }) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setArtisans(data.map((r) => ({ ...r, telephone: null })) as ArtisanRecommande[]);
+        }
+      });
+  }, [artisansInitiaux]);
+
+  if (!artisans || artisans.length === 0) return null;
 
   return (
     <section className="max-w-6xl mx-auto px-4 pt-6 pb-8">
@@ -46,7 +69,7 @@ export function ArtisansRecommandes({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {artisansInitiaux.map((artisan) => {
+        {artisans.map((artisan) => {
           const initiales = (artisan.name || "A")
             .split(" ")
             .map((p) => p[0])
