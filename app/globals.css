@@ -250,3 +250,103 @@ html.dark textarea {
   color: #f8fafc !important;
   border-color: #334155 !important;
 }
+/* BARA DARK MODE FICHE ARTISAN */
+html.dark [class*="bg-white"],
+html.dark [class*="bg-neutral-50"],
+html.dark [class*="bg-neutral-100"],
+html.dark [class*="bg-stone-50"],
+html.dark [class*="bg-stone-100"],
+html.dark [class*="bg-zinc-50"],
+html.dark [class*="bg-zinc-100"] {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+html.dark [class*="bg-gray-50"],
+html.dark [class*="bg-gray-100"],
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-slate-100"] {
+  background-color: #161f30 !important;
+}
+
+html.dark [class*="bg-orange-50"],
+html.dark [class*="bg-orange-100"] {
+  background-color: rgba(234, 88, 12, 0.16) !important;
+  border-color: rgba(251, 146, 60, 0.32) !important;
+}
+
+html.dark [class*="bg-emerald-50"],
+html.dark [class*="bg-emerald-100"],
+html.dark [class*="bg-green-50"],
+html.dark [class*="bg-green-100"] {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-amber-100"],
+html.dark [class*="bg-yellow-50"],
+html.dark [class*="bg-yellow-100"] {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+
+html.dark [class*="bg-blue-50"],
+html.dark [class*="bg-blue-100"],
+html.dark [class*="bg-sky-50"],
+html.dark [class*="bg-indigo-50"] {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+
+html.dark [class*="from-emerald-50"],
+html.dark [class*="from-amber-50"],
+html.dark [class*="from-blue-50"],
+html.dark [class*="from-gray-50"],
+html.dark [class*="to-emerald-50"],
+html.dark [class*="to-amber-50"],
+html.dark [class*="to-blue-50"],
+html.dark [class*="to-gray-50"] {
+  background-image: linear-gradient(to bottom right, #111827, #161f30) !important;
+}
+
+html.dark [class*="text-gray-9"],
+html.dark [class*="text-gray-8"],
+html.dark [class*="text-slate-9"],
+html.dark [class*="text-slate-8"],
+html.dark [class*="text-neutral-9"],
+html.dark [class*="text-neutral-8"],
+html.dark [class*="text-stone-9"],
+html.dark [class*="text-zinc-9"] {
+  color: #f8fafc !important;
+}
+
+html.dark [class*="text-gray-7"],
+html.dark [class*="text-gray-6"],
+html.dark [class*="text-gray-5"],
+html.dark [class*="text-slate-7"],
+html.dark [class*="text-slate-6"],
+html.dark [class*="text-neutral-7"],
+html.dark [class*="text-neutral-6"] {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-emerald-900,
+html.dark .text-green-800,
+html.dark .text-green-900 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .text-amber-900,
+html.dark .text-yellow-800,
+html.dark .text-yellow-900 {
+  color: #fcd34d !important;
+}
+
+html.dark .text-blue-900 {
+  color: #93c5fd !important;
+}
+
+html.dark .text-orange-900 {
+  color: #fdba74 !important;
+}
