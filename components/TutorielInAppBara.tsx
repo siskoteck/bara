@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   HelpCircle,
@@ -82,6 +83,8 @@ export function TutorielInAppBara() {
   const [ouvert, setOuvert] = useState(false);
   const [profil, setProfil] = useState<"client" | "artisan">("client");
   const [etape, setEtape] = useState(0);
+  const [monte, setMonte] = useState(false);
+  useEffect(() => { setMonte(true); }, []);
 
   const liste = profil === "client" ? ETAPES_CLIENT : ETAPES_ARTISAN;
   const courante = liste[etape];
@@ -107,8 +110,8 @@ export function TutorielInAppBara() {
         <HelpCircle className="w-4 h-4" />
       </button>
 
-      {ouvert && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      {monte && ouvert && createPortal(
+        <div className="fixed inset-0 z-[9999] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white dark:bg-gray-900 w-full max-w-md rounded-3xl border border-gray-200 dark:border-gray-800 p-5 sm:p-6 shadow-2xl relative">
             <button
               type="button"
@@ -222,7 +225,8 @@ export function TutorielInAppBara() {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
