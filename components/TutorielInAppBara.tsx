@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   HelpCircle,
   X,
@@ -84,24 +85,35 @@ export function TutorielInAppBara() {
   const [profil, setProfil] = useState<"client" | "artisan">("client");
   const [etape, setEtape] = useState(0);
   const [monte, setMonte] = useState(false);
+  const pathname = usePathname();
   useEffect(() => {
     setMonte(true);
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const flag = localStorage.getItem("bara-tuto-post-inscription");
-      if (params.get("bienvenue") === "1" || flag) {
-        setProfil(flag === "client" ? "client" : "artisan");
-        setEtape(0);
-        setOuvert(true);
-        localStorage.removeItem("bara-tuto-post-inscription");
-        if (params.has("bienvenue")) {
-          params.delete("bienvenue");
-          const propre = params.toString();
-          window.history.replaceState({}, "", `${window.location.pathname}${propre ? `?${propre}` : ""}`);
-        }
-      }
-    } catch {}
   }, []);
+
+  useEffect(() => {
+    function verifierOuvertureAuto() {
+      try {
+        if (window.location.pathname.startsWith("/auth/")) return;
+        const params = new URLSearchParams(window.location.search);
+        const flag = localStorage.getItem("bara-tuto-post-inscription");
+        if (params.get("bienvenue") === "1" || flag) {
+          setProfil(flag === "client" ? "client" : "artisan");
+          setEtape(0);
+          setOuvert(true);
+          localStorage.removeItem("bara-tuto-post-inscription");
+          if (params.has("bienvenue")) {
+            params.delete("bienvenue");
+            const propre = params.toString();
+            window.history.replaceState({}, "", `${window.location.pathname}${propre ? `?${propre}` : ""}`);
+          }
+        }
+      } catch {}
+    }
+
+    verifierOuvertureAuto();
+    window.addEventListener("bara-ouvrir-tuto", verifierOuvertureAuto);
+    return () => window.removeEventListener("bara-ouvrir-tuto", verifierOuvertureAuto);
+  }, [pathname]);
 
   const liste = profil === "client" ? ETAPES_CLIENT : ETAPES_ARTISAN;
   const courante = liste[etape];

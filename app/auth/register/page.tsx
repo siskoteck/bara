@@ -45,7 +45,6 @@ function FormulaireInscription() {
 
     const formData = new FormData(e.currentTarget);
     if (formData.get("site_web")) {
-      try { localStorage.setItem("bara-tuto-post-inscription", "artisan"); } catch {}
       router.push("/");
       return;
     }
@@ -89,8 +88,8 @@ function FormulaireInscription() {
 
       // La création du profil artisan et du rôle est désormais assurée automatiquement côté base par le trigger SQL on_auth_user_created_bara
 
-      try { localStorage.setItem("bara-tuto-post-inscription", "artisan"); } catch {}
-      router.push(typeCompte === "artisan" ? "/mon-profil" : "/");
+      try { localStorage.setItem("bara-tuto-post-inscription", typeCompte === "artisan" ? "artisan" : "client"); window.dispatchEvent(new Event("bara-ouvrir-tuto")); } catch {}
+      router.push(typeCompte === "artisan" ? "/mon-profil?bienvenue=1" : "/?bienvenue=1");
       router.refresh();
     } catch (err: unknown) {
       const msg = typeof err === "object" && err !== null && "message" in err ? String((err as { message: unknown }).message) : "Erreur inscription.";
