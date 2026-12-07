@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ClipboardList, LogOut, Shield } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 export default function AuthButtons() {
@@ -77,7 +78,7 @@ export default function AuthButtons() {
     router.refresh();
   }
 
-  if (!pret) return <div className="w-24 h-9" />;
+  if (!pret) return <div className="w-20 h-9" />;
 
   if (connecte) {
     const initiale = (nom || "B").trim().charAt(0).toUpperCase();
@@ -87,42 +88,46 @@ export default function AuthButtons() {
         {estAdmin && (
           <Link
             href="/admin"
-            className={`text-xs font-extrabold px-2.5 py-2 rounded-xl transition whitespace-nowrap ${
+            title="Administration BARA"
+            className={`inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-2 rounded-xl transition whitespace-nowrap ${
               pathname.startsWith("/admin")
-                ? "bg-orange-600 text-white shadow-xs"
+                ? "bg-orange-700 text-white shadow-xs"
                 : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
-            ⚙️ Admin
+            <Shield className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Admin</span>
           </Link>
         )}
 
         <Link
           href="/mes-demandes"
-          className={`text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition whitespace-nowrap ${
+          title="Mes demandes"
+          className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-2 rounded-xl transition border whitespace-nowrap ${
             pathname.startsWith("/mes-demandes")
-              ? "bg-orange-600 text-white shadow-xs"
-              : "bg-gray-100 hover:bg-orange-50 text-gray-800 hover:text-orange-700"
+              ? "bg-orange-700 border-orange-700 text-white shadow-xs"
+              : "bg-gray-100 border-gray-200 hover:bg-orange-50 text-gray-800 hover:text-orange-700"
           }`}
         >
-          📋 Mes demandes
+          <ClipboardList className="w-4 h-4 shrink-0" />
+          <span className="hidden sm:inline">Mes demandes</span>
         </Link>
 
         {estArtisan && (
           <Link
             href="/mon-profil"
-            title={`Espace artisan : ${nom || "Mon profil"}`}
-            className={`inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full text-xs sm:text-sm font-bold transition border whitespace-nowrap ${
+            title={`Mon profil artisan : ${nom || "Mon profil"}`}
+            className={`inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full text-xs sm:text-sm font-bold transition border whitespace-nowrap ${
               pathname.startsWith("/mon-profil")
-                ? "bg-orange-600 border-orange-600 text-white shadow-xs"
+                ? "bg-orange-700 border-orange-700 text-white shadow-xs"
                 : "bg-emerald-50/90 border-emerald-300 text-emerald-900 hover:bg-emerald-100"
             }`}
           >
             <span
-              className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
+              className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
                 pathname.startsWith("/mon-profil")
                   ? "bg-white text-orange-700"
-                  : "bg-emerald-600 text-white"
+                  : "bg-emerald-700 text-white"
               }`}
             >
               {initiale}
@@ -138,19 +143,21 @@ export default function AuthButtons() {
           type="button"
           onClick={deconnexion}
           title="Se déconnecter"
-          className="text-xs font-semibold text-gray-500 hover:text-red-600 hover:bg-red-50 px-2.5 py-2 rounded-xl transition whitespace-nowrap"
+          aria-label="Se déconnecter"
+          className="inline-flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-red-600 hover:bg-red-50 transition cursor-pointer shrink-0"
         >
-          Quitter
+          <LogOut className="w-4 h-4 sm:hidden" />
+          <span className="hidden sm:inline">Quitter</span>
         </button>
       </div>
     );
   }
 
   return (
-    <div className="flex items-center gap-2 shrink-0">
+    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <Link
         href="/auth/login"
-        className={`text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition whitespace-nowrap ${
+        className={`text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-2 rounded-xl transition whitespace-nowrap ${
           pathname.startsWith("/auth/login")
             ? "bg-orange-100 text-orange-800"
             : "text-gray-700 hover:bg-gray-100"
@@ -160,10 +167,10 @@ export default function AuthButtons() {
       </Link>
       <Link
         href="/auth/register"
-        className={`text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition shadow-xs whitespace-nowrap ${
+        className={`text-xs sm:text-sm font-extrabold px-3 sm:px-3.5 py-2 rounded-xl transition shadow-xs whitespace-nowrap ${
           pathname.startsWith("/auth/register")
             ? "bg-orange-700 text-white"
-            : "bg-orange-600 text-white hover:bg-orange-700"
+            : "bg-orange-700 text-white hover:bg-orange-800"
         }`}
       >
         S&apos;inscrire
