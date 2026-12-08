@@ -372,3 +372,36 @@ html.dark .text-rose-800,
 html.dark .text-rose-900 {
   color: #fecaca !important;
 }
+
+/* BARA DARK MODE PALETTE TERRAIN (#F7F7F5 / #1C1917 / #57534E / #C2410C) */
+html.dark [class*="bg-[#F7F7F5]"],
+html.dark .bg-\[\#F7F7F5\] {
+  background-color: #0f1523 !important;
+  border-color: #1f2937 !important;
+}
+
+html.dark [class*="text-[#1C1917]"],
+html.dark .text-\[\#1C1917\] {
+  color: #f8fafc !important;
+}
+
+html.dark [class*="text-[#57534E]"],
+html.dark .text-\[\#57534E\] {
+  color: #cbd5e1 !important;
+}
+
+html.dark [class*="text-[#C2410C]"],
+html.dark .text-\[\#C2410C\] {
+  color: #fb923c !important;
+}
+
+html.dark [class*="text-[#047857]"],
+html.dark .text-\[\#047857\] {
+  color: #34d399 !important;
+}
+
+html.dark [class*="border-stone-200"],
+html.dark [class*="border-stone-300"],
+html.dark [class*="border-stone-100"] {
+  border-color: #273244 !important;
+}
