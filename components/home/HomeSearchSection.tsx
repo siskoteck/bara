@@ -51,6 +51,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
   const router = useRouter();
   const [metierChoisi, setMetierChoisi] = useState("");
   const [communeChoisie, setCommuneChoisie] = useState("");
+  const [afficherTousMetiers, setAfficherTousMetiers] = useState(false);
 
   function lancerRecherche(e: React.FormEvent) {
     e.preventDefault();
@@ -77,7 +78,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
             <span className="text-orange-700">près de chez vous</span>, en 2 minutes.
           </h1>
           <p className="text-sm sm:text-base text-gray-600 mt-2.5 max-w-2xl leading-relaxed">
-            Plombiers, électriciens, frigoristes, maçons ou mécaniciens vérifiés à Abidjan. Discutez gratuitement sur WhatsApp, sans aucun intermédiaire.
+            Des artisans à Abidjan, avec badge pour les profils vérifiés. Discutez gratuitement sur WhatsApp, sans aucun intermédiaire.
           </p>
 
           <form
@@ -149,8 +150,8 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
             })}
           </div>
 
-          <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl">
-            <div className="bg-white rounded-2xl border border-gray-200/90 p-3 flex items-center gap-2.5">
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl">
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-2.5 sm:p-3 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -158,11 +159,11 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
                 <p className="text-sm sm:text-base font-black text-gray-900 leading-none">
                   {stats.artisansVerifies} vérifiés
                 </p>
-                <p className="text-xs text-gray-600 mt-1">Identité contrôlée</p>
+                <p className="text-[11px] sm:text-xs text-gray-600 mt-1 leading-tight">Identité contrôlée</p>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-200/90 p-3 flex items-center gap-2.5">
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-2.5 sm:p-3 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center shrink-0">
                 <Camera className="w-5 h-5" />
               </div>
@@ -170,11 +171,11 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
                 <p className="text-sm sm:text-base font-black text-gray-900 leading-none">
                   {stats.photosRealisations} photos
                 </p>
-                <p className="text-xs text-gray-600 mt-1">Chantiers réels</p>
+                <p className="text-[11px] sm:text-xs text-gray-600 mt-1 leading-tight">Chantiers réels</p>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-200/90 p-3 flex items-center gap-2.5">
+            <div className="bg-white rounded-2xl border border-gray-200/90 p-2.5 sm:p-3 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                 <Star className="w-5 h-5" />
               </div>
@@ -182,11 +183,27 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
                 <p className="text-sm sm:text-base font-black text-gray-900 leading-none">
                   100 % Gratuit
                 </p>
-                <p className="text-xs text-gray-600 mt-1">Zéro commission</p>
+                <p className="text-[11px] sm:text-xs text-gray-600 mt-1 leading-tight">Zéro commission</p>
               </div>
             </div>
           </div>
         </div>
+
+        {METIERS_VITRINE.length > 6 && (
+          <div className="mt-4 text-center sm:hidden">
+            <button
+              type="button"
+              onClick={() => setAfficherTousMetiers((v) => !v)}
+              className="inline-flex items-center justify-center gap-1.5 bg-white border border-orange-300 text-orange-700 hover:bg-orange-50 font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              <span>
+                {afficherTousMetiers
+                  ? "Réduire la liste des métiers"
+                  : `Voir tous les métiers (${METIERS_VITRINE.length})`}
+              </span>
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="max-w-6xl mx-auto px-4 pt-10 pb-4">
@@ -208,13 +225,14 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {METIERS_VITRINE.map((item) => {
+          {METIERS_VITRINE.map((item, idx) => {
+            const masqueSurMobile = !afficherTousMetiers && idx >= 6;
             const Icone = item.icon;
             return (
               <Link
                 key={item.titre}
                 href={`/artisans?metier=${encodeURIComponent(item.titre)}`}
-                className="group bg-white hover:bg-orange-50/40 rounded-2xl border border-gray-200 hover:border-orange-300 p-4 transition shadow-2xs flex flex-col justify-between"
+                className={`group bg-white hover:bg-orange-50/40 rounded-2xl border border-gray-200 hover:border-orange-300 p-3.5 sm:p-4 transition shadow-2xs flex-col justify-between ${masqueSurMobile ? "hidden sm:flex" : "flex"}`}
               >
                 <div>
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${item.badge}`}>
@@ -223,7 +241,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
                   <h3 className="text-sm font-extrabold text-gray-900 group-hover:text-orange-700 leading-snug">
                     {item.titre}
                   </h3>
-                  <p className="text-xs text-gray-600 mt-1">{item.desc}</p>
+                  <p className="text-[11px] sm:text-xs text-gray-600 mt-1 leading-tight">{item.desc}</p>
                 </div>
                 <span className="mt-3 inline-block text-xs font-extrabold text-orange-800 bg-orange-50 border border-orange-200/80 px-2.5 py-1 rounded-lg w-fit">
                   {item.tarif}

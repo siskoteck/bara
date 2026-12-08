@@ -46,7 +46,7 @@ export default function RootLayout({
       >
         <Header />
         <Suspense fallback={null}><ScrollTopOnNavigate /></Suspense>
-        <main className="flex-1 min-h-screen">{children}</main>
+        <main className="flex-1 min-h-screen pb-28 md:pb-0">{children}</main>
         <Footer />
         <BoutonWhatsAppSupport />
               <Analytics />

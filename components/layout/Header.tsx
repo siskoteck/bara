@@ -107,16 +107,16 @@ function HeaderContenu() {
 
           <Link
             href="/sos-urgence"
-            className="flex flex-col items-center justify-center -mt-5"
+            className="flex flex-col items-center justify-center -mt-3"
           >
             <span
-              className={`animate-bara-sos w-12 h-12 rounded-2xl text-white shadow-lg flex items-center justify-center border-4 border-white active:scale-95 transition ${
+              className={`animate-bara-sos w-10 h-10 rounded-xl text-white shadow-md flex items-center justify-center border-2 border-white active:scale-95 transition ${
                 estActif("/sos-urgence")
                   ? "bg-red-700"
                   : "bg-red-600 hover:bg-red-700"
               }`}
             >
-              <Siren className="w-6 h-6" />
+              <Siren className="w-5 h-5" />
             </span>
             <span className="text-xs font-extrabold text-red-700 mt-0.5">
               SOS
