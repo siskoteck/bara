@@ -53,19 +53,19 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
 export default async function HomePage() {
   const [stats, artisansInitiaux] = await Promise.all([chargerStatsReelles(), chargerArtisansRecommandesServeur()]);
   return (
-    <div className="bg-gray-50/50">
+    <div className="bg-[#F7F7F5] dark:bg-[#090d16]">
       <BannierePromoOraimo />
       <HomeSearchSection stats={stats} />
       <BannierePub emplacement="accueil" />
       <ArtisansRecommandes artisansInitiaux={artisansInitiaux} />
       <section className="max-w-6xl mx-auto px-4 py-14">
-        <div className="bg-gray-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+        <div className="bg-[#1C1917] dark:bg-[#111827] text-white rounded-xl border border-stone-800 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-orange-400">Espace Professionnel Abidjan</span>
-            <h2 className="text-2xl sm:text-3xl font-black mt-1 mb-2">Vous êtes artisan à Abidjan ?</h2>
+            <span className="text-xs font-semibold uppercase tracking-wider text-orange-400">Espace Professionnel Abidjan</span>
+            <h2 className="text-xl sm:text-2xl font-bold mt-1 mb-2">Vous êtes artisan à Abidjan ?</h2>
             <p className="text-gray-300 text-sm sm:text-base max-w-xl">Créez votre fiche professionnelle gratuitement, montrez vos réalisations et recevez des clients directement sur WhatsApp.</p>
           </div>
-          <Link href="/auth/register" className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-extrabold px-8 py-4 rounded-2xl transition shrink-0 shadow-sm">
+          <Link href="/auth/register" className="inline-flex items-center gap-2 bg-[#C2410C] hover:bg-[#EA580C] text-white font-bold text-sm px-6 py-3.5 rounded-lg transition shrink-0">
             <Wrench className="w-5 h-5" />
             <span>Créer mon profil artisan</span>
           </Link>
