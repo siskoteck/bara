@@ -84,7 +84,7 @@ export function ArtisansRecommandes({
           <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
             Annuaire terrain · Abidjan
           </p>
-          <h2 className="text-lg sm:text-xl font-bold text-[#1C1917] dark:text-slate-100 mt-0.5">
+          <h2 className="text-lg sm:text-xl font-bold text-[#1F2937] dark:text-slate-100 mt-0.5">
             Artisans et chantiers à Abidjan
           </h2>
         </div>
@@ -115,7 +115,7 @@ export function ArtisansRecommandes({
           return (
             <article
               key={artisan.id}
-              className="bg-white dark:bg-[#111827] rounded-xl border border-stone-200 dark:border-slate-800 hover:border-[#C2410C] dark:hover:border-orange-500 p-4 transition flex flex-col justify-between"
+              className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 hover:border-[#C2410C] dark:hover:border-orange-500 p-4 transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start gap-3">
@@ -127,10 +127,10 @@ export function ArtisansRecommandes({
                         alt={artisan.name}
                         width={56}
                         height={56}
-                        className="w-13 h-13 rounded-lg object-cover border border-stone-200 dark:border-slate-700"
+                        className="w-13 h-13 rounded-lg object-cover border border-gray-200 dark:border-slate-700"
                       />
                     ) : (
-                      <div className="w-13 h-13 rounded-lg bg-stone-100 dark:bg-slate-800 text-[#C2410C] dark:text-orange-400 font-bold text-sm flex items-center justify-center border border-stone-200 dark:border-slate-700">
+                      <div className="w-13 h-13 rounded-lg bg-stone-100 dark:bg-slate-800 text-[#C2410C] dark:text-orange-400 font-bold text-sm flex items-center justify-center border border-gray-200 dark:border-slate-700">
                         {initiales}
                       </div>
                     )}
@@ -144,7 +144,7 @@ export function ArtisansRecommandes({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1.5">
-                      <h3 className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-slate-100 truncate">
+                      <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-slate-100 truncate">
                         {artisan.name}
                       </h3>
                       {artisan.verifie && (
@@ -177,8 +177,19 @@ export function ArtisansRecommandes({
                   </div>
                 </div>
 
+                {photos.length === 0 && (
+                  <div className="mt-3.5 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
+                    <span className="text-xs font-medium text-[#C2410C] bg-[#FFF7ED] border border-orange-200 px-2.5 py-0.5 rounded-md">
+                      Nouveau sur BARA
+                    </span>
+                    <span className="text-[11px] text-gray-500">
+                      Profil actif à Abidjan
+                    </span>
+                  </div>
+                )}
+
                 {photos.length > 0 && (
-                  <div className="mt-3.5 pt-3 border-t border-stone-100 dark:border-slate-800">
+                  <div className="mt-3.5 pt-3 border-t border-gray-100 dark:border-slate-800">
                     <p className="text-[11px] font-medium text-[#57534E] dark:text-slate-400 mb-2 inline-flex items-center gap-1">
                       <Camera className="w-3 h-3 text-[#C2410C] dark:text-orange-400" />
                       <span>Réalisations ({photos.length})</span>
@@ -196,7 +207,7 @@ export function ArtisansRecommandes({
                         <Link
                           key={idx}
                           href={`/artisans/${artisan.id}`}
-                          className="h-16 w-full rounded-lg overflow-hidden border border-stone-200 dark:border-slate-700 bg-stone-100 dark:bg-slate-800 block"
+                          className="h-16 w-full rounded-lg overflow-hidden border border-gray-200 dark:border-slate-700 bg-stone-100 dark:bg-slate-800 block"
                         >
                           <Image
                             unoptimized
@@ -213,7 +224,7 @@ export function ArtisansRecommandes({
                 )}
               </div>
 
-              <div className="mt-3.5 pt-3 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div className="mt-3.5 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between gap-2">
                 <Link
                   href={`/artisans/${artisan.id}`}
                   className="text-xs font-medium text-[#57534E] dark:text-slate-300 hover:text-[#C2410C] dark:hover:text-orange-400 transition"

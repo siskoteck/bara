@@ -45,7 +45,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
       className={`bg-white rounded-xl border p-3.5 transition flex flex-col justify-between ${
         urgence
           ? "border-[#B91C1C]/40 hover:border-[#B91C1C]"
-          : "border-stone-200 hover:border-[#C2410C]"
+          : "border-gray-200 hover:border-[#C2410C]"
       }`}
     >
       <Link href={`/artisans/${artisan.id}`} className="flex items-center gap-3 group">
@@ -57,10 +57,10 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
               alt={artisan.name}
               width={64}
               height={64}
-              className="w-12 h-12 rounded-lg object-cover border border-stone-200"
+              className="w-12 h-12 rounded-lg object-cover border border-gray-200"
             />
           ) : (
-            <div className="w-12 h-12 rounded-lg bg-stone-100 text-[#C2410C] font-bold text-sm flex items-center justify-center border border-stone-200">
+            <div className="w-12 h-12 rounded-lg bg-stone-100 text-[#C2410C] font-bold text-sm flex items-center justify-center border border-gray-200">
               {initiales}
             </div>
           )}
@@ -74,7 +74,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <h3 className="font-bold text-[#1C1917] text-sm sm:text-base group-hover:text-[#C2410C] transition truncate">
+            <h3 className="font-bold text-[#1F2937] text-sm sm:text-base group-hover:text-[#C2410C] transition truncate">
               {artisan.name}
             </h3>
             {artisan.verifie && <BadgeVerifie taille="sm" />}
@@ -99,7 +99,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
         </div>
       </Link>
 
-      <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+      <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
         <Link
           href={`/artisans/${artisan.id}`}
           className="inline-flex items-center gap-2 text-xs font-medium text-[#57534E] hover:text-[#C2410C] transition"

@@ -40,9 +40,9 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("bara-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
+      <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("bara-theme");if(t==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#F7F7F5] text-[#1C1917] min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-[#1F2937] min-h-screen flex flex-col`}
       >
         <Header />
         <Suspense fallback={null}><ScrollTopOnNavigate /></Suspense>

@@ -91,7 +91,7 @@ export default function AuthButtons() {
             title="Administration BARA"
             className={`inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-2 rounded-xl transition whitespace-nowrap ${
               pathname.startsWith("/admin")
-                ? "bg-orange-700 text-white shadow-xs"
+                ? "bg-[#C2410C] text-white shadow-xs"
                 : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
@@ -105,7 +105,7 @@ export default function AuthButtons() {
           title="Mes demandes"
           className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-2 rounded-xl transition border whitespace-nowrap ${
             pathname.startsWith("/mes-demandes")
-              ? "bg-orange-700 border-orange-700 text-white shadow-xs"
+              ? "bg-[#C2410C] border-orange-700 text-white shadow-xs"
               : "bg-gray-100 border-gray-200 hover:bg-orange-50 text-gray-800 hover:text-orange-700"
           }`}
         >
@@ -119,7 +119,7 @@ export default function AuthButtons() {
             title={`Mon profil artisan : ${nom || "Mon profil"}`}
             className={`inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full text-xs sm:text-sm font-bold transition border whitespace-nowrap ${
               pathname.startsWith("/mon-profil")
-                ? "bg-orange-700 border-orange-700 text-white shadow-xs"
+                ? "bg-[#C2410C] border-orange-700 text-white shadow-xs"
                 : "bg-emerald-50/90 border-emerald-300 text-emerald-900 hover:bg-emerald-100"
             }`}
           >
@@ -157,7 +157,7 @@ export default function AuthButtons() {
     <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <Link
         href="/auth/login"
-        className={`text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-2 rounded-xl transition whitespace-nowrap ${
+        className={`hidden md:inline-flex text-sm font-medium px-3 py-2 rounded-lg transition whitespace-nowrap ${
           pathname.startsWith("/auth/login")
             ? "bg-orange-100 text-orange-800"
             : "text-gray-700 hover:bg-gray-100"
@@ -167,10 +167,10 @@ export default function AuthButtons() {
       </Link>
       <Link
         href="/auth/register"
-        className={`text-xs sm:text-sm font-extrabold px-3 sm:px-3.5 py-2 rounded-xl transition shadow-xs whitespace-nowrap ${
+        className={`text-xs sm:text-sm font-bold px-3 sm:px-3.5 py-2 rounded-lg transition whitespace-nowrap ${
           pathname.startsWith("/auth/register")
-            ? "bg-orange-700 text-white"
-            : "bg-orange-700 text-white hover:bg-orange-800"
+            ? "bg-[#C2410C] text-white"
+            : "bg-[#C2410C] text-white hover:bg-orange-800"
         }`}
       >
         S&apos;inscrire

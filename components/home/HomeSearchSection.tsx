@@ -117,13 +117,13 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
 
   return (
     <>
-      <section className="bg-[#F7F7F5] dark:bg-[#0f1523] pt-6 pb-8 px-4 border-b border-stone-200 dark:border-slate-800">
+      <section className="bg-[#FFF7ED] dark:bg-[#0f1523] pt-6 pb-8 px-4 border-b border-orange-100 dark:border-slate-800">
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-orange-400 mb-2">
             L&apos;annuaire des vrais artisans d&apos;Abidjan · 13 communes
           </p>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-[#1C1917] dark:text-slate-100 tracking-tight leading-snug">
+          <h1 className="text-2xl sm:text-4xl font-black text-[#1F2937] dark:text-slate-100 tracking-tight leading-snug">
             Trouvez un artisan fiable à Abidjan
           </h1>
           <p className="text-sm sm:text-base text-[#57534E] dark:text-slate-300 mt-2 max-w-2xl leading-relaxed font-normal">
@@ -131,7 +131,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
           </p>
           <form
             onSubmit={lancerRecherche}
-            className="mt-5 bg-white dark:bg-[#111827] p-2 sm:p-2.5 rounded-xl border border-stone-300 dark:border-slate-700 grid grid-cols-1 md:grid-cols-12 gap-2"
+            className="mt-5 bg-white dark:bg-[#111827] p-2 sm:p-2.5 rounded-xl border border-gray-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-12 gap-2"
           >
             <div className="md:col-span-5 relative flex items-center">
               <label htmlFor="bara-hero-metier" className="sr-only">
@@ -141,7 +141,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
                 id="bara-hero-metier"
                 value={metierChoisi}
                 onChange={(e) => setMetierChoisi(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-lg bg-[#F7F7F5] dark:bg-[#1e293b] border border-stone-200 dark:border-slate-700 text-sm font-medium text-[#1C1917] dark:text-slate-100 focus:outline-none focus:border-[#C2410C]"
+                className="w-full px-3.5 py-3 rounded-lg bg-[#F7F7F5] dark:bg-[#1e293b] border border-gray-200 dark:border-slate-700 text-sm font-medium text-[#1F2937] dark:text-slate-100 focus:outline-none focus:border-[#C2410C]"
               >
                 <option value="">Quel métier recherchez-vous ?</option>
                 {METIERS.map((m) => (
@@ -160,7 +160,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
                 id="bara-hero-commune"
                 value={communeChoisie}
                 onChange={(e) => setCommuneChoisie(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-lg bg-[#F7F7F5] dark:bg-[#1e293b] border border-stone-200 dark:border-slate-700 text-sm font-medium text-[#1C1917] dark:text-slate-100 focus:outline-none focus:border-[#C2410C]"
+                className="w-full px-3.5 py-3 rounded-lg bg-[#F7F7F5] dark:bg-[#1e293b] border border-gray-200 dark:border-slate-700 text-sm font-medium text-[#1F2937] dark:text-slate-100 focus:outline-none focus:border-[#C2410C]"
               >
                 <option value="">Toutes les communes d&apos;Abidjan</option>
                 {COMMUNES.map((c) => (
@@ -188,7 +188,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
               <Link
                 key={u.label}
                 href={`/artisans?metier=${encodeURIComponent(u.metier)}`}
-                className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-stone-300 dark:border-slate-700 hover:border-[#C2410C] text-[#1C1917] dark:text-slate-100 transition"
+                className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-gray-200 dark:border-slate-700 hover:border-[#C2410C] text-[#1F2937] dark:text-slate-100 transition"
               >
                 <span className="text-[#C2410C] dark:text-orange-400">
                   <PictogrammeMetierBara code={u.code} className="w-3.5 h-3.5" />
@@ -198,17 +198,17 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
             ))}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-stone-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#57534E] dark:text-slate-300">
+          <div className="mt-5 pt-4 border-t border-gray-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#57534E] dark:text-slate-300">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <span className="w-2 h-2 rounded-full bg-[#047857] dark:bg-emerald-400" />
               <span>
-                <strong className="font-bold text-[#1C1917] dark:text-slate-100">{stats.artisansVerifies}</strong> profil{stats.artisansVerifies > 1 ? "s" : ""} vérifié{stats.artisansVerifies > 1 ? "s" : ""}
+                <strong className="font-bold text-[#1F2937] dark:text-slate-100">{stats.artisansVerifies}</strong> profil{stats.artisansVerifies > 1 ? "s" : ""} vérifié{stats.artisansVerifies > 1 ? "s" : ""}
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium">
               <span className="w-2 h-2 rounded-full bg-[#C2410C] dark:bg-orange-400" />
               <span>
-                <strong className="font-bold text-[#1C1917] dark:text-slate-100">{stats.photosRealisations}</strong> chantiers en photo
+                <strong className="font-bold text-[#1F2937] dark:text-slate-100">{stats.photosRealisations}</strong> chantiers en photo
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium">
@@ -222,7 +222,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
       <section className="max-w-6xl mx-auto px-4 pt-8 pb-4">
         <div className="flex items-end justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-[#1C1917] dark:text-slate-100">
+            <h2 className="text-lg sm:text-xl font-bold text-[#1F2937] dark:text-slate-100">
               Métiers les plus demandés à Abidjan
             </h2>
             <p className="text-xs text-[#57534E] dark:text-slate-300 mt-0.5 font-normal">
@@ -244,15 +244,15 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
               <Link
                 key={item.titre}
                 href={`/artisans?metier=${encodeURIComponent(item.titre)}`}
-                className={`group bg-white dark:bg-[#111827] hover:border-[#C2410C] dark:hover:border-orange-500 rounded-xl border border-stone-200 dark:border-slate-800 p-3 sm:p-3.5 transition flex-col justify-between ${
+                className={`group bg-white dark:bg-[#111827] hover:border-[#C2410C] dark:hover:border-orange-500 rounded-xl border border-gray-200 dark:border-slate-800 p-3 sm:p-3.5 transition flex-col justify-between ${
                   masqueSurMobile ? "hidden sm:flex" : "flex"
                 }`}
               >
                 <div>
-                  <div className="w-8 h-8 rounded-lg bg-orange-50 dark:bg-orange-500/15 text-[#C2410C] dark:text-orange-400 flex items-center justify-center mb-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#FFF7ED] dark:bg-orange-500/15 text-[#C2410C] dark:text-orange-400 flex items-center justify-center mb-2.5">
                     <PictogrammeMetierBara code={item.code} className="w-4 h-4" />
                   </div>
-                  <h3 className="text-sm font-bold text-[#1C1917] dark:text-slate-100 group-hover:text-[#C2410C] dark:group-hover:text-orange-400 leading-snug">
+                  <h3 className="text-sm font-bold text-[#1F2937] dark:text-slate-100 group-hover:text-[#C2410C] dark:group-hover:text-orange-400 leading-snug">
                     {item.titre}
                   </h3>
                   <p className="text-xs text-[#57534E] dark:text-slate-300 mt-0.5">{item.desc}</p>
@@ -270,7 +270,7 @@ export function HomeSearchSection({ stats }: { stats: StatsReellesBara }) {
             <button
               type="button"
               onClick={() => setAfficherTousMetiers((v) => !v)}
-              className="inline-flex items-center justify-center bg-white dark:bg-[#111827] border border-stone-300 dark:border-slate-700 hover:border-[#C2410C] text-[#1C1917] dark:text-slate-100 font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer"
+              className="inline-flex items-center justify-center bg-white dark:bg-[#111827] border border-gray-200 dark:border-slate-700 hover:border-[#C2410C] text-[#1F2937] dark:text-slate-100 font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer"
             >
               {afficherTousMetiers
                 ? "Réduire les métiers"

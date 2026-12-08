@@ -53,7 +53,7 @@ async function chargerArtisansRecommandesServeur(): Promise<ArtisanRecommande[]>
 export default async function HomePage() {
   const [stats, artisansInitiaux] = await Promise.all([chargerStatsReelles(), chargerArtisansRecommandesServeur()]);
   return (
-    <div className="bg-[#F7F7F5] dark:bg-[#090d16]">
+    <div className="bg-white dark:bg-[#090d16]">
       <BannierePromoOraimo />
       <HomeSearchSection stats={stats} />
       <BannierePub emplacement="accueil" />
