@@ -1,0 +1,37 @@
+export const BARA_DESIGN_TOKENS = {
+  couleurs: {
+    clair: {
+      fond: "#F7F7F5",
+      surface: "#FFFFFF",
+      champ: "#F7F7F5",
+      bordure: "#E7E5E4",
+      textePrincipal: "#1C1917",
+      texteSecondaire: "#57534E",
+      primaire: "#C2410C",
+      primaireHover: "#EA580C",
+      verifieWhatsApp: "#047857",
+      verifieWhatsAppHover: "#059669",
+      urgence: "#B91C1C",
+    },
+    sombre: {
+      fond: "#090D16",
+      fondSection: "#0F1523",
+      surface: "#111827",
+      champ: "#1E293B",
+      bordure: "#1F2937",
+      textePrincipal: "#F8FAFC",
+      texteSecondaire: "#CBD5E1",
+      primaire: "#EA580C",
+      primaireTexte: "#FB923C",
+      verifieWhatsApp: "#047857",
+      verifieTexte: "#34D399",
+      urgence: "#DC2626",
+    },
+  },
+  classes: {
+    carte: "bg-white dark:bg-[#111827] rounded-xl border border-stone-200 dark:border-slate-800 hover:border-[#C2410C] transition",
+    boutonPrimaire: "bg-[#C2410C] hover:bg-[#EA580C] text-white font-bold rounded-lg transition",
+    boutonWhatsApp: "bg-[#047857] hover:bg-[#059669] text-white font-semibold rounded-lg transition",
+    champFormulaire: "rounded-lg bg-[#F7F7F5] dark:bg-[#1E293B] border border-stone-200 dark:border-slate-700 text-[#1C1917] dark:text-slate-100 focus:outline-none focus:border-[#C2410C]",
+  },
+} as const;
