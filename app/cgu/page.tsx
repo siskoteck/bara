@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Conditions Générales d'Utilisation (CGU) — BARA Abidjan",
   description:
-    "Règles d'utilisation de la plateforme BARA Abidjan conformément à la législation ivoirienne sur les transactions électroniques et la protection des données.",
+    "Conditions Générales d'Utilisation de BARA Abidjan : règles pour artisans et particuliers, portée du badge Vérifié, signalement d'abus et cadre légal ivoirien.",
 };
 
 export default function CGUPage() {
@@ -18,9 +18,17 @@ export default function CGUPage() {
           Conditions Générales d&apos;Utilisation (CGU)
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
-          Dernière mise à jour : Décembre 2026 — Régies par le droit ivoirien,
-          notamment la <strong>Loi n° 2013-546 du 30 juillet 2013</strong> relative
-          aux transactions électroniques et la{" "}
+          Dernière mise à jour : <strong>9 décembre 2026</strong> — Édité par{" "}
+          <strong>BARA Abidjan</strong> (voir les{" "}
+          <Link
+            href="/mentions-legales"
+            className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
+          >
+            Mentions légales
+          </Link>
+          ). Régies par le droit ivoirien, notamment la{" "}
+          <strong>Loi n° 2013-546 du 30 juillet 2013</strong> relative aux
+          transactions électroniques et la{" "}
           <strong>Loi n° 2013-451 du 19 juin 2013</strong> relative à la lutte
           contre la cybercriminalité.
         </p>
@@ -28,68 +36,104 @@ export default function CGUPage() {
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          1. Objet et gratuité de la mise en relation
+          1. Rôle de la plateforme et relation contractuelle
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          <strong>BARA Abidjan</strong> est un annuaire numérique permettant aux
+          <strong>BARA Abidjan</strong> agit en qualité de plateforme numérique
+          de mise en relation et d&apos;annuaire professionnel permettant aux
           particuliers et entreprises du district d&apos;Abidjan de contacter
-          directement des artisans indépendants (plombiers, électriciens,
-          frigoristes, menuisiers, mécaniciens, etc.) par téléphone ou WhatsApp,
-          sans commission ni intermédiaire financier.
+          directement des artisans indépendants, sans commission ni intermédiaire
+          financier. BARA assure la modération des fiches publiées et
+          l&apos;attribution du badge « Vérifié », mais n&apos;emploie pas les
+          artisans référencés et n&apos;est pas partie aux contrats conclus entre
+          clients et professionnels.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+          Les devis, tarifs, délais d&apos;exécution, garanties et paiements sont
+          convenus directement et sous la seule responsabilité du client et de
+          l&apos;artisan choisi.
         </p>
       </section>
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          2. Statut d&apos;hébergeur technique et responsabilité (Loi n° 2013-546)
+          2. Portée exacte et limites du Badge « Vérifié »
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Conformément à la Loi n° 2013-546 relative aux transactions
-          électroniques, BARA agit exclusivement en qualité de prestataire
-          technique d&apos;hébergement et de mise en relation. BARA n&apos;emploie
-          pas les artisans référencés et n&apos;intervient pas dans la fixation
-          des prix, l&apos;établissement des devis ou le paiement des prestations.
+          Le badge <strong>« Vérifié »</strong> atteste uniquement du{" "}
+          <strong>
+            contrôle de la pièce d&apos;identité et du numéro WhatsApp
+          </strong>{" "}
+          fournis par le professionnel lors de son inscription.
         </p>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          L&apos;exécution des travaux, le respect des délais, les garanties et
-          le règlement relèvent de la seule relation contractuelle entre le
-          client et l&apos;artisan choisi.
+          <strong>Limites de garantie :</strong> ce badge ne garantit ni la
+          compétence technique, ni la qualité du travail effectué, ni
+          l&apos;existence d&apos;une assurance professionnelle, ni la solvabilité
+          financière de l&apos;artisan. Il appartient au client de vérifier les
+          références et de formaliser un devis avant le démarrage des travaux.
         </p>
       </section>
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          3. Engagements des utilisateurs et Badge « Vérifié »
+          3. Engagements des artisans et des particuliers
         </h2>
         <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-700 dark:text-slate-300">
           <li>
-            <strong>Sincérité des informations :</strong> chaque artisan s&apos;engage
-            à renseigner une identité réelle, un numéro WhatsApp actif et des
-            photos de chantiers qu&apos;il a effectivement réalisés.
+            <strong>Engagements des artisans :</strong> fournir une identité
+            exacte, un numéro WhatsApp actif et des photos correspondant
+            exclusivement à leurs propres réalisations.
           </li>
           <li>
-            <strong>Badge « Vérifié » :</strong> attribué après contrôle
-            d&apos;identité et de cohérence professionnelle par l&apos;équipe
-            BARA. Ce badge atteste du contrôle du profil mais ne constitue pas une
-            garantie financière des travaux.
+            <strong>Engagements des particuliers :</strong> publier uniquement
+            des demandes sincères correspondant à un besoin réel de prestation.
+            Lorsqu&apos;un particulier dépose une demande, il accepte que{" "}
+            <strong>
+              son numéro de téléphone soit communiqué aux artisans inscrits
+            </strong>{" "}
+            afin d&apos;être recontacté pour un devis ou une intervention.
           </li>
           <li>
-            <strong>Prévention de la cybercriminalité (Loi n° 2013-451) :</strong>{" "}
-            toute usurpation d&apos;identité, fausse annonce, tentative d&apos;escroquerie
-            ou propos injurieux entraîne la suspension immédiate du compte et peut
-            faire l&apos;objet d&apos;un signalement aux autorités compétentes.
+            <strong>Interdiction du démarchage et du harcèlement (Loi n° 2013-451) :</strong>{" "}
+            il est strictement interdit à tout particulier ou tiers d&apos;utiliser
+            les numéros des artisans collectés sur BARA pour de la publicité non
+            sollicitée, du démarchage commercial ou du harcèlement.
           </li>
         </ul>
       </section>
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          4. Protection des données personnelles et cookies
+          4. Propriété des photos, retrait de contenu et signalement d&apos;abus
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Le traitement des données personnelles et l&apos;utilisation des cookies
-          sur BARA sont régis par la{" "}
-          <strong>Loi n° 2013-450 du 19 juin 2013</strong> (ARTCI) et détaillés
+          Les artisans conservent l&apos;entière propriété intellectuelle de leurs
+          photos de réalisations. En les publiant sur leur fiche, ils autorisent
+          gratuitement BARA à les héberger et à les afficher sur la plateforme
+          pour présenter leur activité aux clients.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+          L&apos;administration de BARA peut retirer sans préavis tout profil,
+          demande, avis ou photo contraire aux présentes CGU. Tout abus ou
+          contenu illicite peut être signalé par e-mail à{" "}
+          <a
+            href="mailto:cv2tcv2t@gmail.com"
+            className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
+          >
+            cv2tcv2t@gmail.com
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
+        <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
+          5. Données personnelles et droit applicable
+        </h2>
+        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+          Le traitement des données personnelles et des cookies est régi par la{" "}
+          <strong>Loi n° 2013-450 du 19 juin 2013</strong> (ARTCI) et détaillé
           dans notre{" "}
           <Link
             href="/confidentialite"
@@ -97,20 +141,9 @@ export default function CGUPage() {
           >
             Politique de confidentialité
           </Link>
-          .
-        </p>
-      </section>
-
-      <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
-        <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          5. Droit applicable et juridiction compétente
-        </h2>
-        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Les présentes CGU sont soumises au droit de la{" "}
-          <strong>République de Côte d&apos;Ivoire</strong>. À défaut de
-          règlement amiable, tout litige relatif à leur interprétation ou leur
-          exécution relève de la compétence exclusive des juridictions
-          d&apos;Abidjan.
+          . Les présentes CGU sont soumises au droit de la{" "}
+          <strong>République de Côte d&apos;Ivoire</strong>, sous la compétence
+          des juridictions d&apos;Abidjan.
         </p>
       </section>
 

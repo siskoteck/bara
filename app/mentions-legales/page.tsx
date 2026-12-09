@@ -18,7 +18,7 @@ export default function MentionsLegalesPage() {
           Mentions légales
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
-          Dernière mise à jour : Décembre 2026 — Publiées conformément aux
+          Dernière mise à jour : 9 décembre 2026 — Publiées conformément aux
           dispositions de la <strong>Loi n° 2013-546 du 30 juillet 2013</strong>{" "}
           relative aux transactions électroniques en Côte d&apos;Ivoire.
         </p>
@@ -80,11 +80,7 @@ export default function MentionsLegalesPage() {
           3. Statut d&apos;intermédiaire et Badge « Vérifié » (Loi n° 2013-546)
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          BARA agit exclusivement en qualité d&apos;hébergeur et d&apos;intermédiaire
-          technique de mise en relation gratuite. Les devis, tarifs, délais et
-          prestations sont convenus directement entre le client et l&apos;artisan.
-          Le badge <em>« Vérifié »</em> atteste du contrôle d&apos;identité et du
-          numéro WhatsApp fournis par le professionnel lors de son inscription.
+          BARA agit en qualité de plateforme numérique de mise en relation et d&apos;annuaire professionnel, assurant une modération des profils et l&apos;attribution du badge « Vérifié », sans être partie aux contrats de prestation conclus entre clients et artisans. Le badge « Vérifié » atteste uniquement du contrôle de la pièce d&apos;identité et du numéro WhatsApp fournis par le professionnel lors de son inscription ; il ne garantit ni la compétence technique, ni la qualité du travail effectué, ni l&apos;assurance professionnelle, ni la solvabilité financière de l&apos;artisan.
         </p>
       </section>
 

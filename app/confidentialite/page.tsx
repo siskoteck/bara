@@ -18,7 +18,7 @@ export default function ConfidentialitePage() {
           Politique de confidentialité
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
-          Dernière mise à jour : Décembre 2026 — Établie conformément à la{" "}
+          Dernière mise à jour : 9 décembre 2026 — Édité par BARA Abidjan (voir les Mentions légales : /mentions-legales). Établie conformément à la{" "}
           <strong>Loi n° 2013-450 du 19 juin 2013</strong> relative à la protection
           des données à caractère personnel en République de Côte d&apos;Ivoire
           (sous le contrôle de l&apos;<strong>ARTCI</strong>).
@@ -78,9 +78,7 @@ export default function ConfidentialitePage() {
           3. Protection des coordonnées, hébergement et durée de conservation
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Afin de lutter contre le démarchage abusif et le spam, les numéros
-          WhatsApp des artisans sont accessibles uniquement aux utilisateurs
-          connectés. Vos données ne sont <strong>jamais vendues, louées ni cédées</strong> à
+          Afin de lutter contre le démarchage abusif et le spam, les numéros WhatsApp des artisans sont accessibles uniquement aux utilisateurs connectés. Lorsqu'un particulier publie une demande de chantier ou de dépannage, son numéro de téléphone est communiqué aux artisans inscrits sur BARA afin qu'ils puissent le contacter pour établir un devis ou intervenir. Vos données ne sont <strong>jamais vendues, louées ni cédées</strong> à
           des tiers commerciaux.
         </p>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
