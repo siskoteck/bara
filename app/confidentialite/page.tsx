@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Politique de confidentialité et Cookies — BARA Abidjan",
   description:
-    "Protection des données personnelles et gestion des cookies sur BARA Abidjan conformément à la Loi n° 2013-450 du 19 juin 2013 (ARTCI Côte d'Ivoire).",
+    "Protection des données personnelles, transfert hors Côte d'Ivoire et gestion des cookies sur BARA Abidjan conformément à la Loi n° 2013-450 du 19 juin 2013 (ARTCI).",
 };
 
 export default function ConfidentialitePage() {
@@ -18,7 +18,15 @@ export default function ConfidentialitePage() {
           Politique de confidentialité
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
-          Dernière mise à jour : 9 décembre 2026 — Édité par BARA Abidjan (voir les Mentions légales : /mentions-legales). Établie conformément à la{" "}
+          Dernière mise à jour : <strong>9 décembre 2026</strong> — Édité par{" "}
+          <strong>Éditeur de BARA Abidjan</strong> (voir les{" "}
+          <Link
+            href="/mentions-legales"
+            className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
+          >
+            Mentions légales
+          </Link>
+          ). Établie conformément à la{" "}
           <strong>Loi n° 2013-450 du 19 juin 2013</strong> relative à la protection
           des données à caractère personnel en République de Côte d&apos;Ivoire
           (sous le contrôle de l&apos;<strong>ARTCI</strong>).
@@ -31,9 +39,10 @@ export default function ConfidentialitePage() {
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
           Le responsable du traitement des données collectées sur la plateforme{" "}
-          <strong>BARA Abidjan</strong> est l&apos;administration de BARA (basée à
-          Abidjan, République de Côte d&apos;Ivoire). Pour toute question relative
-          à vos données personnelles, vous pouvez nous contacter à :{" "}
+          <strong>BARA Abidjan</strong> est l&apos;
+          <strong>Éditeur de BARA Abidjan</strong> (Treichville, Abidjan,
+          République de Côte d&apos;Ivoire). Pour toute demande relative à vos
+          données personnelles, vous pouvez nous écrire à :{" "}
           <a
             href="mailto:cv2tcv2t@gmail.com"
             className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
@@ -57,17 +66,16 @@ export default function ConfidentialitePage() {
             <strong>Artisans inscrits :</strong> nom ou raison sociale, spécialité
             professionnelle, commune et quartier d&apos;intervention, numéro de
             téléphone / WhatsApp, photo de profil, photos de réalisations et,
-            le cas échéant, justificatifs d&apos;identité pour l&apos;attribution du
-            badge « Vérifié ».
+            en cas de demande de badge « Vérifié », copie de la pièce d&apos;identité.
           </li>
           <li>
             <strong>Particuliers / Clients :</strong> nom, adresse e-mail ou
-            numéro de téléphone, commune et description des demandes de chantier
-            ou avis publiés.
+            numéro de téléphone, commune et description des demandes de travaux ou
+            de dépannage publiées.
           </li>
           <li>
             <strong>Base légale :</strong> votre consentement libre, spécifique et
-            éclairé lors de la création de votre compte ou de la publication d&apos;une
+            éclairé lors de la création de votre compte ou du dépôt d&apos;une
             demande, ainsi que l&apos;exécution du service de mise en relation.
           </li>
         </ul>
@@ -75,20 +83,36 @@ export default function ConfidentialitePage() {
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          3. Protection des coordonnées, hébergement et durée de conservation
+          3. Communication des numéros, conservation et transfert hors Côte d&apos;Ivoire
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Afin de lutter contre le démarchage abusif et le spam, les numéros WhatsApp des artisans sont accessibles uniquement aux utilisateurs connectés. Lorsqu'un particulier publie une demande de chantier ou de dépannage, son numéro de téléphone est communiqué aux artisans inscrits sur BARA afin qu'ils puissent le contacter pour établir un devis ou intervenir. Vos données ne sont <strong>jamais vendues, louées ni cédées</strong> à
+          Les numéros WhatsApp des artisans sont accessibles uniquement aux
+          utilisateurs connectés. Lorsqu&apos;un particulier publie une demande de
+          chantier ou de dépannage,{" "}
+          <strong>
+            son numéro de téléphone est communiqué aux artisans inscrits sur BARA
+          </strong>{" "}
+          afin qu&apos;ils puissent le contacter pour établir un devis ou intervenir.
+          Vos données ne sont <strong>jamais vendues, louées ni cédées</strong> à
           des tiers commerciaux.
         </p>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          <strong>Hébergement et sécurité (Art. 26 &amp; 40) :</strong> les données
-          sont hébergées sur des infrastructures cloud sécurisées (chiffrement TLS
-          en transit, contrôle d&apos;accès strict RLS) offrant un niveau de
-          protection conforme aux exigences de la législation ivoirienne. Elles
-          sont conservées tant que votre compte est actif et supprimées sans délai
-          en cas de clôture de compte (à l&apos;exception des journaux techniques de
-          sécurité conservés 12 mois conformément à la loi).
+          <strong>Durée de conservation :</strong> les données de profil et
+          demandes sont conservées tant que votre compte reste actif et
+          supprimées dès la clôture du compte. Les{" "}
+          <strong>pièces d&apos;identité</strong> transmises pour l&apos;attribution
+          du badge « Vérifié » sont conservées uniquement pendant le temps du
+          contrôle, puis supprimées immédiatement après validation ou refus (et au
+          plus tard sous 30 jours). Les journaux techniques sont conservés pendant
+          une durée maximale de 12 mois à des fins de sécurité technique.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+          <strong>Transfert des données hors de Côte d&apos;Ivoire (Art. 26) :</strong>{" "}
+          l&apos;hébergement technique de l&apos;application et de la base de
+          données est assuré par <strong>Vercel Inc.</strong> et{" "}
+          <strong>Supabase Inc.</strong> sur des serveurs situés hors de Côte
+          d&apos;Ivoire (États-Unis / Union Européenne), sous réserve des
+          formalités et vérifications requises auprès de l&apos;<strong>ARTCI</strong>.
         </p>
       </section>
 
@@ -100,22 +124,21 @@ export default function ConfidentialitePage() {
           4. Politique relative aux cookies et traceurs
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Conformément aux dispositions de la Loi n° 2013-450 et aux
-          recommandations de l&apos;ARTCI, BARA distingue deux catégories de traceurs :
+          Conformément à la Loi n° 2013-450 et aux recommandations de
+          l&apos;ARTCI, BARA distingue deux catégories de traceurs :
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-700 dark:text-slate-300">
           <li>
-            <strong>Traceurs strictement nécessaires (exemptés de consentement) :</strong>{" "}
-            maintien de votre session authentifiée (Supabase Auth), sécurité
-            anti-fraude, mémorisation de votre préférence d&apos;affichage (thème
-            clair/sombre) et sauvegarde de votre choix relatif aux cookies.
+            <strong>Traceurs strictement nécessaires :</strong> maintien de votre
+            session authentifiée (Supabase Auth), sécurité anti-fraude,
+            mémorisation de votre préférence d&apos;affichage (thème clair/sombre)
+            et sauvegarde de votre choix cookies.
           </li>
           <li>
             <strong>Mesure d&apos;audience technique :</strong> statistiques de
             fréquentation destinées à améliorer la rapidité du site sur les réseaux
-            mobiles ivoiriens. Vous pouvez accepter ou refuser ces traceurs à tout
-            moment via le bandeau de gestion des cookies ou les paramètres de votre
-            navigateur.
+            mobiles ivoiriens. Vous pouvez accepter ou refuser ces traceurs via le
+            bandeau de gestion des cookies.
           </li>
         </ul>
       </section>
@@ -125,28 +148,26 @@ export default function ConfidentialitePage() {
           5. Vos droits et recours auprès de l&apos;ARTCI (Art. 28 à 31)
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;opposition
-          et de suppression de l&apos;ensemble de vos données personnelles. Vous pouvez
-          exercer ces droits directement depuis votre espace{" "}
+          Vous disposez d&apos;un droit d&apos;accès, de rectification,
+          d&apos;opposition et de suppression de vos données personnelles depuis
+          votre espace{" "}
           <Link
             href="/mon-profil"
             className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
           >
             Mon profil
           </Link>{" "}
-          (y compris la suppression définitive de votre compte en 1 clic) ou par
-          e-mail à{" "}
+          ou en écrivant à{" "}
           <a
             href="mailto:cv2tcv2t@gmail.com"
             className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
           >
             cv2tcv2t@gmail.com
           </a>
-          .
-        </p>
-        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          En cas de réclamation non résolue, vous avez également le droit de
-          saisir l&apos;<strong>Autorité de Régulation des Télécommunications/TIC de Côte d&apos;Ivoire (ARTCI)</strong>{" "}
+          . En cas de réclamation non résolue, vous pouvez saisir l&apos;
+          <strong>
+            Autorité de Régulation des Télécommunications/TIC de Côte d&apos;Ivoire (ARTCI)
+          </strong>{" "}
           à Abidjan.
         </p>
       </section>
@@ -162,7 +183,7 @@ export default function ConfidentialitePage() {
           href="/cgu"
           className="text-[#C2410C] dark:text-orange-400 hover:underline"
         >
-          Conditions Générales d&apos;Utilisation (CGU) →
+          Conditions d&apos;utilisation (CGU) →
         </Link>
       </div>
     </div>

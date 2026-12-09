@@ -106,6 +106,9 @@ export function Footer() {
             <Link href="/confidentialite" className="hover:text-gray-300">
               Confidentialité
             </Link>
+            <Link href="/cgu" className="hover:text-gray-300">
+              Conditions d&apos;utilisation
+            </Link>
           </div>
         </div>
       </div>

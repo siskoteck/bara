@@ -19,7 +19,7 @@ export default function CGUPage() {
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
           Dernière mise à jour : <strong>9 décembre 2026</strong> — Édité par{" "}
-          <strong>BARA Abidjan</strong> (voir les{" "}
+          <strong>Éditeur de BARA Abidjan</strong> (voir les{" "}
           <Link
             href="/mentions-legales"
             className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
@@ -44,9 +44,8 @@ export default function CGUPage() {
           particuliers et entreprises du district d&apos;Abidjan de contacter
           directement des artisans indépendants, sans commission ni intermédiaire
           financier. BARA assure la modération des fiches publiées et
-          l&apos;attribution du badge « Vérifié », mais n&apos;emploie pas les
-          artisans référencés et n&apos;est pas partie aux contrats conclus entre
-          clients et professionnels.
+          l&apos;attribution du badge « Vérifié », sans être partie aux contrats
+          de prestation conclus entre clients et artisans.
         </p>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
           Les devis, tarifs, délais d&apos;exécution, garanties et paiements sont
@@ -64,14 +63,10 @@ export default function CGUPage() {
           <strong>
             contrôle de la pièce d&apos;identité et du numéro WhatsApp
           </strong>{" "}
-          fournis par le professionnel lors de son inscription.
-        </p>
-        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          <strong>Limites de garantie :</strong> ce badge ne garantit ni la
-          compétence technique, ni la qualité du travail effectué, ni
-          l&apos;existence d&apos;une assurance professionnelle, ni la solvabilité
-          financière de l&apos;artisan. Il appartient au client de vérifier les
-          références et de formaliser un devis avant le démarrage des travaux.
+          fournis par le professionnel lors de son inscription ; il ne garantit
+          ni la compétence technique, ni la qualité du travail effectué, ni
+          l&apos;assurance professionnelle, ni la solvabilité financière de
+          l&apos;artisan.
         </p>
       </section>
 
@@ -105,7 +100,7 @@ export default function CGUPage() {
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          4. Propriété des photos, retrait de contenu et signalement d&apos;abus
+          4. Propriété des photos, signalement et retrait de contenu
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
           Les artisans conservent l&apos;entière propriété intellectuelle de leurs
@@ -114,9 +109,9 @@ export default function CGUPage() {
           pour présenter leur activité aux clients.
         </p>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          L&apos;administration de BARA peut retirer sans préavis tout profil,
-          demande, avis ou photo contraire aux présentes CGU. Tout abus ou
-          contenu illicite peut être signalé par e-mail à{" "}
+          L&apos;<strong>Éditeur de BARA Abidjan</strong> peut retirer sans
+          préavis tout profil, demande ou photo ne respectant pas les présentes
+          CGU. Tout abus ou contenu illicite peut être signalé par e-mail à{" "}
           <a
             href="mailto:cv2tcv2t@gmail.com"
             className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"

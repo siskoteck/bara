@@ -18,15 +18,15 @@ export default function MentionsLegalesPage() {
           Mentions légales
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
-          Dernière mise à jour : 9 décembre 2026 — Publiées conformément aux
-          dispositions de la <strong>Loi n° 2013-546 du 30 juillet 2013</strong>{" "}
+          Dernière mise à jour : <strong>9 décembre 2026</strong> — Publiées
+          conformément à la <strong>Loi n° 2013-546 du 30 juillet 2013</strong>{" "}
           relative aux transactions électroniques en Côte d&apos;Ivoire.
         </p>
       </div>
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          1. Éditeur et Directeur de publication
+          1. Éditeur de la plateforme
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
           La plateforme <strong>BARA Abidjan</strong> (accessible à l&apos;adresse{" "}
@@ -37,8 +37,7 @@ export default function MentionsLegalesPage() {
         </p>
         <ul className="text-sm space-y-1.5 text-gray-700 dark:text-slate-300">
           <li>
-            <strong>Siège / Zone d&apos;activité :</strong> Abidjan, République de
-            Côte d&apos;Ivoire
+            <strong>Éditeur / Directeur de publication :</strong> Éditeur de BARA Abidjan (Treichville, Abidjan, Côte d&apos;Ivoire)
           </li>
           <li>
             <strong>Contact e-mail officiel :</strong>{" "}
@@ -77,10 +76,23 @@ export default function MentionsLegalesPage() {
 
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-7 space-y-2.5">
         <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
-          3. Statut d&apos;intermédiaire et Badge « Vérifié » (Loi n° 2013-546)
+          3. Statut de la plateforme et Badge « Vérifié »
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-          BARA agit en qualité de plateforme numérique de mise en relation et d&apos;annuaire professionnel, assurant une modération des profils et l&apos;attribution du badge « Vérifié », sans être partie aux contrats de prestation conclus entre clients et artisans. Le badge « Vérifié » atteste uniquement du contrôle de la pièce d&apos;identité et du numéro WhatsApp fournis par le professionnel lors de son inscription ; il ne garantit ni la compétence technique, ni la qualité du travail effectué, ni l&apos;assurance professionnelle, ni la solvabilité financière de l&apos;artisan.
+          BARA agit en qualité de plateforme numérique de mise en relation et
+          d&apos;annuaire professionnel, assurant une modération des profils et
+          l&apos;attribution du badge « Vérifié », sans être partie aux contrats
+          de prestation conclus entre clients et artisans.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+          Le badge <strong>« Vérifié »</strong> atteste uniquement du{" "}
+          <strong>
+            contrôle de la pièce d&apos;identité et du numéro WhatsApp
+          </strong>{" "}
+          fournis par le professionnel lors de son inscription ; il ne garantit
+          ni la compétence technique, ni la qualité du travail effectué, ni
+          l&apos;assurance professionnelle, ni la solvabilité financière de
+          l&apos;artisan.
         </p>
       </section>
 
@@ -108,7 +120,7 @@ export default function MentionsLegalesPage() {
           href="/cgu"
           className="text-[#C2410C] dark:text-orange-400 hover:underline"
         >
-          Conditions Générales d&apos;Utilisation (CGU) →
+          Conditions d&apos;utilisation (CGU) →
         </Link>
       </div>
     </div>
