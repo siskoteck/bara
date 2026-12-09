@@ -409,6 +409,10 @@ export default function DemandePage() {
           />
         </div>
 
+        <p className="text-xs text-gray-600 dark:text-slate-300 bg-[#FFF7ED] dark:bg-slate-800/80 border border-orange-200 dark:border-slate-700 rounded-lg p-3 leading-relaxed">
+          En envoyant cette demande, vous acceptez que <strong>votre numéro de téléphone soit communiqué aux artisans inscrits sur BARA</strong> afin qu&apos;ils puissent vous recontacter pour établir un devis ou intervenir.
+        </p>
+
         {error && (
           <div className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">
             {error}

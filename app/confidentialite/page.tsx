@@ -19,7 +19,7 @@ export default function ConfidentialitePage() {
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1.5">
           Dernière mise à jour : <strong>9 décembre 2026</strong> — Édité par{" "}
-          <strong>Éditeur de BARA Abidjan</strong> (voir les{" "}
+          <strong>Siskoteck</strong> (voir les{" "}
           <Link
             href="/mentions-legales"
             className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline"
@@ -39,8 +39,7 @@ export default function ConfidentialitePage() {
         </h2>
         <p className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
           Le responsable du traitement des données collectées sur la plateforme{" "}
-          <strong>BARA Abidjan</strong> est l&apos;
-          <strong>Éditeur de BARA Abidjan</strong> (Treichville, Abidjan,
+          <strong>BARA Abidjan</strong> est <strong>Siskoteck</strong> (Treichville, Abidjan,
           République de Côte d&apos;Ivoire). Pour toute demande relative à vos
           données personnelles, vous pouvez nous écrire à :{" "}
           <a

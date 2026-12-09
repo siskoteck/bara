@@ -37,7 +37,7 @@ export default function MentionsLegalesPage() {
         </p>
         <ul className="text-sm space-y-1.5 text-gray-700 dark:text-slate-300">
           <li>
-            <strong>Éditeur / Directeur de publication :</strong> Éditeur de BARA Abidjan (Treichville, Abidjan, Côte d&apos;Ivoire)
+            <strong>Éditeur / Directeur de publication :</strong> Siskoteck (Treichville, Abidjan, Côte d&apos;Ivoire)
           </li>
           <li>
             <strong>Contact e-mail officiel :</strong>{" "}

@@ -294,6 +294,26 @@ function FormulaireInscription() {
             </div>
           )}
 
+          <label htmlFor="accepte-cgu-bara" className="flex items-start gap-2.5 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
+            <input
+              id="accepte-cgu-bara"
+              type="checkbox"
+              required
+              className="mt-0.5 rounded border-gray-300 text-[#C2410C] focus:ring-[#C2410C]"
+            />
+            <span>
+              J&apos;ai au moins 18 ans (ou l&apos;accord de mon représentant légal) et j&apos;accepte les{" "}
+              <Link href="/cgu" target="_blank" className="text-[#C2410C] font-semibold hover:underline">
+                Conditions Générales d&apos;Utilisation
+              </Link>{" "}
+              et la{" "}
+              <Link href="/confidentialite" target="_blank" className="text-[#C2410C] font-semibold hover:underline">
+                Politique de confidentialité
+              </Link>
+              .
+            </span>
+          </label>
+
           {erreur && <div className="text-red-600 text-xs bg-red-50 p-3 rounded-lg">{erreur}</div>}
 
           <button
