@@ -8,7 +8,6 @@ import { Header } from "@/components/layout/Header";
 import { TrackerVisite } from "@/components/TrackerVisite";
 import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import { Footer } from "@/components/layout/Footer";
-import { BoutonWhatsAppSupport } from "@/components/BoutonWhatsAppSupport";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,7 +49,6 @@ export default function RootLayout({
         <main className="flex-1 min-h-screen pb-28 md:pb-0">{children}</main>
         <Footer />
         <BandeauCookiesBara />
-        <BoutonWhatsAppSupport />
               <Analytics />
         <Suspense fallback={null}><TrackerVisite /></Suspense>
       </body>
