@@ -1,3 +1,4 @@
+import { BandeauCookiesBara } from "@/components/BandeauCookiesBara";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
@@ -48,6 +49,7 @@ export default function RootLayout({
         <Suspense fallback={null}><ScrollTopOnNavigate /></Suspense>
         <main className="flex-1 min-h-screen pb-28 md:pb-0">{children}</main>
         <Footer />
+        <BandeauCookiesBara />
         <BoutonWhatsAppSupport />
               <Analytics />
         <Suspense fallback={null}><TrackerVisite /></Suspense>
