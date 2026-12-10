@@ -326,6 +326,7 @@ export default function MonProfilPage() {
                 )
               }
             />
+            </div>
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -475,7 +476,6 @@ export default function MonProfilPage() {
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="07 00 00 00 00"
             />
-            </div>
             <p className="text-xs text-emerald-700 font-semibold mt-1">
               * Obligatoire — Ce 1er numéro doit être actif sur WhatsApp.
             </p>
