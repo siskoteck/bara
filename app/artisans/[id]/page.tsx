@@ -240,7 +240,7 @@ export default async function FicheArtisanPage({
               {artisan.verifie && (
                 <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Artisan vérifié</span>
+                  <span>Identité contrôlée par BARA</span>
                 </span>
               )}
 
@@ -268,6 +268,55 @@ export default async function FicheArtisanPage({
             </div>
           </div>
         </div>
+      </section>
+
+            {/* Bloc confiance 5 secondes (C3) */}
+      <section className="bg-white rounded-xl border border-gray-200 p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className={`w-4 h-4 shrink-0 ${artisan.verifie ? "text-[#047857]" : "text-gray-400"}`} />
+          <span className="font-semibold text-[#1F2937]">
+            {artisan.verifie ? "Identité contrôlée par BARA" : "Profil inscrit sur BARA"}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Camera className="w-4 h-4 shrink-0 text-[#C2410C]" />
+          <span className="font-semibold text-[#1F2937]">
+            {realisations.length} photo{realisations.length > 1 ? "s" : ""} de chantiers
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <MapPin className="w-4 h-4 shrink-0 text-[#C2410C]" />
+          <span className="font-semibold text-[#1F2937] truncate">
+            Zone : {artisan.commune || "Abidjan"}{artisan.quartier ? ` · ${artisan.quartier}` : ""}
+          </span>
+        </div>
+      </section>
+
+      {/* Chantiers réalisés (A3) — au-dessus du texte long */}
+      <section className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm sm:text-base font-black text-[#1F2937]">
+            Chantiers réalisés ({realisations.length})
+          </h2>
+          {realisations.length > 0 && (
+            <span className="text-xs text-gray-500">
+              {artisan.metier} · {artisan.commune || "Abidjan"}
+            </span>
+          )}
+        </div>
+        {realisations.length > 0 ? (
+          <GalerieRealisationsLightbox
+            photos={realisations}
+            nomArtisan={formaterNomPropre(artisan.name)}
+            metier={artisan.metier}
+            commune={artisan.commune}
+            quartier={artisan.quartier}
+          />
+        ) : (
+          <p className="text-xs sm:text-sm text-gray-600 bg-[#FFF7ED] border border-orange-200 rounded-lg p-3.5">
+            Pas encore de photo. Demandez des exemples sur WhatsApp.
+          </p>
+        )}
       </section>
 
       {/* 3. À propos */}
@@ -324,21 +373,7 @@ export default async function FicheArtisanPage({
         </div>
       </section>
       {/* 5. Portfolio / Réalisations (galerie avec zoom) */}
-      {realisations.length > 0 && (
-        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
-          <h2 className="text-sm sm:text-base font-black text-gray-900 flex items-center gap-1.5">
-            <Camera className="w-4 h-4 text-orange-700" />
-            <span>Réalisations & Chantiers ({realisations.length})</span>
-          </h2>
-          <GalerieRealisationsLightbox
-            photos={realisations}
-            nomArtisan={formaterNomPropre(artisan.name)}
-            metier={artisan.metier}
-            commune={artisan.commune}
-            quartier={artisan.quartier}
-          />
-        </section>
-      )}
+      
 
       {/* 6. Avis clients */}
       <SectionAvisArtisan

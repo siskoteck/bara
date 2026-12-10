@@ -13,7 +13,7 @@ export function BadgeVerifie({
       <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-white text-emerald-600 text-xs font-black leading-none">
         ✓
       </span>
-      <span>Identité vérifiée</span>
+      <span>Identité contrôlée par BARA</span>
     </span>
   );
 }

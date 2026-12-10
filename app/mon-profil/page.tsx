@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { estFicheComplete } from "@/lib/utils";
 import { construireLienWhatsAppArtisan } from "@/lib/whatsapp";
 import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE, MOYENS_LIVRAISON } from "@/lib/constantes";
 import { AvatarUpload } from "@/components/AvatarUpload";
@@ -266,7 +267,7 @@ export default function MonProfilPage() {
           <h1 className="text-2xl font-bold text-gray-900">Mon profil</h1>
           <span className="inline-flex items-center gap-2 bg-green-100 text-green-800 border border-green-300 text-xs font-bold px-3 py-1 rounded-full">
             <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse" />
-            Profil connecté et visible
+            {estFicheComplete(fiche) ? "Fiche complète · Prioritaire" : "Fiche incomplète (< 2 photos)"}
           </span>
         </div>
         <p className="text-gray-600 mb-6">

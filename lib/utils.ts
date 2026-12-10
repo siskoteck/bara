@@ -52,3 +52,21 @@ export function formaterNomPropre(valeur: string | null | undefined): string {
     )
     .join(" ");
 }
+
+
+export function estFicheComplete(artisan: {
+  name?: string | null;
+  metier?: string | null;
+  commune?: string | null;
+  telephone?: string | null;
+  realisations?: string[] | null;
+}): boolean {
+  const nbPhotos = Array.isArray(artisan.realisations) ? artisan.realisations.length : 0;
+  return Boolean(
+    artisan.name?.trim() &&
+      artisan.metier?.trim() &&
+      artisan.commune?.trim() &&
+      artisan.telephone?.trim() &&
+      nbPhotos >= 2
+  );
+}
