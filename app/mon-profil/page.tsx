@@ -235,11 +235,11 @@ export default function MonProfilPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
       <div className="bg-white rounded-2xl shadow-sm border p-6 sm:p-8">
-        {(!fiche.realisations || fiche.realisations.length < 2) && (
-          <div className="mb-5 rounded-xl bg-[#FFF7ED] dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {(!fiche.realisations || fiche.realisations.length < 2) ? (
+          <div className="sticky top-18 z-30 mb-5 rounded-xl bg-[#FFF7ED] dark:bg-slate-900 border border-orange-300 dark:border-orange-500/40 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
-                Étape clé pour recevoir des clients
+                Étape clé ({fiche.realisations?.length ?? 0}/2 photos)
               </p>
               <p className="text-sm font-bold text-[#1F2937] dark:text-slate-100 mt-0.5">
                 Ajoutez au moins 2 photos de vos chantiers
@@ -250,11 +250,15 @@ export default function MonProfilPage() {
             </div>
             <button
               type="button"
-              onClick={() => document.getElementById("bloc-photos-chantiers")?.scrollIntoView({ behavior: "smooth" })}
-              className="shrink-0 bg-[#C2410C] hover:bg-[#EA580C] text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer"
+              onClick={() => document.getElementById("bloc-photos-chantiers")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+              className="shrink-0 bg-[#C2410C] hover:bg-[#EA580C] text-white text-xs font-bold px-3.5 py-2.5 rounded-lg transition cursor-pointer"
             >
               Ajouter mes photos ↓
             </button>
+          </div>
+        ) : (
+          <div className="mb-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-3.5 text-xs sm:text-sm font-semibold text-[#047857] dark:text-emerald-300">
+            Parfait. Votre fiche est maintenant prioritaire dans l&apos;annuaire.
           </div>
         )}
 
@@ -270,36 +274,7 @@ export default function MonProfilPage() {
           contacter sur WhatsApp.
         </p>
 
-        {fiche.verifie ? (
-          <div className="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 flex items-center gap-3">
-            <span className="text-xl">✅</span>
-            <div>
-              <p className="text-sm font-bold text-green-900">
-                Profil vérifié par l&apos;équipe BARA
-              </p>
-              <p className="text-xs text-green-700">
-                Votre badge ✓ Vérifié rassure les clients et vous place en tête des résultats.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-bold text-amber-900">
-                Obtenir le badge « ✓ Vérifié »
-              </p>
-              <p className="text-xs text-amber-800 mt-0.5">
-                Envoyez-nous une photo de votre pièce d&apos;identité ou carte professionnelle pour activer votre badge de confiance.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl text-center shrink-0 transition"
-            >
-              💬 Demander le badge
-            </Link>
-          </div>
-        )}
+        
 
         {userId && (
           <div className="space-y-4 mb-6">
@@ -329,6 +304,40 @@ export default function MonProfilPage() {
             </div>
           </div>
         )}
+        {fiche.verifie ? (
+          <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+            <div>
+              <p className="text-sm font-bold text-emerald-900">
+                Profil vérifié par l&apos;équipe BARA
+              </p>
+              <p className="text-xs text-emerald-800">
+                Votre badge Vérifié rassure les clients et vous place en tête des résultats.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className={`mb-6 p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
+            (fiche.realisations?.length ?? 0) < 2
+              ? "bg-gray-50 border-gray-200 opacity-85"
+              : "bg-[#FFF7ED] border-orange-200"
+          }`}>
+            <div>
+              <p className="text-sm font-bold text-[#1F2937]">
+                Optionnel : Obtenir le badge « Vérifié »
+              </p>
+              <p className="text-xs text-gray-600 mt-0.5">
+                Envoyez une photo de votre pièce d&apos;identité pour activer votre badge de confiance.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="border border-gray-300 bg-white hover:border-[#C2410C] text-[#1F2937] text-xs font-semibold px-3.5 py-2 rounded-lg text-center shrink-0 transition"
+            >
+              Demander le badge →
+            </Link>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-between gap-4">
             <div>
