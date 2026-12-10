@@ -156,7 +156,205 @@ function FormulaireInscription() {
       setLoading(false);
     }
   }
-                    placeholder="Retapez le même mot de passe"
+  const estModeArtisan = typeCompte === "artisan";
+
+  return (
+    <div className="max-w-lg mx-auto px-4 py-8 sm:py-10 text-[#1F2937] dark:text-slate-100">
+      <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-5 sm:p-8">
+        <div className="mb-5">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+              Gratuit · 2 min · Abidjan
+            </span>
+            <Link
+              href="/qr-inscription"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] dark:text-orange-400 bg-[#FFF7ED] dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 px-2.5 py-1 rounded-md hover:border-[#C2410C] transition"
+            >
+              <QrCode className="w-3.5 h-3.5" />
+              <span>Code QR</span>
+            </Link>
+          </div>
+
+          <h1 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-slate-100">
+            {estModeArtisan
+              ? "Créez votre fiche artisan gratuite"
+              : "Trouvez un artisan à Abidjan"}
+          </h1>
+          <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1">
+            {estModeArtisan
+              ? "Présentez votre métier et recevez des clients directement sur WhatsApp."
+              : "Inscrivez-vous en 1 minute pour contacter les artisans et publier vos demandes."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFF7ED] dark:bg-slate-800/80 border border-orange-200/80 dark:border-slate-700 rounded-lg mb-5">
+          <button
+            type="button"
+            onClick={() => {
+              setTypeCompte("client");
+              setEtapeArtisan(1);
+              setErreur("");
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              !estModeArtisan
+                ? "bg-white dark:bg-[#111827] text-[#1F2937] dark:text-slate-100 border border-gray-200 dark:border-slate-700"
+                : "text-gray-600 dark:text-slate-300 hover:text-[#1F2937]"
+            }`}
+          >
+            <User className="w-4 h-4 text-[#C2410C] dark:text-orange-400" />
+            <span>Particulier / Client</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTypeCompte("artisan");
+              setEtapeArtisan(1);
+              setErreur("");
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              estModeArtisan
+                ? "bg-[#C2410C] text-white"
+                : "text-gray-600 dark:text-slate-300 hover:text-[#1F2937]"
+            }`}
+          >
+            <Wrench className="w-4 h-4" />
+            <span>Je suis artisan</span>
+          </button>
+        </div>
+        {estModeArtisan && (
+          <div className="mb-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1.5">
+              <span className={etapeArtisan === 1 ? "text-[#C2410C] dark:text-orange-400" : ""}>
+                Étape 1/2 : Vos identifiants
+              </span>
+              <span className={etapeArtisan === 2 ? "text-[#C2410C] dark:text-orange-400" : ""}>
+                Étape 2/2 : Votre activité
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <div className="h-1.5 rounded-full bg-[#C2410C]" />
+              <div
+                className={`h-1.5 rounded-full transition ${
+                  etapeArtisan === 2 ? "bg-[#C2410C]" : "bg-gray-200 dark:bg-slate-700"
+                }`}
+              />
+            </div>
+          </div>
+        )}
+
+        <form onSubmit={handleRegister} className="space-y-4">
+          <input type="text" name="site_web" tabIndex={-1} autoComplete="off" className="hidden" />
+
+          {(!estModeArtisan || etapeArtisan === 1) && (
+            <>
+              <div>
+                <label htmlFor="inscription-nom" className="block text-xs sm:text-sm font-semibold mb-1">
+                  {estModeArtisan ? "Nom complet ou nom d'atelier *" : "Nom complet *"}
+                </label>
+                <input
+                  id="inscription-nom"
+                  type="text"
+                  required
+                  value={nom}
+                  onChange={(e) => setNom(e.target.value)}
+                  placeholder="Ex: Kouadio Yao"
+                  className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label htmlFor="inscription-whatsapp" className="block text-xs sm:text-sm font-semibold">
+                    Numéro WhatsApp *
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setModeIdentifiant((m) => (m === "whatsapp" ? "email" : "whatsapp"))}
+                    className="text-xs font-semibold text-[#C2410C] dark:text-orange-400 hover:underline cursor-pointer"
+                  >
+                    {modeIdentifiant === "whatsapp" ? "+ Ajouter un e-mail" : "WhatsApp uniquement"}
+                  </button>
+                </div>
+                <input
+                  id="inscription-whatsapp"
+                  type="tel"
+                  required
+                  value={telephone}
+                  onChange={(e) => setTelephone(e.target.value)}
+                  placeholder="Ex: 07 00 00 00 00"
+                  className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
+                />
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                  Ce numéro servira à vous contacter sur WhatsApp.
+                </p>
+              </div>
+
+              {modeIdentifiant === "email" && (
+                <div>
+                  <label htmlFor="inscription-email" className="block text-xs sm:text-sm font-semibold mb-1">
+                    Adresse e-mail *
+                  </label>
+                  <input
+                    id="inscription-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="vous@exemple.com"
+                    className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="inscription-mdp" className="block text-xs sm:text-sm font-semibold mb-1">
+                  Mot de passe (8 caractères min.) *
+                </label>
+                <div className="relative">
+                  <input
+                    id="inscription-mdp"
+                    type={afficherMdp ? "text" : "password"}
+                    required
+                    minLength={8}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Minimum 8 caractères"
+                    className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-3.5 pr-11 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setAfficherMdp((v) => !v)}
+                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer"
+                  >
+                    {afficherMdp ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                {password.length > 0 && (
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <div className="flex-1 grid grid-cols-3 gap-1">
+                      <div className={`h-1 rounded-full ${forceMdp >= 1 ? (forceMdp === 1 ? "bg-red-500" : "bg-[#047857]") : "bg-gray-200"}`} />
+                      <div className={`h-1 rounded-full ${forceMdp >= 2 ? "bg-[#047857]" : "bg-gray-200"}`} />
+                      <div className={`h-1 rounded-full ${forceMdp >= 3 ? "bg-[#047857]" : "bg-gray-200"}`} />
+                    </div>
+                    <span className="text-[11px] font-medium text-gray-600 dark:text-slate-400">
+                      {forceMdp === 1 ? "Trop court (8 min.)" : forceMdp === 2 ? "Correct" : "Robuste"}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="inscription-confirm-mdp" className="block text-xs sm:text-sm font-semibold mb-1">
+                  Confirmer le mot de passe *
+                </label>
+                <div className="relative">
+                  <input
+                    id="inscription-confirm-mdp"
+                    type={afficherConfirmMdp ? "text" : "password"}
+                    required
+                    minLength={8}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}                    placeholder="Retapez le même mot de passe"
                     className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-3.5 pr-11 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
                   />
                   <button
