@@ -1,6 +1,5 @@
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { cacheLife } from "next/cache";
-import { BannierePromoOraimo } from "@/components/BannierePromoOraimo";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import { Wrench } from "lucide-react";
@@ -54,7 +53,6 @@ export default async function HomePage() {
   const [stats, artisansInitiaux] = await Promise.all([chargerStatsReelles(), chargerArtisansRecommandesServeur()]);
   return (
     <div className="bg-white dark:bg-[#090d16]">
-      <BannierePromoOraimo />
       <HomeSearchSection stats={stats} />
       <BannierePub emplacement="accueil" />
       <ArtisansRecommandes artisansInitiaux={artisansInitiaux} />
