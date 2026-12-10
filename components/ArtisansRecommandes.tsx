@@ -1,5 +1,5 @@
-import { formaterNomPropre } from "@/lib/utils";
 "use client";
+import { formaterNomPropre } from "@/lib/utils";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
