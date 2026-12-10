@@ -36,3 +36,19 @@ export function genererLienWhatsAppArtisan8Chiffres(
   if (!chiffres8) return "";
   return "https://wa.me/" + chiffres8;
 }
+
+
+export function formaterNomPropre(valeur: string | null | undefined): string {
+  if (!valeur) return "";
+  return valeur
+    .trim()
+    .replace(/\s+/g, " ")
+    .split(" ")
+    .map((mot) =>
+      mot
+        .split("-")
+        .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1).toLowerCase() : ""))
+        .join("-")
+    )
+    .join(" ");
+}

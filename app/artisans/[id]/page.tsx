@@ -1,3 +1,4 @@
+import { formaterNomPropre } from "@/lib/utils";
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -84,10 +85,10 @@ export async function generateMetadata({
   }
 
   const communeTxt = artisan.commune || "Abidjan";
-  const titre = `${artisan.name} - ${artisan.metier} à ${communeTxt} | BARA Abidjan`;
+  const titre = `${formaterNomPropre(artisan.name)} - ${artisan.metier} à ${communeTxt} | BARA Abidjan`;
   const desc =
     artisan.description?.trim().slice(0, 155) ||
-    `Contactez ${artisan.name}, ${artisan.metier} à ${communeTxt} sur BARA Abidjan. Intervention rapide et devis direct sur WhatsApp.`;
+    `Contactez ${formaterNomPropre(artisan.name)}, ${artisan.metier} à ${communeTxt} sur BARA Abidjan. Intervention rapide et devis direct sur WhatsApp.`;
   const premiereReal = Array.isArray(artisan.realisations) ? artisan.realisations.at(0) : undefined;
   const photo = artisan.avatar_url || (typeof premiereReal === "string" ? premiereReal : null);
 
@@ -194,7 +195,7 @@ export default async function FicheArtisanPage({
           <div className="relative shrink-0">
             {artisan.avatar_url ? (
                             <Image unoptimized src={artisan.avatar_url}
-                alt={artisan.name}
+                alt={formaterNomPropre(artisan.name)}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-gray-200" width={160} height={160} />
             ) : (
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-orange-100 text-orange-700 font-black text-2xl sm:text-3xl flex items-center justify-center border border-orange-200">
@@ -211,7 +212,7 @@ export default async function FicheArtisanPage({
 
           <div className="min-w-0 flex-1 space-y-1.5">
             <h1 className="text-xl sm:text-2xl font-black text-gray-900 truncate">
-              {artisan.name}
+              {formaterNomPropre(artisan.name)}
             </h1>
 
             <p className="text-xs sm:text-sm text-gray-600 flex flex-wrap items-center gap-1.5">
@@ -265,7 +266,7 @@ export default async function FicheArtisanPage({
         <h2 className="text-sm sm:text-base font-black text-gray-900">À propos</h2>
         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
           {artisan.description?.trim() ||
-            `${artisan.name} est un professionnel spécialisé en ${artisan.metier} intervenant à ${
+            `${formaterNomPropre(artisan.name)} est un professionnel spécialisé en ${artisan.metier} intervenant à ${
               artisan.commune || "Abidjan"
             } et dans les communes voisines. Travail soigné, respect des délais et devis transparent avant intervention.`}
         </p>
@@ -320,7 +321,7 @@ export default async function FicheArtisanPage({
             <Camera className="w-4 h-4 text-orange-700" />
             <span>Réalisations & Chantiers ({realisations.length})</span>
           </h2>
-          <GalerieRealisationsLightbox photos={realisations} nomArtisan={artisan.name} />
+          <GalerieRealisationsLightbox photos={realisations} nomArtisan={formaterNomPropre(artisan.name)} />
         </section>
       )}
 
@@ -337,7 +338,7 @@ export default async function FicheArtisanPage({
             Besoin d&apos;une intervention rapide ?
           </h2>
           <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
-            Discutez directement avec {artisan.name} sans intermédiaire ni commission.
+            Discutez directement avec {formaterNomPropre(artisan.name)} sans intermédiaire ni commission.
           </p>
         </div>
 
@@ -356,7 +357,7 @@ export default async function FicheArtisanPage({
         <EnvoyerDemandeArtisan
           artisanId={artisan.id}
           artisanUserId={artisan.user_id}
-          artisanName={artisan.name}
+          artisanName={formaterNomPropre(artisan.name)}
           artisanMetier={artisan.metier}
           artisanCommune={artisan.commune || "Abidjan"}
           telephoneArtisan={artisan.telephone}
@@ -366,7 +367,7 @@ export default async function FicheArtisanPage({
           artisanId={artisan.id}
           artisanUserId={artisan.user_id}
           recommandationsInitiales={artisan.recommandations ?? 0}
-          artisanName={artisan.name}
+          artisanName={formaterNomPropre(artisan.name)}
           artisanMetier={artisan.metier}
           artisanCommune={artisan.commune || "Abidjan"}
           telephone={artisan.telephone}
@@ -375,7 +376,7 @@ export default async function FicheArtisanPage({
         />
         <PartageSecuriteProche
           id={artisan.id}
-          nom={artisan.name}
+          nom={formaterNomPropre(artisan.name)}
           metier={artisan.metier}
           commune={artisan.commune}
           quartier={artisan.quartier}

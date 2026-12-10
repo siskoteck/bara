@@ -1,3 +1,4 @@
+import { formaterNomPropre } from "@/lib/utils";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -124,7 +125,7 @@ export function ArtisansRecommandes({
                       <Image
                         unoptimized
                         src={artisan.avatar_url}
-                        alt={artisan.name}
+                        alt={formaterNomPropre(artisan.name)}
                         width={56}
                         height={56}
                         className="w-13 h-13 rounded-lg object-cover border border-gray-200 dark:border-slate-700"
@@ -145,7 +146,7 @@ export function ArtisansRecommandes({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1.5">
                       <h3 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-slate-100 truncate">
-                        {artisan.name}
+                        {formaterNomPropre(artisan.name)}
                       </h3>
                       {artisan.verifie && (
                         <span className="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-500/15 text-[#047857] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 text-[11px] font-semibold px-2 py-0.5 rounded-md shrink-0">
@@ -212,7 +213,7 @@ export function ArtisansRecommandes({
                           <Image
                             unoptimized
                             src={photoUrl}
-                            alt={`Chantier ${artisan.name} ${idx + 1}`}
+                            alt={`Chantier ${formaterNomPropre(artisan.name)} ${idx + 1}`}
                             width={140}
                             height={90}
                             className="w-full h-16 object-cover hover:opacity-90 transition"

@@ -1,3 +1,4 @@
+import { formaterNomPropre } from "@/lib/utils";
 "use client";
 import Image from "next/image";
 
@@ -54,7 +55,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
             <Image
               unoptimized
               src={artisan.avatar_url}
-              alt={artisan.name}
+              alt={formaterNomPropre(artisan.name)}
               width={64}
               height={64}
               className="w-12 h-12 rounded-lg object-cover border border-gray-200"
@@ -75,7 +76,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <h3 className="font-bold text-[#1F2937] text-sm sm:text-base group-hover:text-[#C2410C] transition truncate">
-              {artisan.name}
+              {formaterNomPropre(artisan.name)}
             </h3>
             {artisan.verifie && <BadgeVerifie taille="sm" />}
           </div>
@@ -120,7 +121,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
                 artisan.telephone,
                 artisan.name,
                 urgence
-                  ? `URGENCE BARA : Bonjour ${artisan.name}, j'ai besoin d'une intervention rapide (${artisan.metier}).`
+                  ? `URGENCE BARA : Bonjour ${formaterNomPropre(artisan.name)}, j'ai besoin d'une intervention rapide (${artisan.metier}).`
                   : undefined
               )}
               target="_blank"
