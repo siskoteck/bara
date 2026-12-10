@@ -235,6 +235,29 @@ export default function MonProfilPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
       <div className="bg-white rounded-2xl shadow-sm border p-6 sm:p-8">
+        {(!fiche.realisations || fiche.realisations.length < 2) && (
+          <div className="mb-5 rounded-xl bg-[#FFF7ED] dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+                Étape clé pour recevoir des clients
+              </p>
+              <p className="text-sm font-bold text-[#1F2937] dark:text-slate-100 mt-0.5">
+                Ajoutez au moins 2 photos de vos chantiers
+              </p>
+              <p className="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
+                Les profils avec photos sont affichés en priorité dans l&apos;annuaire BARA Abidjan.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => document.getElementById("bloc-photos-chantiers")?.scrollIntoView({ behavior: "smooth" })}
+              className="shrink-0 bg-[#C2410C] hover:bg-[#EA580C] text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer"
+            >
+              Ajouter mes photos ↓
+            </button>
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <h1 className="text-2xl font-bold text-gray-900">Mon profil</h1>
           <span className="inline-flex items-center gap-2 bg-green-100 text-green-800 border border-green-300 text-xs font-bold px-3 py-1 rounded-full">
@@ -293,6 +316,7 @@ export default function MonProfilPage() {
               }
             />
 
+            <div id="bloc-photos-chantiers">
             <RealisationsUpload
               userId={userId}
               photosActuelles={fiche.realisations ?? []}
@@ -451,6 +475,7 @@ export default function MonProfilPage() {
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="07 00 00 00 00"
             />
+            </div>
             <p className="text-xs text-emerald-700 font-semibold mt-1">
               * Obligatoire — Ce 1er numéro doit être actif sur WhatsApp.
             </p>

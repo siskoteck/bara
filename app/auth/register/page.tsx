@@ -22,9 +22,7 @@ function FormulaireInscription() {
   const [telephone, setTelephone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [afficherMdp, setAfficherMdp] = useState(false);
-  const [afficherConfirmMdp, setAfficherConfirmMdp] = useState(false);
 
   const [metier, setMetier] = useState<string>(METIERS[0] || "Plombier");
   const [typeVehicule, setTypeVehicule] = useState<string>("Moto");
@@ -36,6 +34,7 @@ function FormulaireInscription() {
 
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
+  const [erreursChamp, setErreursChamp] = useState<{ nom?: string; telephone?: string; email?: string; password?: string; commune?: string }>({});
 
   const suggestionsQuartiers = commune ? QUARTIERS_PAR_COMMUNE[commune] || [] : [];
 
@@ -50,27 +49,13 @@ function FormulaireInscription() {
 
   function passerEtapeSuivante() {
     setErreur("");
-    if (!nom.trim()) {
-      setErreur("Indiquez votre nom ou le nom de votre activité.");
-      return;
-    }
-    const digits = normaliserNumeroCI(telephone.trim());
-    if (digits.length < 10) {
-      setErreur("Saisissez un numéro WhatsApp valide à 10 chiffres.");
-      return;
-    }
-    if (modeIdentifiant === "email" && !email.trim()) {
-      setErreur("Saisissez votre adresse e-mail.");
-      return;
-    }
-    if (password.length < 8) {
-      setErreur("Le mot de passe doit contenir au moins 8 caractères.");
-      return;
-    }
-    if (password !== confirmPassword) {
-      setErreur("Les deux mots de passe ne correspondent pas.");
-      return;
-    }
+    const errs: { nom?: string; telephone?: string; email?: string; password?: string } = {};
+    if (!nom.trim()) errs.nom = "Indiquez votre nom ou le nom de votre atelier.";
+    if (normaliserNumeroCI(telephone.trim()).length < 10) errs.telephone = "Numéro WhatsApp valide à 10 chiffres requis.";
+    if (modeIdentifiant === "email" && !email.trim()) errs.email = "Saisissez votre adresse e-mail.";
+    if (password.length < 8) errs.password = "Le mot de passe doit contenir au moins 8 caractères.";
+    setErreursChamp(errs);
+    if (Object.keys(errs).length > 0) return;
     setEtapeArtisan(2);
   }
 
@@ -89,10 +74,7 @@ function FormulaireInscription() {
       return;
     }
 
-    if (password !== confirmPassword) {
-      setErreur("Les deux mots de passe ne correspondent pas.");
-      return;
-    }
+    
 
     const telNettoye = telephone.trim();
     const digits = normaliserNumeroCI(telNettoye);
@@ -101,7 +83,7 @@ function FormulaireInscription() {
       return;
     }
 
-    if (typeCompte === "artisan" && !commune) {
+    if (typeCompte === "artisan" && !commune) { setErreursChamp({ commune: "Sélectionnez votre commune à Abidjan." });
       setErreur("Sélectionnez votre commune d'intervention à Abidjan.");
       return;
     }
@@ -260,6 +242,7 @@ function FormulaireInscription() {
                   placeholder="Ex: Kouadio Yao"
                   className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
                 />
+                {erreursChamp.nom && <p className="text-xs text-red-600 mt-1">{erreursChamp.nom}</p>}
               </div>
 
               <div>
@@ -285,8 +268,9 @@ function FormulaireInscription() {
                   className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
                 />
                 <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
-                  Ce numéro servira à vous contacter sur WhatsApp.
+                  Utilisé pour vous contacter sur WhatsApp.
                 </p>
+                {erreursChamp.telephone && <p className="text-xs text-red-600 mt-1">{erreursChamp.telephone}</p>}
               </div>
 
               {modeIdentifiant === "email" && (
@@ -321,6 +305,7 @@ function FormulaireInscription() {
                     placeholder="Minimum 8 caractères"
                     className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-3.5 pr-11 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
                   />
+                  {erreursChamp.password && <p className="text-xs text-red-600 mt-1">{erreursChamp.password}</p>}
                   <button
                     type="button"
                     onClick={() => setAfficherMdp((v) => !v)}
@@ -343,29 +328,7 @@ function FormulaireInscription() {
                 )}
               </div>
 
-              <div>
-                <label htmlFor="inscription-confirm-mdp" className="block text-xs sm:text-sm font-semibold mb-1">
-                  Confirmer le mot de passe *
-                </label>
-                <div className="relative">
-                  <input
-                    id="inscription-confirm-mdp"
-                    type={afficherConfirmMdp ? "text" : "password"}
-                    required
-                    minLength={8}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}                    placeholder="Retapez le même mot de passe"
-                    className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-3.5 pr-11 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setAfficherConfirmMdp((v) => !v)}
-                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer"
-                  >
-                    {afficherConfirmMdp ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
+              
             </>
           )}
 
