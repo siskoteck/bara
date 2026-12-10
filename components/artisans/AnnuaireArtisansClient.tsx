@@ -3,10 +3,20 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Search, Wrench } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { METIERS, COMMUNES } from "@/lib/constantes";
 import { ArtisanCard } from "@/components/artisans/ArtisanCard";
 import type { Artisan } from "@/lib/types";
+
+const METIERS_RAPIDES_ANNUAIRE = [
+  "Plombier",
+  "Électricien",
+  "Climatisation / Froid",
+  "Menuisier bois",
+  "Mécanicien auto",
+  "Serrurier / Ferronnier / Soudeur",
+];
 
 function normaliserTexte(texte: string): string {
   return texte
@@ -33,6 +43,7 @@ export function AnnuaireArtisansClient({
   const [filtreCommune, setFiltreCommune] = useState(communeUrl);
   const [recherche, setRecherche] = useState(queryUrl);
   const [uniquementDisponibles, setUniquementDisponibles] = useState(false);
+  const [tri, setTri] = useState<"verifies" | "recents" | "notes">("verifies");
 
   useEffect(() => {
     setFiltreMetier(searchParams.get("metier") || "Tous");
@@ -46,29 +57,43 @@ export function AnnuaireArtisansClient({
     });
   }, []);
 
-  const artisansFiltres = artisans.filter((a) => {
-    const matchMetier =
-      filtreMetier === "Tous" ||
-      normaliserTexte(a.metier || "").includes(normaliserTexte(filtreMetier));
+  const artisansFiltres = artisans
+    .filter((a) => {
+      const matchMetier =
+        filtreMetier === "Tous" ||
+        normaliserTexte(a.metier || "").includes(normaliserTexte(filtreMetier));
 
-    const matchCommune =
-      filtreCommune === "Toutes" ||
-      normaliserTexte(a.commune || "") === normaliserTexte(filtreCommune) ||
-      normaliserTexte(a.quartier || "").includes(normaliserTexte(filtreCommune));
+      const matchCommune =
+        filtreCommune === "Toutes" ||
+        normaliserTexte(a.commune || "") === normaliserTexte(filtreCommune) ||
+        normaliserTexte(a.quartier || "").includes(normaliserTexte(filtreCommune));
 
-    const matchDispo = !uniquementDisponibles || a.disponible !== false;
+      const matchDispo = !uniquementDisponibles || a.disponible !== false;
 
-    const terme = normaliserTexte(recherche);
-    const matchRecherche =
-      !terme ||
-      normaliserTexte(a.name || "").includes(terme) ||
-      normaliserTexte(a.metier || "").includes(terme) ||
-      normaliserTexte(a.commune || "").includes(terme) ||
-      normaliserTexte(a.quartier || "").includes(terme) ||
-      normaliserTexte(a.description || "").includes(terme);
+      const terme = normaliserTexte(recherche);
+      const matchRecherche =
+        !terme ||
+        normaliserTexte(a.name || "").includes(terme) ||
+        normaliserTexte(a.metier || "").includes(terme) ||
+        normaliserTexte(a.commune || "").includes(terme) ||
+        normaliserTexte(a.quartier || "").includes(terme) ||
+        normaliserTexte(a.description || "").includes(terme);
 
-    return matchMetier && matchCommune && matchDispo && matchRecherche;
-  });
+      return matchMetier && matchCommune && matchDispo && matchRecherche;
+    })
+    .sort((a, b) => {
+      if (tri === "verifies") {
+        const diffVerif = (b.verifie ? 1 : 0) - (a.verifie ? 1 : 0);
+        if (diffVerif !== 0) return diffVerif;
+        const photosA = Array.isArray(a.realisations) ? a.realisations.length : 0;
+        const photosB = Array.isArray(b.realisations) ? b.realisations.length : 0;
+        return photosB - photosA;
+      }
+      if (tri === "notes") {
+        return (b.recommandations ?? 0) - (a.recommandations ?? 0);
+      }
+      return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+    });
 
   function synchroniserUrl(m: string, c: string, q: string) {
     const params = new URLSearchParams();
@@ -79,19 +104,19 @@ export function AnnuaireArtisansClient({
     router.replace(qs ? `/artisans?${qs}` : "/artisans", { scroll: false });
   }
 
-  function annulerFiltreMetier() {
-    setFiltreMetier("Tous");
-    synchroniserUrl("Tous", filtreCommune, recherche);
+  function choisirMetier(m: string) {
+    setFiltreMetier(m);
+    synchroniserUrl(m, filtreCommune, recherche);
   }
 
-  function annulerFiltreCommune() {
-    setFiltreCommune("Toutes");
-    synchroniserUrl(filtreMetier, "Toutes", recherche);
+  function choisirCommune(c: string) {
+    setFiltreCommune(c);
+    synchroniserUrl(filtreMetier, c, recherche);
   }
 
-  function annulerRecherche() {
-    setRecherche("");
-    synchroniserUrl(filtreMetier, filtreCommune, "");
+  function changerRecherche(val: string) {
+    setRecherche(val);
+    synchroniserUrl(filtreMetier, filtreCommune, val);
   }
 
   function reinitialiserFiltres() {
@@ -99,48 +124,88 @@ export function AnnuaireArtisansClient({
     setFiltreCommune("Toutes");
     setRecherche("");
     setUniquementDisponibles(false);
+    setTri("verifies");
     router.replace("/artisans", { scroll: false });
   }
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-[#1F2937] dark:text-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900">
-            Annuaire des artisans à Abidjan
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+            District d&apos;Abidjan · 13 communes
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-black text-[#1F2937] dark:text-slate-100 mt-0.5">
+            Artisans à Abidjan
           </h1>
-          <p className="text-gray-600 text-sm mt-1">
-            {artisansFiltres.length} artisan(s) trouvé(s)
-            {filtreCommune !== "Toutes" ? ` à ${filtreCommune}` : " près de chez vous"}.
+          <p className="text-gray-600 dark:text-slate-300 text-xs sm:text-sm mt-1">
+            {artisansFiltres.length} artisan{artisansFiltres.length > 1 ? "s" : ""}
+            {filtreMetier !== "Tous" ? ` · ${filtreMetier}` : ""}
+            {filtreCommune !== "Toutes" ? ` à ${filtreCommune}` : " disponibles à Abidjan"}
           </p>
         </div>
 
         {!utilisateurConnecte && (
           <Link
-            href="/auth/register"
-            className="bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-xs"
+            href="/auth/register?role=artisan"
+            className="inline-flex items-center gap-1.5 bg-[#C2410C] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition"
           >
-            + Inscrire mon activité
+            <Wrench className="w-4 h-4" />
+            <span>Je suis artisan — créer ma fiche</span>
           </Link>
         )}
       </div>
 
-      {/* Barre de filtres */}
-      <div className="bg-white rounded-3xl border border-gray-200 p-4 sm:p-5 shadow-xs mb-8 space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input
-            type="search"
-            value={recherche}
-            onChange={(e) => setRecherche(e.target.value)}
-            placeholder="🔍 Nom, quartier (Zone 3, Riviera, Yopougon)..."
-            className="border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500"
-          />
+      {/* Chips métiers rapides */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-4">
+        <button
+          type="button"
+          onClick={() => choisirMetier("Tous")}
+          className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition shrink-0 cursor-pointer ${
+            filtreMetier === "Tous"
+              ? "bg-[#C2410C] border-[#C2410C] text-white"
+              : "bg-white dark:bg-[#111827] border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-200 hover:border-[#C2410C]"
+          }`}
+        >
+          Tous les métiers
+        </button>
+        {METIERS_RAPIDES_ANNUAIRE.map((m) => {
+          const actif = filtreMetier === m;
+          return (
+            <button
+              key={m}
+              type="button"
+              onClick={() => choisirMetier(actif ? "Tous" : m)}
+              className={`text-xs font-medium px-3 py-1.5 rounded-lg border transition shrink-0 cursor-pointer ${
+                actif
+                  ? "bg-[#C2410C] border-[#C2410C] text-white font-semibold"
+                  : "bg-white dark:bg-[#111827] border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-200 hover:border-[#C2410C]"
+              }`}
+            >
+              {m.split(" / ")[0]}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Barre de filtres terrain */}
+      <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-3.5 sm:p-4 mb-6 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div className="sm:col-span-5 relative flex items-center">
+            <Search className="w-4 h-4 text-[#C2410C] dark:text-orange-400 absolute left-3 pointer-events-none" />
+            <input
+              type="search"
+              value={recherche}
+              onChange={(e) => changerRecherche(e.target.value)}
+              placeholder="Nom, quartier (Zone 3, Riviera, Yopougon)..."
+              className="w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
+            />
+          </div>
 
           <select
             aria-label="Filtrer par métier"
             value={filtreMetier}
-            onChange={(e) => setFiltreMetier(e.target.value)}
-            className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-orange-500"
+            onChange={(e) => choisirMetier(e.target.value)}
+            className="sm:col-span-4 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
           >
             <option value="Tous">Tous les métiers</option>
             {METIERS.map((m: string) => (
@@ -153,10 +218,10 @@ export function AnnuaireArtisansClient({
           <select
             aria-label="Filtrer par commune"
             value={filtreCommune}
-            onChange={(e) => setFiltreCommune(e.target.value)}
-            className="border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-orange-500"
+            onChange={(e) => choisirCommune(e.target.value)}
+            className="sm:col-span-3 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
           >
-            <option value="Toutes">Toutes les communes d&apos;Abidjan</option>
+            <option value="Toutes">Toutes les communes</option>
             {COMMUNES.map((c: string) => (
               <option key={c} value={c}>
                 {c}
@@ -165,112 +230,84 @@ export function AnnuaireArtisansClient({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <label htmlFor="field-annuaireartisansclient-1" className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700 cursor-pointer">
-            <input id="field-annuaireartisansclient-1"
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 dark:border-slate-800">
+          <label
+            htmlFor="filtre-dispo-bara"
+            className="inline-flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-slate-300 cursor-pointer"
+          >
+            <input
+              id="filtre-dispo-bara"
               type="checkbox"
               checked={uniquementDisponibles}
               onChange={(e) => setUniquementDisponibles(e.target.checked)}
-              className="rounded border-gray-300 text-orange-700 focus:ring-orange-500"
+              className="rounded border-gray-300 text-[#C2410C] focus:ring-[#C2410C]"
             />
-            <span>🟢 Afficher uniquement les artisans disponibles maintenant</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#047857]" />
+              <span>Disponibles maintenant</span>
+            </span>
           </label>
 
-          {(filtreMetier !== "Tous" ||
-            filtreCommune !== "Toutes" ||
-            recherche !== "" ||
-            uniquementDisponibles) && (
-            <button
-              type="button"
-              onClick={reinitialiserFiltres}
-              className="text-xs font-bold text-orange-700 hover:underline"
-            >
-              ✕ Tout effacer
-            </button>
-          )}
-        </div>
+          <div className="flex items-center gap-3">
+            <div className="inline-flex items-center gap-1.5 text-xs">
+              <label htmlFor="tri-artisans-bara" className="text-gray-500 dark:text-slate-400 font-medium">
+                Trier :
+              </label>
+              <select
+                id="tri-artisans-bara"
+                value={tri}
+                onChange={(e) => setTri(e.target.value as "verifies" | "recents" | "notes")}
+                className="border border-gray-200 dark:border-slate-700 rounded-md px-2 py-1 text-xs font-semibold bg-white dark:bg-[#1e293b] text-[#1F2937] dark:text-slate-100 focus:outline-none focus:border-[#C2410C]"
+              >
+                <option value="verifies">Vérifiés d&apos;abord</option>
+                <option value="notes">Plus recommandés</option>
+                <option value="recents">Plus récents</option>
+              </select>
+            </div>
 
-        {(filtreMetier !== "Tous" ||
-          filtreCommune !== "Toutes" ||
-          recherche.trim() !== "" ||
-          uniquementDisponibles) && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
-            <span className="text-xs font-bold text-gray-500">Filtres actifs :</span>
-
-            {filtreMetier !== "Tous" && (
+            {(filtreMetier !== "Tous" ||
+              filtreCommune !== "Toutes" ||
+              recherche !== "" ||
+              uniquementDisponibles) && (
               <button
                 type="button"
-                onClick={annulerFiltreMetier}
-                className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
+                onClick={reinitialiserFiltres}
+                className="text-xs font-semibold text-[#C2410C] dark:text-orange-400 hover:underline cursor-pointer"
               >
-                <span>Métier : {filtreMetier}</span>
-                <span aria-hidden="true" className="text-orange-700 font-black">×</span>
-              </button>
-            )}
-
-            {filtreCommune !== "Toutes" && (
-              <button
-                type="button"
-                onClick={annulerFiltreCommune}
-                className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
-              >
-                <span>Commune : {filtreCommune}</span>
-                <span aria-hidden="true" className="text-orange-700 font-black">×</span>
-              </button>
-            )}
-
-            {recherche.trim() !== "" && (
-              <button
-                type="button"
-                onClick={annulerRecherche}
-                className="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-bold px-3 py-1 rounded-full transition"
-              >
-                <span>Recherche : « {recherche.trim()} »</span>
-                <span aria-hidden="true" className="text-orange-700 font-black">×</span>
-              </button>
-            )}
-
-            {uniquementDisponibles && (
-              <button
-                type="button"
-                onClick={() => setUniquementDisponibles(false)}
-                className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full transition"
-              >
-                <span>🟢 Disponibles uniquement</span>
-                <span aria-hidden="true" className="text-emerald-700 font-black">×</span>
+                Réinitialiser
               </button>
             )}
           </div>
-        )}
+        </div>
       </div>
 
       {artisansFiltres.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-gray-200 p-10 text-center">
-          <p className="text-lg font-extrabold text-gray-900 mb-2">
-            Aucun artisan ne correspond à ces critères
+        <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-8 sm:p-10 text-center">
+          <p className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100 mb-1.5">
+            Aucun artisan ici pour le moment
           </p>
-          <p className="text-sm text-gray-600 mb-6">
-            Essayez d&apos;élargir votre recherche à toute la ville d&apos;Abidjan ou
-            publiez gratuitement votre demande de travail.
+          <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mb-5 max-w-md mx-auto">
+            Élargissez votre recherche à toutes les communes d&apos;Abidjan ou
+            déposez gratuitement votre demande pour être contacté.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2.5">
             <button
               type="button"
               onClick={reinitialiserFiltres}
-              className="border border-gray-300 hover:bg-gray-50 text-gray-800 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
+              className="border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-[#1F2937] dark:text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer"
             >
               Voir tous les artisans
             </button>
             <Link
               href="/demande"
-              className="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
+              className="bg-[#C2410C] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition"
             >
-              📋 Poster une demande gratuite
+              Déposer une demande gratuite
             </Link>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {artisansFiltres.map((artisan) => (
             <ArtisanCard key={artisan.id} artisan={artisan} />
           ))}

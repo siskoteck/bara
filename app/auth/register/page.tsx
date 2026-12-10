@@ -1,14 +1,13 @@
 "use client";
-import { normaliserNumeroCI, resoudreEmailIdentifiantBara } from "@/lib/identite";
+import { normaliserNumeroCI } from "@/lib/identite";
+import { formaterNomPropre } from "@/lib/utils";
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, User, Wrench, QrCode, ArrowRight, ArrowLeft } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE, MOYENS_LIVRAISON } from "@/lib/constantes";
-
-
+import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE } from "@/lib/constantes";
 
 function FormulaireInscription() {
   const router = useRouter();
@@ -17,6 +16,7 @@ function FormulaireInscription() {
   const [typeCompte, setTypeCompte] = useState<"client" | "artisan">(
     searchParams.get("parrain") || searchParams.get("role") === "artisan" ? "artisan" : "client"
   );
+  const [etapeArtisan, setEtapeArtisan] = useState<1 | 2>(1);
   const [modeIdentifiant, setModeIdentifiant] = useState<"whatsapp" | "email">("whatsapp");
   const [nom, setNom] = useState("");
   const [telephone, setTelephone] = useState("");
@@ -28,7 +28,7 @@ function FormulaireInscription() {
 
   const [metier, setMetier] = useState<string>(METIERS[0] || "Plombier");
   const [typeVehicule, setTypeVehicule] = useState<string>("Moto");
-  const [commune, setCommune] = useState("Cocody");
+  const [commune, setCommune] = useState("");
   const [quartier, setQuartier] = useState("");
   const [codeParrain, setCodeParrain] = useState(
     (searchParams.get("parrain") || "").toUpperCase()
@@ -39,6 +39,41 @@ function FormulaireInscription() {
 
   const suggestionsQuartiers = commune ? QUARTIERS_PAR_COMMUNE[commune] || [] : [];
 
+  const forceMdp =
+    password.length === 0
+      ? 0
+      : password.length < 8
+      ? 1
+      : /[A-Z0-9]/.test(password) && password.length >= 10
+      ? 3
+      : 2;
+
+  function passerEtapeSuivante() {
+    setErreur("");
+    if (!nom.trim()) {
+      setErreur("Indiquez votre nom ou le nom de votre activité.");
+      return;
+    }
+    const digits = normaliserNumeroCI(telephone.trim());
+    if (digits.length < 10) {
+      setErreur("Saisissez un numéro WhatsApp valide à 10 chiffres.");
+      return;
+    }
+    if (modeIdentifiant === "email" && !email.trim()) {
+      setErreur("Saisissez votre adresse e-mail.");
+      return;
+    }
+    if (password.length < 8) {
+      setErreur("Le mot de passe doit contenir au moins 8 caractères.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setErreur("Les deux mots de passe ne correspondent pas.");
+      return;
+    }
+    setEtapeArtisan(2);
+  }
+
   async function handleRegister(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErreur("");
@@ -46,6 +81,11 @@ function FormulaireInscription() {
     const formData = new FormData(e.currentTarget);
     if (formData.get("site_web")) {
       router.push("/");
+      return;
+    }
+
+    if (password.length < 8) {
+      setErreur("Le mot de passe doit contenir au moins 8 caractères.");
       return;
     }
 
@@ -61,6 +101,11 @@ function FormulaireInscription() {
       return;
     }
 
+    if (typeCompte === "artisan" && !commune) {
+      setErreur("Sélectionnez votre commune d'intervention à Abidjan.");
+      return;
+    }
+
     const emailAuth =
       modeIdentifiant === "email" && email.trim()
         ? email.trim().toLowerCase()
@@ -68,12 +113,13 @@ function FormulaireInscription() {
 
     setLoading(true);
     try {
-      const { data: authData, error: signUpError } = await supabase.auth.signUp({
+      const nomFormate = formaterNomPropre(nom);
+      const { error: signUpError } = await supabase.auth.signUp({
         email: emailAuth,
         password,
         options: {
           data: {
-            nom: nom.trim(),
+            nom: nomFormate,
             telephone: telNettoye,
             type_compte: typeCompte,
             metier: typeCompte === "artisan" ? metier : null,
@@ -86,162 +132,56 @@ function FormulaireInscription() {
       });
       if (signUpError) throw signUpError;
 
-      // La création du profil artisan et du rôle est désormais assurée automatiquement côté base par le trigger SQL on_auth_user_created_bara
-
-      try { localStorage.setItem("bara-tuto-post-inscription", typeCompte === "artisan" ? "artisan" : "client"); window.dispatchEvent(new Event("bara-ouvrir-tuto")); } catch {}
-      router.push(typeCompte === "artisan" ? "/mon-profil?bienvenue=1" : "/?bienvenue=1");
+      try {
+        localStorage.setItem("bara-tuto-post-inscription", typeCompte === "artisan" ? "artisan" : "client");
+        window.dispatchEvent(new Event("bara-ouvrir-tuto"));
+      } catch {}
+      router.push(
+        typeCompte === "artisan"
+          ? "/mon-profil?bienvenue=1&etape=photos"
+          : "/?bienvenue=1"
+      );
       router.refresh();
     } catch (err: unknown) {
-      const msg = typeof err === "object" && err !== null && "message" in err ? String((err as { message: unknown }).message) : "Erreur inscription.";
-      setErreur(msg.toLowerCase().includes("already registered") ? "Ce numéro ou e-mail possède déjà un compte." : msg);
+      const msg =
+        typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message: unknown }).message)
+          : "Erreur inscription.";
+      setErreur(
+        msg.toLowerCase().includes("already registered")
+          ? "Ce numéro ou e-mail possède déjà un compte."
+          : msg
+      );
     } finally {
       setLoading(false);
     }
   }
-  return (
-    <div className="max-w-lg mx-auto px-4 py-12">
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Créer un compte BARA</h1>
-          <div className="mt-2">
-            <Link
-              href="/qr-inscription"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700 bg-orange-50 hover:bg-orange-100 px-3 py-1 rounded-full transition"
-            >
-              <span>📱 Afficher le QR Code d&apos;inscription rapide</span>
-            </Link>
-          </div>
-          <p className="text-sm text-gray-600 mt-2">
-            Inscrivez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-xl mb-5">
-          <button
-            type="button"
-            onClick={() => setTypeCompte("client")}
-            className={`py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
-              typeCompte === "client" ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
-            }`}
-          >
-            👤 Je cherche un artisan
-          </button>
-          <button
-            type="button"
-            onClick={() => setTypeCompte("artisan")}
-            className={`py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
-              typeCompte === "artisan" ? "bg-orange-600 text-white shadow-sm" : "text-gray-600 hover:text-gray-900"
-            }`}
-          >
-            🛠️ Je suis artisan
-          </button>
-        </div>
-
-        <form onSubmit={handleRegister} className="space-y-4">
-          <input type="text" name="site_web" tabIndex={-1} autoComplete="off" className="hidden" />
-
-          <div>
-            <label htmlFor="field-page-1" className="block text-sm font-medium mb-1">Nom complet *</label>
-            <input id="field-page-1"
-              type="text"
-              required
-              value={nom}
-              onChange={(e) => setNom(e.target.value)}
-              placeholder="Ex: Kouadio Yao"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-            />
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <label htmlFor="field-page-2" className="block text-sm font-medium">Numéro WhatsApp *</label>
-              <button
-                type="button"
-                onClick={() => setModeIdentifiant((m) => (m === "whatsapp" ? "email" : "whatsapp"))}
-                className="text-xs font-semibold text-orange-700 hover:underline"
-              >
-                {modeIdentifiant === "whatsapp" ? "+ Ajouter aussi un e-mail" : "WhatsApp uniquement"}
-              </button>
-            </div>
-            <input id="field-page-2"
-              type="tel"
-              required
-              value={telephone}
-              onChange={(e) => setTelephone(e.target.value)}
-              placeholder="Ex: 07 00 00 00 00"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-            />
-            <p className="text-xs text-emerald-700 font-semibold mt-1">
-              Ce numéro remplira automatiquement votre contact WhatsApp sur votre profil.
-            </p>
-          </div>
-
-          {modeIdentifiant === "email" && (
-            <div>
-              <label htmlFor="field-page-3" className="block text-sm font-medium mb-1">Adresse e-mail *</label>
-              <input id="field-page-3"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="vous@exemple.com"
-                className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
-              />
-            </div>
+                    placeholder="Retapez le même mot de passe"
+                    className="w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-3.5 pr-11 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setAfficherConfirmMdp((v) => !v)}
+                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800 cursor-pointer"
+                  >
+                    {afficherConfirmMdp ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+            </>
           )}
 
-          <div>
-            <label htmlFor="field-page-4" className="block text-sm font-medium mb-1">Mot de passe (6 caractères min.) *</label>
-            <div className="relative">
-              <input id="field-page-4"
-                type={afficherMdp ? "text" : "password"}
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Choisissez un mot de passe"
-                className="w-full border border-gray-300 rounded-lg pl-4 pr-11 py-2.5"
-              />
-              <button
-                type="button"
-                onClick={() => setAfficherMdp((v) => !v)}
-                className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800"
-              >
-                {afficherMdp ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="field-page-5" className="block text-sm font-medium mb-1">Confirmer le mot de passe *</label>
-            <div className="relative">
-              <input id="field-page-5"
-                type={afficherConfirmMdp ? "text" : "password"}
-                required
-                minLength={6}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Retapez le même mot de passe"
-                className="w-full border border-gray-300 rounded-lg pl-4 pr-11 py-2.5"
-              />
-              <button
-                type="button"
-                onClick={() => setAfficherConfirmMdp((v) => !v)}
-                className="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-500 hover:text-gray-800"
-              >
-                {afficherConfirmMdp ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {typeCompte === "artisan" && (
-            <div className="space-y-4 pt-3 border-t border-gray-100">
+          {estModeArtisan && etapeArtisan === 2 && (
+            <div className="space-y-4">
               <div>
-                <label htmlFor="field-page-6" className="block text-sm font-medium mb-1">Métier principal *</label>
-                <select id="field-page-6"
+                <label htmlFor="inscription-metier" className="block text-xs sm:text-sm font-semibold mb-1">
+                  Métier principal *
+                </label>
+                <select
+                  id="inscription-metier"
                   value={metier}
                   onChange={(e) => setMetier(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-white"
+                  className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
                 >
                   {METIERS.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -249,14 +189,40 @@ function FormulaireInscription() {
                 </select>
               </div>
 
+              {metier === "Livreur" && (
+                <div>
+                  <label htmlFor="inscription-vehicule" className="block text-xs sm:text-sm font-semibold mb-1">
+                    Moyen de livraison
+                  </label>
+                  <select
+                    id="inscription-vehicule"
+                    value={typeVehicule}
+                    onChange={(e) => setTypeVehicule(e.target.value)}
+                    className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-sm bg-white dark:bg-[#1e293b]"
+                  >
+                    <option value="Moto">Moto</option>
+                    <option value="Véhicule">Véhicule</option>
+                    <option value="Vélo">Vélo</option>
+                  </select>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="field-page-7" className="block text-sm font-medium mb-1">Commune *</label>
-                  <select id="field-page-7"
+                  <label htmlFor="inscription-commune" className="block text-xs sm:text-sm font-semibold mb-1">
+                    Commune à Abidjan *
+                  </label>
+                  <select
+                    id="inscription-commune"
+                    required
                     value={commune}
-                    onChange={(e) => { setCommune(e.target.value); setQuartier(""); }}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-white"
+                    onChange={(e) => {
+                      setCommune(e.target.value);
+                      setQuartier("");
+                    }}
+                    className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
                   >
+                    <option value="">Choisir votre commune...</option>
                     {COMMUNES.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -264,70 +230,118 @@ function FormulaireInscription() {
                 </div>
 
                 <div>
-                  <label htmlFor="field-page-8" className="block text-sm font-medium mb-1">Sous-quartier</label>
-                  <input id="field-page-8"
+                  <label htmlFor="inscription-quartier" className="block text-xs sm:text-sm font-semibold mb-1">
+                    Quartier (optionnel)
+                  </label>
+                  <input
+                    id="inscription-quartier"
                     type="text"
-                    list="liste-quartiers-register"
+                    list="quartiers-suggestions"
                     value={quartier}
                     onChange={(e) => setQuartier(e.target.value)}
-                    placeholder="Ex: Angré, Zone 4..."
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
+                    placeholder="Ex: Zone 3, Arras, Riviera..."
+                    className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-sm bg-white dark:bg-[#1e293b]"
                   />
-                  <datalist id="liste-quartiers-register">
-                    {suggestionsQuartiers.map((q) => (
-                      <option key={q} value={q} />
-                    ))}
-                  </datalist>
+                  {suggestionsQuartiers.length > 0 && (
+                    <datalist id="quartiers-suggestions">
+                      {suggestionsQuartiers.map((q) => (
+                        <option key={q} value={q} />
+                      ))}
+                    </datalist>
+                  )}
                 </div>
               </div>
 
               <div>
-                <label htmlFor="field-page-9" className="block text-sm font-medium mb-1">Code parrain (optionnel)</label>
-                <input id="field-page-9"
+                <label htmlFor="inscription-parrain" className="block text-xs sm:text-sm font-semibold mb-1">
+                  Code parrain (optionnel)
+                </label>
+                <input
+                  id="inscription-parrain"
                   type="text"
                   value={codeParrain}
                   onChange={(e) => setCodeParrain(e.target.value.toUpperCase())}
                   placeholder="Ex: BARA-1234"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 uppercase"
+                  className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-3.5 py-2.5 text-sm uppercase bg-white dark:bg-[#1e293b]"
                 />
               </div>
+
+              <p className="text-xs text-gray-700 dark:text-slate-300 bg-[#FFF7ED] dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 rounded-lg p-3">
+                <strong>Conseil visibilité :</strong> juste après validation, ajoutez <strong>2 photos de vos chantiers</strong> pour apparaître en tête de l&apos;annuaire.
+              </p>
             </div>
           )}
 
-          <label htmlFor="accepte-cgu-bara" className="flex items-start gap-2.5 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
-            <input
-              id="accepte-cgu-bara"
-              type="checkbox"
-              required
-              className="mt-0.5 rounded border-gray-300 text-[#C2410C] focus:ring-[#C2410C]"
-            />
-            <span>
-              J&apos;ai au moins 18 ans (ou l&apos;accord de mon représentant légal) et j&apos;accepte les{" "}
-              <Link href="/cgu" target="_blank" className="text-[#C2410C] font-semibold hover:underline">
-                Conditions Générales d&apos;Utilisation
-              </Link>{" "}
-              et la{" "}
-              <Link href="/confidentialite" target="_blank" className="text-[#C2410C] font-semibold hover:underline">
-                Politique de confidentialité
-              </Link>
-              .
-            </span>
-          </label>
+          {(!estModeArtisan || etapeArtisan === 2) && (
+            <label htmlFor="accepte-cgu-bara" className="flex items-start gap-2.5 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
+              <input
+                id="accepte-cgu-bara"
+                type="checkbox"
+                required
+                className="mt-0.5 rounded border-gray-300 text-[#C2410C] focus:ring-[#C2410C]"
+              />
+              <span>
+                J&apos;ai au moins 18 ans (ou l&apos;accord de mon représentant légal) et j&apos;accepte les{" "}
+                <Link href="/cgu" target="_blank" className="text-[#C2410C] font-semibold hover:underline">
+                  Conditions Générales d&apos;Utilisation
+                </Link>{" "}
+                et la{" "}
+                <Link href="/confidentialite" target="_blank" className="text-[#C2410C] font-semibold hover:underline">
+                  Politique de confidentialité
+                </Link>
+                .
+              </span>
+            </label>
+          )}
 
-          {erreur && <div className="text-red-600 text-xs bg-red-50 p-3 rounded-lg">{erreur}</div>}
+          {erreur && (
+            <div className="text-red-700 dark:text-red-300 text-xs bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 p-3 rounded-lg">
+              {erreur}
+            </div>
+          )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl font-semibold disabled:opacity-50 transition"
-          >
-            {loading ? "Création du compte..." : "Créer mon compte BARA"}
-          </button>
+          {estModeArtisan && etapeArtisan === 1 ? (
+            <button
+              type="button"
+              onClick={passerEtapeSuivante}
+              className="w-full bg-[#C2410C] hover:bg-[#EA580C] text-white py-3 rounded-lg font-bold text-sm transition inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Continuer vers mon activité</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <div className="flex items-center gap-2">
+              {estModeArtisan && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEtapeArtisan(1);
+                    setErreur("");
+                  }}
+                  className="inline-flex items-center justify-center gap-1 border border-gray-300 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-200 px-3.5 py-3 rounded-lg text-xs font-semibold transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Retour</span>
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex-1 bg-[#C2410C] hover:bg-[#EA580C] text-white py-3 rounded-lg font-bold text-sm disabled:opacity-50 transition cursor-pointer"
+              >
+                {loading
+                  ? "Création en cours..."
+                  : estModeArtisan
+                  ? "Publier ma fiche artisan"
+                  : "Créer mon compte"}
+              </button>
+            </div>
+          )}
         </form>
 
-        <p className="text-center text-sm text-gray-600 mt-6">
+        <p className="text-center text-xs sm:text-sm text-gray-600 dark:text-slate-400 mt-6">
           Déjà inscrit ?{" "}
-          <Link href="/auth/login" className="text-orange-700 font-semibold hover:underline">
+          <Link href="/auth/login" className="text-[#C2410C] dark:text-orange-400 font-semibold hover:underline">
             Se connecter
           </Link>
         </p>
