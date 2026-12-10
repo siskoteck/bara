@@ -11,15 +11,23 @@ function estVideo(url: string): boolean {
 export function GalerieRealisationsLightbox({
   photos,
   nomArtisan,
+  metier,
+  commune,
+  quartier,
 }: {
   photos: string[];
   nomArtisan: string;
+  metier?: string | null;
+  commune?: string | null;
+  quartier?: string | null;
 }) {
   const [indexOuvert, setIndexOuvert] = useState<number | null>(null);
   const [decalageX, setDecalageX] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
   const total = photos.length;
+  const lieuTexte = commune ? (quartier ? `${commune} (${quartier})` : commune) : "Abidjan";
+  const labelMetier = metier || "Artisan";
 
   function allerPrecedente() {
     setIndexOuvert((prev) => (prev === null ? null : (prev - 1 + total) % total));
@@ -104,8 +112,13 @@ export function GalerieRealisationsLightbox({
             ) : (
               <>
                                 <Image unoptimized src={url}
-                  alt={`Réalisation ${idx + 1} de ${nomArtisan}`}
-                  className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105" width={160} height={160} />
+                  alt={`${labelMetier} à ${lieuTexte} — réalisation ${idx + 1} par ${nomArtisan}`}
+                  className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+                  width={600}
+                  height={450}
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                />
+                <span className="sr-only">{labelMetier} · {lieuTexte}</span>
                 <span className="absolute bottom-2 right-2 bg-black/60 text-white p-1.5 rounded-lg opacity-85 group-hover:opacity-100 transition">
                   <ZoomIn className="w-3.5 h-3.5" />
                 </span>
@@ -175,8 +188,12 @@ export function GalerieRealisationsLightbox({
                 />
               ) : (
                                 <Image unoptimized src={photos[indexOuvert]}
-                  alt={`Réalisation ${indexOuvert + 1} de ${nomArtisan}`}
-                  className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl" width={160} height={160} />
+                  alt={`${labelMetier} à ${lieuTexte} — réalisation ${indexOuvert + 1} par ${nomArtisan}`}
+                  className="max-h-[75vh] max-w-full w-auto object-contain rounded-xl shadow-2xl"
+                  width={1200}
+                  height={900}
+                  sizes="100vw"
+                />
               )}
             </div>
 

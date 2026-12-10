@@ -154,7 +154,16 @@ export default async function FicheArtisanPage({
     "@type": "HomeAndConstructionBusiness",
     name: artisan.name,
     description: artisan.description || `${artisan.metier} à ${artisan.commune || "Abidjan"}`,
-    image: artisan.avatar_url || undefined,
+    image: [
+      ...(artisan.avatar_url ? [artisan.avatar_url] : []),
+      ...realisations.filter((u) => !/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u)),
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: artisan.commune || "Abidjan",
+      addressRegion: "Abidjan",
+      addressCountry: "CI",
+    },
     url: `${SITE_URL}/artisans/${artisan.id}`,
     telephone: artisan.telephone || undefined,
     areaServed: {
@@ -321,7 +330,13 @@ export default async function FicheArtisanPage({
             <Camera className="w-4 h-4 text-orange-700" />
             <span>Réalisations & Chantiers ({realisations.length})</span>
           </h2>
-          <GalerieRealisationsLightbox photos={realisations} nomArtisan={formaterNomPropre(artisan.name)} />
+          <GalerieRealisationsLightbox
+            photos={realisations}
+            nomArtisan={formaterNomPropre(artisan.name)}
+            metier={artisan.metier}
+            commune={artisan.commune}
+            quartier={artisan.quartier}
+          />
         </section>
       )}
 

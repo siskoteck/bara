@@ -294,6 +294,8 @@ export default function MonProfilPage() {
             <div id="bloc-photos-chantiers">
             <RealisationsUpload
               userId={userId}
+              metier={fiche.metier ?? undefined}
+              commune={fiche.commune ?? undefined}
               photosActuelles={fiche.realisations ?? []}
               onChange={(nouvellesPhotos) =>
                 setFiche((prev) =>
