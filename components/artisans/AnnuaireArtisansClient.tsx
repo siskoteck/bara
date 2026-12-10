@@ -85,8 +85,10 @@ export function AnnuaireArtisansClient({
       if (tri === "verifies") {
         const diffVerif = (b.verifie ? 1 : 0) - (a.verifie ? 1 : 0);
         if (diffVerif !== 0) return diffVerif;
-        const photosA = Array.isArray(a.realisations) ? a.realisations.length : 0;
-        const photosB = Array.isArray(b.realisations) ? b.realisations.length : 0;
+        const relA = (a as Artisan & { realisations?: unknown[] }).realisations;
+        const relB = (b as Artisan & { realisations?: unknown[] }).realisations;
+        const photosA = Array.isArray(relA) ? relA.length : 0;
+        const photosB = Array.isArray(relB) ? relB.length : 0;
         return photosB - photosA;
       }
       if (tri === "notes") {
