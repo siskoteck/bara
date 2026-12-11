@@ -83,7 +83,16 @@ export function SectionAvisArtisan({
     }
 
     if (data) {
-      setAvisListe((prev) => [data as AvisRow, ...prev]);
+      const nouvelleListe = [data as AvisRow, ...avisListe];
+      setAvisListe(nouvelleListe);
+      const totalAvis = nouvelleListe.length;
+      const moyenne = Number(
+        (nouvelleListe.reduce((acc, item) => acc + Number(item.note || 0), 0) / totalAvis).toFixed(1)
+      );
+      await supabase
+        .from("artisans")
+        .update({ note: moyenne, avis: totalAvis })
+        .eq("id", artisanId);
       setCommentaire("");
       setSucces(true);
     }

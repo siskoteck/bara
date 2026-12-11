@@ -107,11 +107,11 @@ export function ArtisansRecommandes({
 
           const photos = extrairePhotos(artisan.realisations).slice(0, 3);
 
+          const nbAvis = typeof artisan.avis === "number" && artisan.avis > 0 ? artisan.avis : 0;
           const noteVal =
-            typeof artisan.note === "number" && artisan.note > 0
+            nbAvis > 0 && typeof artisan.note === "number" && artisan.note > 0
               ? artisan.note.toFixed(1)
-              : "5.0";
-          const nbAvis = typeof artisan.avis === "number" ? artisan.avis : 0;
+              : null;
 
           return (
             <article
@@ -135,7 +135,7 @@ export function ArtisansRecommandes({
                         {initiales}
                       </div>
                     )}
-                    {artisan.disponible !== false && (
+                    {artisan.disponible === true && (
                       <span
                         title="Disponible maintenant"
                         className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#047857] border-2 border-white dark:border-[#111827]"
@@ -168,12 +168,14 @@ export function ArtisansRecommandes({
                           {artisan.quartier ? ` · ${artisan.quartier}` : ""}
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-[#57534E] dark:text-slate-300">
-                        <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                        <span>
-                          {noteVal} {nbAvis > 0 ? `(${nbAvis})` : ""}
+                      {noteVal && (
+                        <span className="inline-flex items-center gap-1 font-medium text-[#57534E] dark:text-slate-300">
+                          <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                          <span>
+                            {noteVal} ({nbAvis})
+                          </span>
                         </span>
-                      </span>
+                      )}
                     </div>
                   </div>
                 </div>
