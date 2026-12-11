@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/siteUrl";
 import { formaterNomPropre, extraireInfosPro } from "@/lib/utils";
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import Image from "next/image";
@@ -24,7 +25,6 @@ import { GalerieRealisationsLightbox } from "@/components/artisans/GalerieRealis
 import { SectionAvisArtisan } from "@/components/artisans/SectionAvisArtisan";
 import type { ArtisanRow, AvisRow } from "@/types/database";
 
-const SITE_URL = "https://" + "bara-six-beta" + ".vercel.app";
 
 async function chargerArtisan(id: string): Promise<{
   artisan: ArtisanRow | null;

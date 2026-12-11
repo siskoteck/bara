@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/siteUrl";
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,7 +9,6 @@ import { METIERS, COMMUNES } from "@/lib/constantes";
 import { ArtisanCard } from "@/components/artisans/ArtisanCard";
 import type { Artisan } from "@/lib/types";
 
-const SITE_URL = "https://" + "bara-six-beta" + ".vercel.app";
 
 function slugifier(texte: string): string {
   return texte
