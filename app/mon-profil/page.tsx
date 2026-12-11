@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { estFicheComplete } from "@/lib/utils";
+import { estFicheComplete, extraireInfosPro, composerDescriptionAvecInfosPro } from "@/lib/utils";
 import { construireLienWhatsAppArtisan } from "@/lib/whatsapp";
 import { METIERS, COMMUNES, QUARTIERS_PAR_COMMUNE, MOYENS_LIVRAISON } from "@/lib/constantes";
 import { AvatarUpload } from "@/components/AvatarUpload";
@@ -44,6 +44,10 @@ export default function MonProfilPage() {
   const [quartierSaisi, setQuartierSaisi] = useState<string>("");
   const [whatsappLienSaisi, setWhatsappLienSaisi] = useState<string>("");
   const [disponible, setDisponible] = useState<boolean>(true);
+  const [specialitesSaisies, setSpecialitesSaisies] = useState<string>("");
+  const [zoneSaisie, setZoneSaisie] = useState<string>("");
+  const [horairesSaisis, setHorairesSaisis] = useState<string>("");
+  const [tarifSaisi, setTarifSaisi] = useState<string>("");
   const [chargement, setChargement] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -163,7 +167,13 @@ export default function MonProfilPage() {
       commune: communeChoisie || null,
       quartier: quartierSaisi.trim() || null,
       disponible,
-      description: ((formData.get("description") as string) || "").trim() || null,
+      description: composerDescriptionAvecInfosPro({
+        texteLibre: ((formData.get("description") as string) || "").trim(),
+        specialites: specialitesSaisies,
+        zoneIntervention: zoneSaisie,
+        horaires: horairesSaisis,
+        tarifIndicatif: tarifSaisi,
+      }),
       telephone: (formData.get("telephone") as string).trim(),
       telephone_2: ((formData.get("telephone_2") as string) || "").trim() || null,
       whatsapp_lien: whatsappLienSaisi.trim() || null,
@@ -209,6 +219,69 @@ export default function MonProfilPage() {
             Vous êtes connecté. Cliquez ci-dessous pour ouvrir et compléter votre
             fiche artisan sur BARA Abidjan.
           </p>
+          <div className="p-4 rounded-xl border border-gray-200 bg-[#FFF7ED]/60 space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
+              Infos pratiques affichées sur votre fiche
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="profil-specialites" className="block text-xs font-semibold text-gray-800 mb-1">
+                  Spécialités (tags courts)
+                </label>
+                <input
+                  id="profil-specialites"
+                  type="text"
+                  value={specialitesSaisies}
+                  onChange={(e) => setSpecialitesSaisies(e.target.value)}
+                  placeholder="Ex: Fuite d'eau, Chauffe-eau, Sanitaire"
+                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="profil-zone" className="block text-xs font-semibold text-gray-800 mb-1">
+                  Zone d&apos;intervention (communes)
+                </label>
+                <input
+                  id="profil-zone"
+                  type="text"
+                  value={zoneSaisie}
+                  onChange={(e) => setZoneSaisie(e.target.value)}
+                  placeholder="Ex: Treichville, Marcory, Koumassi"
+                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="profil-horaires" className="block text-xs font-semibold text-gray-800 mb-1">
+                  Horaires indicatifs
+                </label>
+                <input
+                  id="profil-horaires"
+                  type="text"
+                  value={horairesSaisis}
+                  onChange={(e) => setHorairesSaisis(e.target.value)}
+                  placeholder="Ex: Lun - Sam · 07h30 à 19h00"
+                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="profil-tarif" className="block text-xs font-semibold text-gray-800 mb-1">
+                  Tarif indicatif (optionnel)
+                </label>
+                <input
+                  id="profil-tarif"
+                  type="text"
+                  value={tarifSaisi}
+                  onChange={(e) => setTarifSaisi(e.target.value)}
+                  placeholder="Ex: Dès 5 000 FCFA / Sur devis"
+                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
+                />
+              </div>
+            </div>
+          </div>
+
           {error && (
             <p className="text-red-600 text-sm bg-red-50 p-3 rounded-lg mb-4">
               {error}
@@ -563,7 +636,7 @@ export default function MonProfilPage() {
               id="description"
               name="description"
               rows={5}
-              defaultValue={fiche.description ?? ""}
+              defaultValue={extraireInfosPro(fiche.description).texteLibre}
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="Vos services, votre expérience, vos zones d'intervention…"
             />

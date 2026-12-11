@@ -1,4 +1,4 @@
-import { formaterNomPropre } from "@/lib/utils";
+import { formaterNomPropre, extraireInfosPro } from "@/lib/utils";
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -149,11 +149,12 @@ export default async function FicheArtisanPage({
     ? rawRealisations.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
     : [];
 
+  const infosPro = extraireInfosPro(artisan.description);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: artisan.name,
-    description: artisan.description || `${artisan.metier} à ${artisan.commune || "Abidjan"}`,
+    description: infosPro.texteLibre || `${artisan.metier} à ${artisan.commune || "Abidjan"}`,
     image: [
       ...(artisan.avatar_url ? [artisan.avatar_url] : []),
       ...realisations.filter((u) => !/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u)),
@@ -323,12 +324,56 @@ export default async function FicheArtisanPage({
       <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-2">
         <h2 className="text-sm sm:text-base font-black text-gray-900">À propos</h2>
         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-          {artisan.description?.trim() ||
+          {infosPro.texteLibre ||
             `${formaterNomPropre(artisan.name)} est un professionnel spécialisé en ${artisan.metier} intervenant à ${
               artisan.commune || "Abidjan"
             } et dans les communes voisines. Travail soigné, respect des délais et devis transparent avant intervention.`}
         </p>
       </section>
+
+      {(infosPro.specialites || infosPro.zoneIntervention || infosPro.horaires || infosPro.tarifIndicatif) && (
+        <section className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 space-y-3">
+          <h2 className="text-sm sm:text-base font-black text-[#1F2937]">
+            Spécialités &amp; Conditions d&apos;intervention
+          </h2>
+          {infosPro.specialites && (
+            <div className="flex flex-wrap gap-1.5">
+              {infosPro.specialites.split(",").map((tag, i) => {
+                const t = tag.trim();
+                if (!t) return null;
+                return (
+                  <span
+                    key={t + i}
+                    className="text-xs font-semibold bg-[#FFF7ED] text-[#C2410C] border border-orange-200 px-2.5 py-1 rounded-md"
+                  >
+                    {t}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            {infosPro.zoneIntervention && (
+              <div className="rounded-lg bg-gray-50 border border-gray-200 p-2.5">
+                <p className="text-gray-500 font-medium">Zone d&apos;intervention</p>
+                <p className="font-bold text-[#1F2937] mt-0.5">{infosPro.zoneIntervention}</p>
+              </div>
+            )}
+            {infosPro.horaires && (
+              <div className="rounded-lg bg-gray-50 border border-gray-200 p-2.5">
+                <p className="text-gray-500 font-medium">Horaires indicatifs</p>
+                <p className="font-bold text-[#1F2937] mt-0.5">{infosPro.horaires}</p>
+              </div>
+            )}
+            {infosPro.tarifIndicatif && (
+              <div className="rounded-lg bg-gray-50 border border-gray-200 p-2.5">
+                <p className="text-gray-500 font-medium">Tarif indicatif</p>
+                <p className="font-bold text-[#047857] mt-0.5">{infosPro.tarifIndicatif}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* 4. Infos pratiques */}
       <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">

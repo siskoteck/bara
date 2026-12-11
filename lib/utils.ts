@@ -70,3 +70,55 @@ export function estFicheComplete(artisan: {
       nbPhotos >= 2
   );
 }
+
+
+export interface InfosProArtisan {
+  texteLibre: string;
+  specialites: string;
+  zoneIntervention: string;
+  horaires: string;
+  tarifIndicatif: string;
+}
+
+const MARQUEUR_INFOS_PRO = "\n---BARA-INFOS---\n";
+
+export function extraireInfosPro(descriptionBrute: string | null | undefined): InfosProArtisan {
+  const brut = (descriptionBrute || "").trim();
+  const idx = brut.indexOf(MARQUEUR_INFOS_PRO);
+  if (idx === -1) {
+    return {
+      texteLibre: brut,
+      specialites: "",
+      zoneIntervention: "",
+      horaires: "",
+      tarifIndicatif: "",
+    };
+  }
+  const texteLibre = brut.slice(0, idx).trim();
+  const bloc = brut.slice(idx + MARQUEUR_INFOS_PRO.length);
+  const res: InfosProArtisan = {
+    texteLibre,
+    specialites: "",
+    zoneIntervention: "",
+    horaires: "",
+    tarifIndicatif: "",
+  };
+  for (const ligne of bloc.split("\n")) {
+    if (ligne.startsWith("SPECIALITES:")) res.specialites = ligne.slice(12).trim();
+    if (ligne.startsWith("ZONE:")) res.zoneIntervention = ligne.slice(5).trim();
+    if (ligne.startsWith("HORAIRES:")) res.horaires = ligne.slice(9).trim();
+    if (ligne.startsWith("TARIF:")) res.tarifIndicatif = ligne.slice(6).trim();
+  }
+  return res;
+}
+
+export function composerDescriptionAvecInfosPro(infos: InfosProArtisan): string | null {
+  const libre = infos.texteLibre.trim();
+  const lignes: string[] = [];
+  if (infos.specialites.trim()) lignes.push("SPECIALITES: " + infos.specialites.trim());
+  if (infos.zoneIntervention.trim()) lignes.push("ZONE: " + infos.zoneIntervention.trim());
+  if (infos.horaires.trim()) lignes.push("HORAIRES: " + infos.horaires.trim());
+  if (infos.tarifIndicatif.trim()) lignes.push("TARIF: " + infos.tarifIndicatif.trim());
+  if (lignes.length === 0) return libre || null;
+  return (libre ? libre + MARQUEUR_INFOS_PRO : MARQUEUR_INFOS_PRO) + lignes.join("\n");
+}

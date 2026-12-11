@@ -200,7 +200,7 @@ export function SectionAvisArtisan({
       {/* Liste des avis existants */}
       {avisListe.length === 0 ? (
         <p className="text-xs sm:text-sm text-gray-500">
-          Aucun avis publié pour le moment. Soyez le premier client à partager votre expérience !
+          Pas encore d'avis clients — contactez cet artisan sur WhatsApp ou laissez votre retour après intervention.
         </p>
       ) : (
         <div className="space-y-3">
