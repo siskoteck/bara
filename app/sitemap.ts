@@ -28,12 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routesMetiers: MetadataRoute.Sitemap = [];
   for (const metier of METIERS) {
     const mSlug = slugify(metier);
-    routesMetiers.push({
-      url: `${SITE_URL}/services/${mSlug}`,
-      lastModified: DATE_REFERENCE,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    });
     for (const commune of COMMUNES) {
       routesMetiers.push({
         url: `${SITE_URL}/services/${mSlug}-${slugify(commune)}`,

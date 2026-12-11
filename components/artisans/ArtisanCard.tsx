@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MapPin, MessageCircle, Lock, ThumbsUp } from "lucide-react";
+import { MapPin, MessageCircle, ThumbsUp } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { BadgeVerifie } from "@/components/BadgeVerifie";
 import type { Artisan } from "@/lib/types";
@@ -134,10 +134,10 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
           )
         ) : (
           <Link
-            href={`/auth/login?redirect=/artisans/${artisan.id}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold py-1.5 px-3 rounded-lg bg-[#C2410C] hover:bg-[#EA580C] text-white transition"
+            href={`/artisans/${artisan.id}`}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold py-1.5 px-3 rounded-lg bg-[#047857] hover:bg-[#059669] text-white transition"
           >
-            <Lock className="w-3 h-3" />
+            <MessageCircle className="w-3.5 h-3.5" />
             <span>Contacter</span>
           </Link>
         )}
