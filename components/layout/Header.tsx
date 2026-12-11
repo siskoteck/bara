@@ -119,7 +119,7 @@ function HeaderContenu() {
               className={`ml-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap border ${
                 estActif("/sos-urgence")
                   ? "bg-[#C2410C] border-[#C2410C] text-white"
-                  : "bg-[#FFF7ED] dark:bg-orange-500/15 border-orange-200 dark:border-orange-500/30 text-[#C2410C] dark:text-orange-400 hover:border-[#C2410C]"
+                  : "border-transparent text-[#C2410C] dark:text-orange-400 hover:bg-[#FFF7ED] dark:hover:bg-slate-800"
               }`}
             >
               <Siren className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ function HeaderContenu() {
             className={
               estActif("/sos-urgence")
                 ? "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg bg-[#C2410C] text-white font-bold transition"
-                : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg bg-[#FFF7ED] dark:bg-orange-500/15 text-[#C2410C] dark:text-orange-400 font-bold border border-orange-200/80 dark:border-orange-500/30 transition"
+                : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-[#C2410C] dark:text-orange-400 font-semibold transition"
             }
           >
             <Siren className="w-5 h-5" />
