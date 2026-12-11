@@ -28,14 +28,14 @@ function HeaderContenu() {
 
   function styleLienDesktop(href: string) {
     return estActif(href)
-      ? "bg-[#FFF7ED] text-[#C2410C] font-bold px-3 py-2 rounded-lg transition"
-      : "text-[#1F2937] hover:text-[#C2410C] hover:bg-[#FFF7ED]/70 font-medium px-3 py-2 rounded-lg transition whitespace-nowrap";
+      ? "bg-[#C2410C] text-white font-bold px-3.5 py-2 rounded-lg transition whitespace-nowrap"
+      : "text-[#1F2937] dark:text-slate-200 hover:text-[#C2410C] dark:hover:text-orange-400 hover:bg-[#FFF7ED] dark:hover:bg-slate-800 font-medium px-3 py-2 rounded-lg transition whitespace-nowrap";
   }
 
   function styleOngletMobile(href: string) {
     return estActif(href)
-      ? "flex flex-col items-center justify-center gap-1 text-[#C2410C] font-bold"
-      : "flex flex-col items-center justify-center gap-1 text-gray-600 hover:text-[#C2410C] font-medium";
+      ? "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl bg-[#FFF7ED] dark:bg-orange-500/20 text-[#C2410C] dark:text-orange-400 font-bold border border-orange-200 dark:border-orange-500/40 transition"
+      : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-gray-600 dark:text-slate-300 hover:text-[#C2410C] font-medium transition";
   }
 
   return (
