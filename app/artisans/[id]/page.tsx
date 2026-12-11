@@ -272,35 +272,35 @@ export default async function FicheArtisanPage({
       </section>
 
             {/* Bloc confiance 5 secondes (C3) */}
-      <section className="bg-white rounded-xl border border-gray-200 p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+      <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <div className="flex items-center gap-2">
           <ShieldCheck className={`w-4 h-4 shrink-0 ${artisan.verifie ? "text-[#047857]" : "text-gray-400"}`} />
-          <span className="font-semibold text-[#1F2937]">
+          <span className="font-semibold text-[#1F2937] dark:text-slate-100">
             {artisan.verifie ? "Identité contrôlée par BARA" : "Profil inscrit sur BARA"}
           </span>
         </div>
         <div className="flex items-center gap-2">
           <Camera className="w-4 h-4 shrink-0 text-[#C2410C]" />
-          <span className="font-semibold text-[#1F2937]">
+          <span className="font-semibold text-[#1F2937] dark:text-slate-100">
             {realisations.length} photo{realisations.length > 1 ? "s" : ""} de chantiers
           </span>
         </div>
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4 shrink-0 text-[#C2410C]" />
-          <span className="font-semibold text-[#1F2937] truncate">
+          <span className="font-semibold text-[#1F2937] dark:text-slate-100 truncate">
             Zone : {artisan.commune || "Abidjan"}{artisan.quartier ? ` · ${artisan.quartier}` : ""}
           </span>
         </div>
       </section>
 
       {/* Chantiers réalisés (A3) — au-dessus du texte long */}
-      <section className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 space-y-3">
+      <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-4 sm:p-6 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm sm:text-base font-black text-[#1F2937]">
+          <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-slate-100">
             Chantiers réalisés ({realisations.length})
           </h2>
           {realisations.length > 0 && (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-slate-300">
               {artisan.metier} · {artisan.commune || "Abidjan"}
             </span>
           )}
@@ -333,7 +333,7 @@ export default async function FicheArtisanPage({
 
       {(infosPro.specialites || infosPro.zoneIntervention || infosPro.horaires || infosPro.tarifIndicatif) && (
         <section className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 space-y-3">
-          <h2 className="text-sm sm:text-base font-black text-[#1F2937]">
+          <h2 className="text-sm sm:text-base font-black text-[#1F2937] dark:text-slate-100">
             Spécialités &amp; Conditions d&apos;intervention
           </h2>
           {infosPro.specialites && (
@@ -356,13 +356,13 @@ export default async function FicheArtisanPage({
             {infosPro.zoneIntervention && (
               <div className="rounded-lg bg-gray-50 border border-gray-200 p-2.5">
                 <p className="text-gray-500 font-medium">Zone d&apos;intervention</p>
-                <p className="font-bold text-[#1F2937] mt-0.5">{infosPro.zoneIntervention}</p>
+                <p className="font-bold text-[#1F2937] dark:text-slate-100 mt-0.5">{infosPro.zoneIntervention}</p>
               </div>
             )}
             {infosPro.horaires && (
               <div className="rounded-lg bg-gray-50 border border-gray-200 p-2.5">
                 <p className="text-gray-500 font-medium">Horaires indicatifs</p>
-                <p className="font-bold text-[#1F2937] mt-0.5">{infosPro.horaires}</p>
+                <p className="font-bold text-[#1F2937] dark:text-slate-100 mt-0.5">{infosPro.horaires}</p>
               </div>
             )}
             {infosPro.tarifIndicatif && (
