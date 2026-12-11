@@ -18,9 +18,9 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import AuthButtons from "./AuthButtons";
-import { BoutonTheme } from "./BoutonTheme";
-import { BoutonInstallerBara } from "../BoutonInstallerBara";
-import { TutorielInAppBara } from "../TutorielInAppBara";
+import { BoutonTheme } from "@/components/BoutonTheme";
+import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
+import { TutorielInAppBara } from "@/components/TutorielInAppBara";
 
 function HeaderContenu() {
   const pathname = usePathname() || "/";
