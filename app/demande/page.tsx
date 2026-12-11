@@ -89,12 +89,12 @@ export default function DemandePage() {
       for (const fichier of fichiersPhotos) {
         const fichierOpti = await compresserImage(fichier, 1200, 0.8);
         const uuidPhoto = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
-        const chemin = `${uidPrecheck}/${uuidPhoto}.jpg`;
+        const chemin = `${uidPrecheck}/${uuidPhoto}.webp`;
 
         const { error: uploadError } = await supabase.storage
           .from("demandes-privees")
           .upload(chemin, fichierOpti, {
-            contentType: "image/jpeg",
+            contentType: "image/webp",
             upsert: false,
           });
 

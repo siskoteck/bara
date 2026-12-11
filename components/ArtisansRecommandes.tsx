@@ -68,7 +68,7 @@ export function ArtisansRecommandes({
           setArtisans(
             tries.slice(0, 6).map((r) => ({
               ...r,
-              disponible: true,
+              disponible: a.disponible ?? null,
               telephone: null,
             })) as ArtisanRecommande[]
           );

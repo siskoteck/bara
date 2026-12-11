@@ -39,7 +39,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
     .slice(0, 2)
     .toUpperCase();
 
-  const estDisponible = artisan.disponible !== false;
+  const estDisponible = artisan.disponible === true;
 
   return (
     <div
@@ -66,7 +66,7 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
             </div>
           )}
           <span
-            title={estDisponible ? "Disponible" : "Occupé"}
+            title={estDisponible ? "Disponible" : artisan.disponible === false ? "Indisponible" : "Disponibilité non renseignée"}
             className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white ${
               estDisponible ? "bg-[#047857]" : "bg-stone-400"
             }`}

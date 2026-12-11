@@ -9,10 +9,17 @@ export async function POST(request: Request) {
     const referer = request.headers.get("referer") || "";
     const source = origin || referer;
 
-    const origineValide =
-      source.startsWith("http://localhost:3000") ||
-      source.startsWith("https://bara.ci") ||
-      (source.startsWith("https://bara") && source.includes(".vercel.app"));
+    let origineValide = false;
+    try {
+      const host = new URL(source).hostname;
+      origineValide =
+        host === "localhost" ||
+        host === "bara.ci" ||
+        host === "www.bara.ci" ||
+        host === "bara-six-beta.vercel.app";
+    } catch {
+      origineValide = false;
+    }
 
     if (!origineValide) {
       return NextResponse.json(

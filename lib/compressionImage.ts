@@ -3,7 +3,7 @@ export async function compresserImage(
   largeurMax = 1200,
   qualite = 0.8
 ): Promise<File> {
-  if (!fichier.type.startsWith("image/") || fichier.size <= 500 * 1024) {
+  if (!fichier.type.startsWith("image/")) {
     return fichier;
   }
 
@@ -40,14 +40,14 @@ export async function compresserImage(
             resolve(fichier);
             return;
           }
-          const nomPropre = fichier.name.replace(/\.[^/.]+$/, "") + ".jpg";
+          const nomPropre = fichier.name.replace(/\.[^/.]+$/, "") + ".webp";
           const fichierCompresse = new File([blob], nomPropre, {
-            type: "image/jpeg",
+            type: "image/webp",
             lastModified: Date.now(),
           });
           resolve(fichierCompresse);
         },
-        "image/jpeg",
+        "image/webp",
         qualite
       );
     };
