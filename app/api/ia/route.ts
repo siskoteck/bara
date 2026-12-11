@@ -53,10 +53,17 @@ function verifierAccesIaBara(request: Request): NextResponse | null {
   const referer = request.headers.get("referer") || "";
   const source = origin || referer;
 
-  const autorise =
-    source.startsWith("http://localhost:3000") ||
-    source.startsWith("https://bara.ci") ||
-    (source.startsWith("https://vercel.app") || (process.env.NEXT_PUBLIC_SITE_URL && source.startsWith(process.env.NEXT_PUBLIC_SITE_URL)));
+  let autorise = false;
+  try {
+    const host = new URL(source).hostname;
+    autorise =
+      host === "localhost" ||
+      host === "bara.ci" ||
+      host === "www.bara.ci" ||
+      host === "bara-six-beta.vercel.app";
+  } catch {
+    autorise = false;
+  }
 
   if (!autorise) {
     return NextResponse.json({ error: "Origine non autorisée." }, { status: 403 });

@@ -109,6 +109,32 @@ export default function DemandePage() {
       return;
     }
 
+    // Vérification Turnstile si activé
+    if (CAPTCHA_ACTIF) {
+      if (!captchaToken) {
+        setError("Veuillez valider la vérification anti-robot avant d'envoyer votre demande.");
+        setLoading(false);
+        return;
+      }
+      try {
+        const resCap = await fetch("/api/verifier-turnstile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: captchaToken }),
+        });
+        const dataCap = await resCap.json();
+        if (!resCap.ok || !dataCap?.success) {
+          setError("Vérification anti-robot refusée. Actualisez et réessayez.");
+          setLoading(false);
+          return;
+        }
+      } catch {
+        setError("Impossible de vérifier la sécurité anti-robot.");
+        setLoading(false);
+        return;
+      }
+    }
+
     // 2. Upload de la note vocale (si enregistrée)
     let audioUrlPublic: string | null = null;
     if (fichierAudio) {
@@ -426,6 +452,11 @@ export default function DemandePage() {
         >
           {loading ? "Envoi en cours..." : "Envoyer ma demande"}
         </button>
+              {CAPTCHA_ACTIF && (
+          <div className="pt-1">
+            <Captcha onVerify={(token) => setCaptchaToken(token)} />
+          </div>
+        )}
       </form>
     </div>
   );
