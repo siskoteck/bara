@@ -5,6 +5,14 @@ import { createClient } from "@supabase/supabase-js";
 
 
 
+function variantesTelephoneExactes(identifiant: string): string[] {
+  const chiffres = identifiant.replace(/\D/g, "");
+  if (chiffres.length < 8) return [identifiant.trim()];
+  const local10 = chiffres.startsWith("225") && chiffres.length === 13 ? chiffres.slice(3) : chiffres;
+  const intl13 = local10.length === 10 ? "225" + local10 : chiffres;
+  return Array.from(new Set([identifiant.trim(), local10, intl13, "+" + intl13]));
+}
+
 export async function POST(req: Request) {
   const authHeader = req.headers.get("authorization") || "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
@@ -39,8 +47,8 @@ export async function POST(req: Request) {
   const identifiant = String(body.identifiant || "").trim();
   const nouveauMotDePasse = String(body.nouveauMotDePasse || "").trim();
 
-  if (!identifiant || nouveauMotDePasse.length < 6) {
-    return NextResponse.json({ error: "Identifiant requis et mot de passe de 6 caractères minimum." }, { status: 400 });
+  if (!identifiant || nouveauMotDePasse.length < 8) {
+    return NextResponse.json({ error: "Identifiant requis et mot de passe de 8 caractères minimum." }, { status: 400 });
   }
 
   const emailCible = resoudreEmailIdentifiantBara(identifiant);
@@ -50,7 +58,7 @@ export async function POST(req: Request) {
   const { data: artMatch } = await sbAdmin
     .from("artisans")
     .select("user_id")
-    .ilike("telephone", `%${identifiant.replace(/\D/g, "").slice(-8)}`)
+    .in("telephone", variantesTelephoneExactes(identifiant))
     .maybeSingle();
   if (artMatch?.user_id) {
     const { data: uById } = await sbAdmin.auth.admin.getUserById(artMatch.user_id);
@@ -62,7 +70,7 @@ export async function POST(req: Request) {
     cible = pageUsers.users.find((u) => (u.email || "").toLowerCase() === emailCible);
   }
   if (!cible) {
-    return NextResponse.json({ error: `Aucun compte trouvé pour ${emailCible}.` }, { status: 404 });
+    return NextResponse.json({ error: "Aucun compte trouvé pour cet identifiant." }, { status: 404 });
   }
 
   const { error: updErr } = await sbAdmin.auth.admin.updateUserById(cible.id, { password: nouveauMotDePasse });
