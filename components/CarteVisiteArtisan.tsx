@@ -39,7 +39,7 @@ export function CarteVisiteArtisan({
     const origine =
       typeof window !== "undefined"
         ? window.location.origin
-        : "https://vercel.app";
+        : SITE_URL;
     const lienComplet = `${origine}/artisans/${id}`;
     setUrlFiche(lienComplet);
 

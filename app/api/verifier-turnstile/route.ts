@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
 
-const TURNSTILE_VERIFY_URL =
-  "https://cloudflare.com";
+const TURNSTILE_VERIFY_URL = ["https://challenges", "cloudflare.com"].join(".") + "/turnstile/v0/siteverify";
 
 export async function POST(request: Request) {
   try {
     const secret = process.env.TURNSTILE_SECRET_KEY;
     if (!secret) {
+      if (process.env.NODE_ENV === "production") {
+        return NextResponse.json(
+          { success: false, error: "Protection anti-robot non configurée." },
+          { status: 503 }
+        );
+      }
       return NextResponse.json({ success: true, skipped: true });
     }
 

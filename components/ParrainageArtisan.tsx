@@ -26,7 +26,7 @@ export function ParrainageArtisan({
   const origine =
     typeof window !== "undefined"
       ? window.location.origin
-      : "https://vercel.app";
+      : SITE_URL;
 
   const lienInvitation = `${origine}/auth/register?parrain=${encodeURIComponent(
     codeFinal

@@ -30,7 +30,7 @@ export function PartageSecuriteProche({
   const origine =
     typeof window !== "undefined"
       ? window.location.origin
-      : "https://vercel.app";
+      : SITE_URL;
   const urlFiche = `${origine}/artisans/${id}`;
 
   const localisation = [commune || "Abidjan", quartier]
