@@ -91,7 +91,7 @@ export async function POST(req: Request) {
 
     if (!apiKey) {
       return NextResponse.json(
-        { error: "Clé GEMINI_API_KEY manquante sur Vercel." },
+        { error: "Service IA temporairement indisponible." },
         { status: 500 }
       );
     }
@@ -105,12 +105,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const host = (req.headers.get("host") || "").toLowerCase();
-    const estDjassa = host.includes("djassa");
-
-    const systeme = estDjassa
-      ? "Tu es l'assistant IA de DJASSA Abidjan. Réponds en français clair et très concis (3 à 5 lignes max) : estimation FCFA, conseil achat ou aide rédaction."
-      : "Tu es l'assistant IA de BARA Abidjan. Réponds en français clair et très concis (3 à 5 lignes max) : cause probable de la panne, tarif indicatif à Abidjan en FCFA et métier artisan à contacter.";
+    const systeme = "Tu es l'assistant IA de BARA Abidjan. Réponds en français clair et très concis (3 à 5 lignes max) : cause probable de la panne, tarif indicatif à Abidjan en FCFA et métier artisan à contacter.";
 
     const payload = JSON.stringify({
       systemInstruction: {
@@ -163,7 +158,7 @@ export async function POST(req: Request) {
   } catch (err: unknown) {
     const detail = err instanceof Error ? err.message : String(err);
     return NextResponse.json(
-      { error: "Erreur serveur IA : " + detail },
+      { error: "Erreur serveur interne." },
       { status: 500 }
     );
   }
