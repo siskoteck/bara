@@ -405,3 +405,6 @@ html.dark [class*="border-stone-300"],
 html.dark [class*="border-stone-100"] {
   border-color: #273244 !important;
 }
+body {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}

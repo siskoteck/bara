@@ -2,16 +2,19 @@ import { BandeauCookiesBara } from "@/components/BandeauCookiesBara";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { TrackerVisite } from "@/components/TrackerVisite";
 import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import { Footer } from "@/components/layout/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -42,13 +45,14 @@ export default function RootLayout({
       </head>
       <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("bara-theme");if(t==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-[#1F2937] min-h-screen flex flex-col`}
+        className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased bg-[#F7F7F5] text-[#1F2937] min-h-screen flex flex-col`}
       >
         <Header />
         <Suspense fallback={null}><ScrollTopOnNavigate /></Suspense>
         <main className="flex-1 min-h-screen pb-28 md:pb-0">{children}</main>
         <Footer />
         <BandeauCookiesBara />
+        <Toaster position="top-center" richColors closeButton />
               <Analytics />
         <Suspense fallback={null}><TrackerVisite /></Suspense>
       </body>
