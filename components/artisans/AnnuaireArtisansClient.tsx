@@ -1,3 +1,4 @@
+import { TiroirFiltresArtisansMobile } from "@/components/artisans/TiroirFiltresArtisansMobile";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -204,7 +205,8 @@ export function AnnuaireArtisansClient({
       {/* Barre de filtres terrain */}
       <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-3.5 sm:p-4 mb-6 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <div className="sm:col-span-5 relative flex items-center">
+          <div className="sm:col-span-5 flex items-center gap-2">
+          <div className="relative flex-1 flex items-center">
             <Search className="w-4 h-4 text-[#C2410C] dark:text-orange-400 absolute left-3 pointer-events-none" />
             <input
               type="search"
@@ -214,12 +216,32 @@ export function AnnuaireArtisansClient({
               className="w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-[#C2410C]"
             />
           </div>
+          <TiroirFiltresArtisansMobile
+            filtreMetier={filtreMetier}
+            choisirMetier={choisirMetier}
+            filtreCommune={filtreCommune}
+            choisirCommune={choisirCommune}
+            uniquementDisponibles={uniquementDisponibles}
+            setUniquementDisponibles={setUniquementDisponibles}
+            uniquementVerifies={uniquementVerifies}
+            onToggleVerifies={(coche) => {
+              setUniquementVerifies(coche);
+              synchroniserUrl(filtreMetier, filtreCommune, recherche, coche);
+            }}
+            tri={tri}
+            setTri={setTri}
+            metiers={METIERS}
+            communes={COMMUNES}
+            nbResultats={artisansFiltres.length}
+            onReinitialiser={reinitialiserFiltres}
+          />
+          </div>
 
           <select
             aria-label="Filtrer par métier"
             value={filtreMetier}
             onChange={(e) => choisirMetier(e.target.value)}
-            className="sm:col-span-4 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
+            className="hidden sm:block sm:col-span-4 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
           >
             <option value="Tous">Tous les métiers</option>
             {METIERS.map((m: string) => (
@@ -233,7 +255,7 @@ export function AnnuaireArtisansClient({
             aria-label="Filtrer par commune"
             value={filtreCommune}
             onChange={(e) => choisirCommune(e.target.value)}
-            className="sm:col-span-3 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
+            className="hidden sm:block sm:col-span-3 border border-gray-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#C2410C]"
           >
             <option value="Toutes">Toutes les communes</option>
             {COMMUNES.map((c: string) => (
@@ -244,7 +266,7 @@ export function AnnuaireArtisansClient({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 dark:border-slate-800">
+        <div className="hidden sm:flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 dark:border-slate-800">
           <label
             htmlFor="filtre-dispo-bara"
             className="inline-flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-slate-300 cursor-pointer"
