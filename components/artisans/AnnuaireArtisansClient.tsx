@@ -1,5 +1,6 @@
-import { TiroirFiltresArtisansMobile } from "@/components/artisans/TiroirFiltresArtisansMobile";
 "use client";
+
+import { TiroirFiltresArtisansMobile } from "@/components/artisans/TiroirFiltresArtisansMobile";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
