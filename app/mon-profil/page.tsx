@@ -17,6 +17,7 @@ import { GestionAlertesPush } from "@/components/GestionAlertesPush";
 import { PreferencesNotifications } from "@/components/PreferencesNotifications";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
 import { SupprimerCompteButton } from "@/components/SupprimerCompteButton";
+import { EspaceParticulierProfil } from "@/components/EspaceParticulierProfil";
 
 type Fiche = {
   id: string | number;
@@ -46,10 +47,6 @@ export default function MonProfilPage() {
   const [quartierSaisi, setQuartierSaisi] = useState<string>("");
   const [whatsappLienSaisi, setWhatsappLienSaisi] = useState<string>("");
   const [disponible, setDisponible] = useState<boolean>(true);
-  const [specialitesSaisies, setSpecialitesSaisies] = useState<string>("");
-  const [zoneSaisie, setZoneSaisie] = useState<string>("");
-  const [horairesSaisis, setHorairesSaisis] = useState<string>("");
-  const [tarifSaisi, setTarifSaisi] = useState<string>("");
   const [chargement, setChargement] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -113,7 +110,6 @@ export default function MonProfilPage() {
 
     charger();
   }, [router]);
-
   const suggestionsQuartiers = communeChoisie
     ? QUARTIERS_PAR_COMMUNE[communeChoisie] || []
     : [];
@@ -152,6 +148,7 @@ export default function MonProfilPage() {
     }
     setSaving(false);
   }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!userId) return;
@@ -168,13 +165,11 @@ export default function MonProfilPage() {
       commune: communeChoisie || null,
       quartier: quartierSaisi.trim() || null,
       disponible,
-      description: composerDescriptionAvecInfosPro({
+           description: composerDescriptionAvecInfosPro({
+        ...extraireInfosPro(fiche?.description ?? null),
         texteLibre: ((formData.get("description") as string) || "").trim(),
-        specialites: specialitesSaisies,
-        zoneIntervention: zoneSaisie,
-        horaires: horairesSaisis,
-        tarifIndicatif: tarifSaisi,
       }),
+
       telephone: (formData.get("telephone") as string).trim(),
       telephone_2: ((formData.get("telephone_2") as string) || "").trim() || null,
       whatsapp_lien: whatsappLienSaisi.trim() || null,
@@ -211,101 +206,23 @@ export default function MonProfilPage() {
       </div>
     );
   }
+
   if (!fiche) {
-    return (
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="bg-white rounded-2xl shadow-sm border p-8 text-center">
-          <h1 className="text-xl font-bold mb-2">Activer mon profil artisan</h1>
-          <p className="text-gray-600 mb-6">
-            Vous êtes connecté. Cliquez ci-dessous pour ouvrir et compléter votre
-            fiche artisan sur BARA Abidjan.
-          </p>
-          <div className="p-4 rounded-xl border border-gray-200 bg-[#FFF7ED]/60 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C2410C]">
-              Infos pratiques affichées sur votre fiche
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label htmlFor="profil-specialites" className="block text-xs font-semibold text-gray-800 mb-1">
-                  Spécialités (tags courts)
-                </label>
-                <input
-                  id="profil-specialites"
-                  type="text"
-                  value={specialitesSaisies}
-                  onChange={(e) => setSpecialitesSaisies(e.target.value)}
-                  placeholder="Ex: Fuite d'eau, Chauffe-eau, Sanitaire"
-                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="profil-zone" className="block text-xs font-semibold text-gray-800 mb-1">
-                  Zone d&apos;intervention (communes)
-                </label>
-                <input
-                  id="profil-zone"
-                  type="text"
-                  value={zoneSaisie}
-                  onChange={(e) => setZoneSaisie(e.target.value)}
-                  placeholder="Ex: Treichville, Marcory, Koumassi"
-                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="profil-horaires" className="block text-xs font-semibold text-gray-800 mb-1">
-                  Horaires indicatifs
-                </label>
-                <input
-                  id="profil-horaires"
-                  type="text"
-                  value={horairesSaisis}
-                  onChange={(e) => setHorairesSaisis(e.target.value)}
-                  placeholder="Ex: Lun - Sam · 07h30 à 19h00"
-                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="profil-tarif" className="block text-xs font-semibold text-gray-800 mb-1">
-                  Tarif indicatif (optionnel)
-                </label>
-                <input
-                  id="profil-tarif"
-                  type="text"
-                  value={tarifSaisi}
-                  onChange={(e) => setTarifSaisi(e.target.value)}
-                  placeholder="Ex: Dès 5 000 FCFA / Sur devis"
-                  className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-xs sm:text-sm"
-                />
-              </div>
-            </div>
-          </div>
-
-          {error && (
-            <p className="text-red-600 text-sm bg-red-50 p-3 rounded-lg mb-4">
-              {error}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={creerMaFicheArtisan}
-            disabled={saving}
-            className="mt-4 bg-orange-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-orange-700 disabled:opacity-50"
-          >
-            {saving ? "Création en cours..." : "Créer ma fiche artisan"}
-          </button>
-        </div>
-      </div>
-    );
+    return userId ? (
+      <EspaceParticulierProfil
+        userId={userId}
+        onDevenirArtisan={creerMaFicheArtisan}
+        savingArtisan={saving}
+        errorArtisan={error}
+      />
+    ) : null;
   }
+
   const lienApercuWhatsApp = construireLienWhatsAppArtisan({
     whatsappLien: whatsappLienSaisi,
     telephone: fiche.telephone,
     nomArtisan: fiche.name ?? "Artisan BARA",
   });
-
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
       <div className="bg-white rounded-2xl shadow-sm border p-6 sm:p-8">
@@ -350,7 +267,7 @@ export default function MonProfilPage() {
 
         {userId && (
           <div className="space-y-4 mb-6">
-            {userId && <MesDemandesRecuesArtisan userId={userId} />}
+            <MesDemandesRecuesArtisan userId={userId} />
 
             <AvatarUpload
               userId={userId}
@@ -576,7 +493,6 @@ export default function MonProfilPage() {
               Optionnel — Pour les appels directs uniquement (pas besoin d&apos;être sur WhatsApp).
             </p>
           </div>
-
           <div className="p-4 rounded-xl border border-green-200 bg-green-50/60 space-y-2">
             <label
               htmlFor="whatsapp_lien"
@@ -664,7 +580,6 @@ export default function MonProfilPage() {
             {saving ? "Enregistrement…" : "Enregistrer"}
           </button>
         </form>
-
         <CarteVisiteArtisan
           id={fiche.id}
           nom={fiche.name ?? "Artisan BARA"}
