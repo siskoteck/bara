@@ -14,6 +14,7 @@ import { CarteVisiteArtisan } from "@/components/CarteVisiteArtisan";
 import { GenerateurDevisPDF } from "@/components/GenerateurDevisPDF";
 import { ParrainageArtisan } from "@/components/ParrainageArtisan";
 import { GestionAlertesPush } from "@/components/GestionAlertesPush";
+import { PreferencesNotifications } from "@/components/PreferencesNotifications";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
 import { SupprimerCompteButton } from "@/components/SupprimerCompteButton";
 
@@ -53,6 +54,7 @@ export default function MonProfilPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [succes, setSucces] = useState(false);
+
   useEffect(() => {
     async function charger() {
       const { data } = await supabase.auth.getSession();
@@ -209,7 +211,6 @@ export default function MonProfilPage() {
       </div>
     );
   }
-
   if (!fiche) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12">
@@ -291,7 +292,7 @@ export default function MonProfilPage() {
             type="button"
             onClick={creerMaFicheArtisan}
             disabled={saving}
-            className="bg-orange-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-orange-700 disabled:opacity-50"
+            className="mt-4 bg-orange-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-orange-700 disabled:opacity-50"
           >
             {saving ? "Création en cours..." : "Créer ma fiche artisan"}
           </button>
@@ -623,7 +624,6 @@ export default function MonProfilPage() {
               </div>
             )}
           </div>
-
           <div>
             <label htmlFor="description" className="block text-sm font-medium mb-1">
               Présentation
@@ -691,6 +691,7 @@ export default function MonProfilPage() {
 
         <div className="mt-6">
           <GestionAlertesPush userId={userId ?? undefined} site="bara" />
+          <PreferencesNotifications userId={userId ?? undefined} />
         </div>
 
         <ChangerMotDePasse />
