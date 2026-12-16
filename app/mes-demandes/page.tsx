@@ -1,4 +1,6 @@
 "use client";
+import { HistoriqueDemandesDirectesClient } from "@/components/demandes/HistoriqueDemandesDirectesClient";
+
 import Image from "next/image";
 
 import { useEffect, useState } from "react";

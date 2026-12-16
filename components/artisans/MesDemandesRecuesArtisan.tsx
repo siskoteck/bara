@@ -22,17 +22,34 @@ export function MesDemandesRecuesArtisan({ userId }: { userId: string }) {
 
   useEffect(() => {
     let actif = true;
-    supabase
-      .from("demandes_directes")
-      .select("id, created_at, client_nom, client_telephone, commune, urgence, description, statut")
-      .eq("artisan_user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(30)
-      .then(({ data }) => {
-        if (!actif) return;
-        setDemandes((data as DemandeDirecte[]) || []);
-        setChargement(false);
-      });
+
+    async function chargerDemandesRecues() {
+      const { data: ficheArtisan } = await supabase
+        .from("artisans")
+        .select("id")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+      let requete = supabase
+        .from("demandes_directes")
+        .select("id, created_at, client_nom, client_telephone, commune, urgence, description, statut")
+        .order("created_at", { ascending: false })
+        .limit(30);
+
+      if (ficheArtisan?.id) {
+        requete = requete.or(`artisan_user_id.eq.${userId},artisan_id.eq.${ficheArtisan.id}`);
+      } else {
+        requete = requete.eq("artisan_user_id", userId);
+      }
+
+      const { data } = await requete;
+      if (!actif) return;
+      setDemandes((data as DemandeDirecte[]) || []);
+      setChargement(false);
+    }
+
+    chargerDemandesRecues();
+
     return () => {
       actif = false;
     };
@@ -51,7 +68,7 @@ export function MesDemandesRecuesArtisan({ userId }: { userId: string }) {
   const nbNouvelles = demandes.filter((d) => d.statut === "nouvelle").length;
 
   return (
-    <section className="mt-8 p-5 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-4">
+    <section className="mt-4 p-5 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-black text-gray-900 flex items-center gap-2">
           <Inbox className="w-5 h-5 text-orange-700" />
