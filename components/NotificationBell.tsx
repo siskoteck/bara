@@ -37,13 +37,23 @@ export function NotificationBell({ userId }: { userId?: string }) {
 
     supabase
       .from("notifications")
-      .select("id, title, body, link, read_at, created_at")
+      .select("id, title, titre, body, message, link, read_at, created_at")
       .eq("user_id", userId)
       .eq("site", "bara")
       .order("created_at", { ascending: false })
       .limit(20)
       .then(({ data }) => {
-        if (data) setNotifs(data);
+        if (data) {
+          const formatees = data.map((row: Record<string, unknown>) => ({
+            id: String(row.id),
+            title: String(row.title || row.titre || "Notification BARA"),
+            body: (row.body || row.message || null) as string | null,
+            link: (row.link || "/mon-profil") as string | null,
+            read_at: (row.read_at || null) as string | null,
+            created_at: String(row.created_at),
+          }));
+          setNotifs(formatees);
+        }
       });
 
     const channel = supabase
@@ -57,15 +67,24 @@ export function NotificationBell({ userId }: { userId?: string }) {
           filter: `user_id=eq.${userId}`,
         },
         (payload) => {
-          const n = payload.new as NotificationItem & { site?: string };
+          const n = payload.new as NotificationItem & {
+            site?: string;
+            titre?: string;
+            message?: string;
+          };
           if (n.site && n.site !== "bara") return;
 
-          setNotifs((prev) => [n, ...prev].slice(0, 20));
-          toast(n.title, { description: n.body || undefined });
+          const titreAffiche = n.title || n.titre || "Nouvelle notification BARA";
+          const corpsAffiche = n.body || n.message || null;
+
+          setNotifs((prev) =>
+            [{ ...n, title: titreAffiche, body: corpsAffiche }, ...prev].slice(0, 20)
+          );
+          toast(titreAffiche, { description: corpsAffiche || undefined });
 
           if ("Notification" in window && Notification.permission === "granted") {
-            new Notification(n.title, {
-              body: n.body || undefined,
+            new Notification(titreAffiche, {
+              body: corpsAffiche || undefined,
               icon: "/icon-192x192.png",
             });
           }
