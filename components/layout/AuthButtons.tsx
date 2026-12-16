@@ -10,7 +10,6 @@ export default function AuthButtons() {
   const router = useRouter();
   const pathname = usePathname() || "/";
   const [nom, setNom] = useState<string | null>(null);
-  const [estArtisan, setEstArtisan] = useState(false);
   const [estAdmin, setEstAdmin] = useState(false);
   const [connecte, setConnecte] = useState(false);
   const [pret, setPret] = useState(false);
@@ -24,14 +23,13 @@ export default function AuthButtons() {
     ) {
       if (!user) {
         setConnecte(false);
-        setEstArtisan(false);
         setEstAdmin(false);
         setNom(null);
         return;
       }
 
       setConnecte(true);
-      setNom(user.user_metadata?.nom ?? user.email?.split("@").at(0) ?? "Mon compte");
+      setNom(user.user_metadata?.nom ?? user.email?.split("@").at(0) ?? "Mon profil");
       const { data: roleData } = await supabase
         .from("user_roles")
         .select("role")
@@ -40,7 +38,6 @@ export default function AuthButtons() {
 
       const roleSecurise = (user.app_metadata?.role as string) || roleData?.role || "client";
       setEstAdmin(roleSecurise === "admin");
-      let isArtisan = roleSecurise === "artisan";
 
       const { data: fiche } = await supabase
         .from("artisans")
@@ -49,15 +46,12 @@ export default function AuthButtons() {
         .maybeSingle();
 
       if (fiche) {
-        isArtisan = true;
         if (fiche.name) setNom(fiche.name);
         await supabase
           .from("artisans")
           .update({ derniere_activite: new Date().toISOString() })
           .eq("id", fiche.id);
       }
-
-      setEstArtisan(isArtisan);
     }
 
     supabase.auth.getSession().then(({ data }) => {
@@ -113,31 +107,29 @@ export default function AuthButtons() {
           <span className="hidden sm:inline">Mes demandes</span>
         </Link>
 
-        {estArtisan && (
-          <Link
-            href="/mon-profil"
-            title={`Mon profil artisan : ${nom || "Mon profil"}`}
-            className={`inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full text-xs sm:text-sm font-bold transition border whitespace-nowrap ${
+        <Link
+          href="/mon-profil"
+          title={`Mon profil : ${nom || "Mon profil"}`}
+          className={`inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full text-xs sm:text-sm font-bold transition border whitespace-nowrap ${
+            pathname.startsWith("/mon-profil")
+              ? "bg-[#C2410C] border-orange-700 text-white shadow-xs"
+              : "bg-emerald-50/90 border-emerald-300 text-emerald-900 hover:bg-emerald-100"
+          }`}
+        >
+          <span
+            className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
               pathname.startsWith("/mon-profil")
-                ? "bg-[#C2410C] border-orange-700 text-white shadow-xs"
-                : "bg-emerald-50/90 border-emerald-300 text-emerald-900 hover:bg-emerald-100"
+                ? "bg-white text-orange-700"
+                : "bg-emerald-700 text-white"
             }`}
           >
-            <span
-              className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
-                pathname.startsWith("/mon-profil")
-                  ? "bg-white text-orange-700"
-                  : "bg-emerald-700 text-white"
-              }`}
-            >
-              {initiale}
-            </span>
-            <span className="max-w-[95px] truncate hidden sm:inline">
-              {nom || "Mon profil"}
-            </span>
-            <span className="sm:hidden">Profil</span>
-          </Link>
-        )}
+            {initiale}
+          </span>
+          <span className="max-w-[95px] truncate hidden sm:inline">
+            {nom || "Mon profil"}
+          </span>
+          <span className="sm:hidden">Profil</span>
+        </Link>
 
         <button
           type="button"
