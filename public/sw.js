@@ -1,4 +1,4 @@
-const CACHE_NAME = "bara-abidjan-v2";
+const CACHE_NAME = "bara-abidjan-v3";
 const ASSETS_ESSENTIELS = ["/", "/artisans", "/offline.html"];
 
 self.addEventListener("install", (event) => {
@@ -56,4 +56,33 @@ self.addEventListener("fetch", (event) => {
       })
     );
   }
+});
+
+// --- WEB PUSH BARA ---
+self.addEventListener("push", (event) => {
+  const data = event.data ? event.data.json() : {};
+  event.waitUntil(
+    self.registration.showNotification(data.title || "BARA", {
+      body: data.body || "",
+      icon: "/icon-192x192.png",
+      badge: "/icon-192x192.png",
+      tag: data.tag || "bara-alert",
+      renotify: true,
+      requireInteraction: data.priority === "P0",
+      data: { url: data.url || "/mon-profil" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = event.notification.data?.url || "/mon-profil";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.includes(targetUrl) && "focus" in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+    })
+  );
 });

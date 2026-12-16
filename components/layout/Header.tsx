@@ -21,19 +21,21 @@ import AuthButtons from "./AuthButtons";
 import { BoutonTheme } from "@/components/BoutonTheme";
 import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
 import { TutorielInAppBara } from "@/components/TutorielInAppBara";
+import { NotificationBell } from "@/components/NotificationBell";
 
 function HeaderContenu() {
   const pathname = usePathname() || "/";
   const [menuMobileOuvert, setMenuMobileOuvert] = useState(false);
-  const [utilisateurConnecte, setUtilisateurConnecte] = useState(false);
+  const [userId, setUserId] = useState<string | undefined>(undefined);
+  const utilisateurConnecte = Boolean(userId);
 
   useEffect(() => {
     let actif = true;
     supabase.auth.getSession().then(({ data }) => {
-      if (actif) setUtilisateurConnecte(Boolean(data.session?.user));
+      if (actif) setUserId(data.session?.user?.id);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (actif) setUtilisateurConnecte(Boolean(session?.user));
+      if (actif) setUserId(session?.user?.id);
     });
     return () => {
       actif = false;
@@ -75,6 +77,7 @@ function HeaderContenu() {
   }
 
   const lienCompteMobile = utilisateurConnecte ? "/mon-profil" : "/auth/login";
+
   return (
     <>
       <header className="bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 w-full">
@@ -131,6 +134,7 @@ function HeaderContenu() {
             <div className="md:hidden">
               <BoutonInstallerBara />
             </div>
+            <NotificationBell userId={userId} />
             <div className="hidden md:flex items-center">
               <AuthButtons />
             </div>
@@ -183,58 +187,19 @@ function HeaderContenu() {
                 className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg border border-orange-200 dark:border-orange-500/30 bg-[#FFF7ED] dark:bg-orange-500/15 text-[#C2410C] dark:text-orange-400"
               >
                 <LogIn className="w-4 h-4" />
-                <span>{utilisateurConnecte ? "Mon profil" : "Connexion"}</span>
+                <span>{utilisateurConnecte ? "Mon profil" : "Se connecter"}</span>
               </Link>
             </div>
           </div>
         )}
       </header>
-
-      <nav
-        aria-label="Navigation mobile BARA"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
-      >
-        <div className="grid grid-cols-5 items-center text-[11px] gap-1">
-          <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
-            <Home className="w-5 h-5" />
-            <span>Accueil</span>
-          </Link>
-
-          <Link href="/artisans" className={styleOngletMobile("/artisans")}>
-            <Wrench className="w-5 h-5" />
-            <span>Artisans</span>
-          </Link>
-
-          <Link
-            href="/sos-urgence"
-            className={
-              estActif("/sos-urgence")
-                ? "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg bg-[#C2410C] text-white font-bold transition"
-                : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-[#C2410C] dark:text-orange-400 font-semibold transition"
-            }
-          >
-            <Siren className="w-5 h-5" />
-            <span>SOS</span>
-          </Link>
-
-          <Link href="/demande" className={styleOngletMobile("/demande")}>
-            <ClipboardList className="w-5 h-5" />
-            <span>Demande</span>
-          </Link>
-
-          <Link href={lienCompteMobile} className={styleOngletMobile("/compte")}>
-            <User className="w-5 h-5" />
-            <span>{utilisateurConnecte ? "Profil" : "Compte"}</span>
-          </Link>
-        </div>
-      </nav>
     </>
   );
 }
 
-export function Header() {
+export default function Header() {
   return (
-    <Suspense fallback={<div className="h-14 md:h-16 bg-white dark:bg-[#111827] border-b border-gray-200 dark:border-slate-800" />}>
+    <Suspense fallback={<div className="h-14 md:h-16 bg-white border-b border-gray-200" />}>
       <HeaderContenu />
     </Suspense>
   );

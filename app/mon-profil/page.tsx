@@ -13,6 +13,7 @@ import { RealisationsUpload } from "@/components/RealisationsUpload";
 import { CarteVisiteArtisan } from "@/components/CarteVisiteArtisan";
 import { GenerateurDevisPDF } from "@/components/GenerateurDevisPDF";
 import { ParrainageArtisan } from "@/components/ParrainageArtisan";
+import { GestionAlertesPush } from "@/components/GestionAlertesPush";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
 import { SupprimerCompteButton } from "@/components/SupprimerCompteButton";
 
@@ -52,7 +53,6 @@ export default function MonProfilPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [succes, setSucces] = useState(false);
-
   useEffect(() => {
     async function charger() {
       const { data } = await supabase.auth.getSession();
@@ -150,7 +150,6 @@ export default function MonProfilPage() {
     }
     setSaving(false);
   }
-
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!userId) return;
@@ -202,6 +201,7 @@ export default function MonProfilPage() {
       setSaving(false);
     }
   }
+
   if (chargement) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12 text-gray-500">
@@ -299,7 +299,6 @@ export default function MonProfilPage() {
       </div>
     );
   }
-
   const lienApercuWhatsApp = construireLienWhatsAppArtisan({
     whatsappLien: whatsappLienSaisi,
     telephone: fiche.telephone,
@@ -348,8 +347,6 @@ export default function MonProfilPage() {
           contacter sur WhatsApp.
         </p>
 
-        
-
         {userId && (
           <div className="space-y-4 mb-6">
             {userId && <MesDemandesRecuesArtisan userId={userId} />}
@@ -366,20 +363,21 @@ export default function MonProfilPage() {
             />
 
             <div id="bloc-photos-chantiers">
-            <RealisationsUpload
-              userId={userId}
-              metier={fiche.metier ?? undefined}
-              commune={fiche.commune ?? undefined}
-              photosActuelles={fiche.realisations ?? []}
-              onChange={(nouvellesPhotos) =>
-                setFiche((prev) =>
-                  prev ? { ...prev, realisations: nouvellesPhotos } : null
-                )
-              }
-            />
+              <RealisationsUpload
+                userId={userId}
+                metier={fiche.metier ?? undefined}
+                commune={fiche.commune ?? undefined}
+                photosActuelles={fiche.realisations ?? []}
+                onChange={(nouvellesPhotos) =>
+                  setFiche((prev) =>
+                    prev ? { ...prev, realisations: nouvellesPhotos } : null
+                  )
+                }
+              />
             </div>
           </div>
         )}
+
         {fiche.verifie ? (
           <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
             <div>
@@ -413,7 +411,6 @@ export default function MonProfilPage() {
             </Link>
           </div>
         )}
-
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-between gap-4">
             <div>
@@ -427,7 +424,8 @@ export default function MonProfilPage() {
               </p>
             </div>
             <label htmlFor="field-page-1" className="inline-flex items-center cursor-pointer shrink-0">
-              <input id="field-page-1"
+              <input
+                id="field-page-1"
                 type="checkbox"
                 checked={disponible}
                 onChange={(e) => setDisponible(e.target.checked)}
@@ -461,7 +459,6 @@ export default function MonProfilPage() {
               name="metier"
               value={metierChoisi}
               onChange={(e) => setMetierChoisi(e.target.value)}
-              defaultValue={fiche.metier ?? METIERS[0]}
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5 bg-white"
             >
               {METIERS.map((m) => (
@@ -546,7 +543,6 @@ export default function MonProfilPage() {
               </datalist>
             </div>
           </div>
-
           <div>
             <label htmlFor="telephone" className="block text-sm font-medium mb-1">
               Numéro de téléphone / WhatsApp
@@ -580,7 +576,6 @@ export default function MonProfilPage() {
             </p>
           </div>
 
-          {/* Champ dédié : Lien issu de la conversion du QR Code WhatsApp */}
           <div className="p-4 rounded-xl border border-green-200 bg-green-50/60 space-y-2">
             <label
               htmlFor="whatsapp_lien"
@@ -594,10 +589,10 @@ export default function MonProfilPage() {
               type="url"
               value={whatsappLienSaisi}
               onChange={(e) => setWhatsappLienSaisi(e.target.value)}
-              placeholder="https://wa.me"
+              placeholder="https://wa.me..."
               className="w-full border border-green-300 rounded-lg px-3.5 py-2.5 text-sm bg-white"
             />
-                        <div className="text-xs text-green-900 space-y-1.5 pt-1">
+            <div className="text-xs text-green-900 space-y-1.5 pt-1">
               <p className="font-bold">Comment obtenir ce lien ?</p>
               <p>
                 <strong>🤖 Sur Android :</strong> Ouvrez{" "}
@@ -628,6 +623,7 @@ export default function MonProfilPage() {
               </div>
             )}
           </div>
+
           <div>
             <label htmlFor="description" className="block text-sm font-medium mb-1">
               Présentation
@@ -692,6 +688,10 @@ export default function MonProfilPage() {
           nomArtisan={fiche.name ?? "Artisan BARA"}
           codeParrainage={fiche.code_parrainage}
         />
+
+        <div className="mt-6">
+          <GestionAlertesPush userId={userId ?? undefined} site="bara" />
+        </div>
 
         <ChangerMotDePasse />
 
