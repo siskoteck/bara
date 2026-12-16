@@ -1,12 +1,12 @@
 "use client";
-import { HistoriqueDemandesDirectesClient } from "@/components/demandes/HistoriqueDemandesDirectesClient";
 
 import Image from "next/image";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { HistoriqueDemandesDirectesClient } from "@/components/demandes/HistoriqueDemandesDirectesClient";
+import { MesDemandesRecuesArtisan } from "@/components/artisans/MesDemandesRecuesArtisan";
 import { SupprimerCompteButton } from "@/components/SupprimerCompteButton";
 
 interface Demande {
@@ -87,6 +87,7 @@ export default function MesDemandesPage() {
 
     chargerDonnees();
   }, [router]);
+
   async function cloturerDemande(id: number) {
     if (!userId) return;
 
@@ -128,130 +129,140 @@ export default function MesDemandesPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-12">
-      {/* Section Artisan : Demandes de clients */}
-      {estArtisan && (
-        <section>
-          <div className="mb-6">
-            <span className="inline-block bg-orange-100 text-orange-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">
-              Espace Artisan • {metierArtisan}
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              Demandes de clients à Abidjan ({demandesClients.length})
-            </h1>
-            <p className="text-gray-600 text-sm mt-1">
-              Contactez directement les clients qui recherchent un{" "}
-              <strong>{metierArtisan}</strong>.
-            </p>
-          </div>
+    <div className="max-w-4xl mx-auto px-4 py-10 space-y-10">
+      {/* Section Artisan : Demandes directes reçues + Demandes publiques */}
+      {estArtisan && userId && (
+        <section className="space-y-6">
+          <MesDemandesRecuesArtisan userId={userId} />
 
-          {demandesClients.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500">
-              Aucune demande ouverte pour le métier{" "}
-              <strong>{metierArtisan}</strong> pour le moment.
+          <div>
+            <div className="mb-4">
+              <span className="inline-block bg-orange-100 text-orange-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+                Espace Artisan • {metierArtisan}
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                Chantiers publics à Abidjan ({demandesClients.length})
+              </h1>
+              <p className="text-gray-600 text-sm mt-1">
+                Contactez directement les clients qui recherchent un{" "}
+                <strong>{metierArtisan}</strong>.
+              </p>
             </div>
-          ) : (
-            <div className="space-y-4">
-              {demandesClients.map((demande) => {
-                const memeCommune =
-                  communeArtisan && demande.commune === communeArtisan;
 
-                return (
-                  <div
-                    key={demande.id}
-                    className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="bg-orange-50 text-orange-700 text-xs font-semibold px-3 py-1 rounded-full">
-                          📍 {demande.commune}
-                          {demande.quartier ? ` (${demande.quartier})` : ""}
+            {demandesClients.length === 0 ? (
+              <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500">
+                Aucune demande publique ouverte pour le métier{" "}
+                <strong>{metierArtisan}</strong> pour le moment.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {demandesClients.map((demande) => {
+                  const memeCommune =
+                    communeArtisan && demande.commune === communeArtisan;
+
+                  return (
+                    <div
+                      key={demande.id}
+                      className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="bg-orange-50 text-orange-700 text-xs font-semibold px-3 py-1 rounded-full">
+                            📍 {demande.commune}
+                            {demande.quartier ? ` (${demande.quartier})` : ""}
+                          </span>
+
+                          {memeCommune && (
+                            <span className="bg-green-50 text-green-700 border border-green-200 text-xs font-semibold px-2.5 py-1 rounded-full">
+                              Dans votre commune
+                            </span>
+                          )}
+
+                          {demande.budget && (
+                            <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1 rounded-full">
+                              Budget : {demande.budget}
+                            </span>
+                          )}
+                        </div>
+
+                        <span className="text-xs text-gray-600">
+                          {new Date(demande.created_at).toLocaleDateString("fr-FR")}
                         </span>
-
-                        {memeCommune && (
-                          <span className="bg-green-50 text-green-700 border border-green-200 text-xs font-semibold px-2.5 py-1 rounded-full">
-                            Dans votre commune
-                          </span>
-                        )}
-
-                        {demande.budget && (
-                          <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1 rounded-full">
-                            Budget : {demande.budget}
-                          </span>
-                        )}
                       </div>
 
-                      <span className="text-xs text-gray-600">
-                        {new Date(demande.created_at).toLocaleDateString("fr-FR")}
-                      </span>
+                      <p className="text-gray-800 text-sm leading-relaxed mb-4 whitespace-pre-line">
+                        {demande.description}
+                      </p>
+
+                      {demande.audio_url && (
+                        <div className="mb-4 bg-orange-50/60 border border-orange-200 p-3 rounded-xl">
+                          <p className="text-xs font-semibold text-orange-900 mb-1.5">
+                            🎙️ Note vocale du client :
+                          </p>
+                          <audio
+                            controls
+                            src={demande.audio_url}
+                            className="w-full h-9"
+                          />
+                        </div>
+                      )}
+
+                      {demande.photos && demande.photos.length > 0 && (
+                        <div className="flex flex-wrap gap-3 mb-5">
+                          {demande.photos.map((photoUrl, idx) => (
+                            <a
+                              key={photoUrl + idx}
+                              href={photoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Cliquer pour agrandir la photo"
+                            >
+                              <Image
+                                unoptimized
+                                src={photoUrl}
+                                alt={`Photo panne ${idx + 1}`}
+                                className="w-24 h-24 object-cover rounded-xl border border-gray-200 hover:opacity-90 transition"
+                                width={160}
+                                height={160}
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap gap-3 pt-3 border-t border-gray-100">
+                        <a
+                          href={genererLienWhatsAppClient(demande)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition"
+                        >
+                          💬 Répondre sur WhatsApp
+                        </a>
+                        <a
+                          href={`tel:${demande.telephone.replace(/\s+/g, "")}`}
+                          className="border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition"
+                        >
+                          📞 Appeler ({demande.telephone})
+                        </a>
+                      </div>
                     </div>
-
-                    <p className="text-gray-800 text-sm leading-relaxed mb-4 whitespace-pre-line">
-                      {demande.description}
-                    </p>
-
-                    {/* Note vocale du client */}
-                    {demande.audio_url && (
-                      <div className="mb-4 bg-orange-50/60 border border-orange-200 p-3 rounded-xl">
-                        <p className="text-xs font-semibold text-orange-900 mb-1.5">
-                          🎙️ Note vocale du client :
-                        </p>
-                        <audio
-                          controls
-                          src={demande.audio_url}
-                          className="w-full h-9"
-                        />
-                      </div>
-                    )}
-
-                    {/* Photos de la panne */}
-                    {demande.photos && demande.photos.length > 0 && (
-                      <div className="flex flex-wrap gap-3 mb-5">
-                        {demande.photos.map((photoUrl, idx) => (
-                          <a
-                            key={photoUrl + idx}
-                            href={photoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Cliquer pour agrandir la photo"
-                          >
-                                                        <Image unoptimized src={photoUrl}
-                              alt={`Photo panne ${idx + 1}`}
-                              className="w-24 h-24 object-cover rounded-xl border border-gray-200 hover:opacity-90 transition" width={160} height={160} />
-                          </a>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-3 pt-3 border-t border-gray-100">
-                      <a
-                        href={genererLienWhatsAppClient(demande)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition"
-                      >
-                        💬 Répondre sur WhatsApp
-                      </a>
-                      <a
-                        href={`tel:${demande.telephone.replace(/\s+/g, "")}`}
-                        className="border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition"
-                      >
-                        📞 Appeler ({demande.telephone})
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </section>
       )}
-      {/* Section Particulier : Mes propres demandes envoyées */}
+      {/* Section Particulier : Demandes directes envoyées aux artisans */}
+      <HistoriqueDemandesDirectesClient />
+
+      {/* Section Particulier : Mes propres demandes publiques postées */}
       <section>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">
-              Mes demandes envoyées ({mesDemandes.length})
+              Mes demandes publiques ({mesDemandes.length})
             </h2>
             <p className="text-gray-600 text-sm mt-1">
               Suivez l&apos;état de vos besoins postés sur BARA.
@@ -269,7 +280,7 @@ export default function MesDemandesPage() {
         {mesDemandes.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center">
             <p className="text-gray-600 mb-5">
-              Vous n&apos;avez pas encore posté de demande de travaux ou dépannage.
+              Vous n&apos;avez pas encore posté de demande publique de travaux ou dépannage.
             </p>
             <Link
               href="/demande"
@@ -325,9 +336,14 @@ export default function MesDemandesPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                                                    <Image unoptimized src={photoUrl}
+                          <Image
+                            unoptimized
+                            src={photoUrl}
                             alt={`Ma photo ${idx + 1}`}
-                            className="w-16 h-16 object-cover rounded-lg border border-gray-200" width={160} height={160} />
+                            className="w-16 h-16 object-cover rounded-lg border border-gray-200"
+                            width={160}
+                            height={160}
+                          />
                         </a>
                       ))}
                     </div>

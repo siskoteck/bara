@@ -37,12 +37,24 @@ export function HistoriqueDemandesDirectesClient() {
 
       setConnecte(true);
 
-      const { data } = await supabase
+      const telMeta =
+        typeof user.user_metadata?.telephone === "string"
+          ? user.user_metadata.telephone.trim()
+          : "";
+
+      let requete = supabase
         .from("demandes_directes")
         .select("id, created_at, artisan_id, commune, urgence, description, statut, artisans(name, metier)")
-        .eq("client_user_id", user.id)
         .order("created_at", { ascending: false })
         .limit(30);
+
+      if (telMeta) {
+        requete = requete.or(`client_user_id.eq.${user.id},client_telephone.eq.${telMeta}`);
+      } else {
+        requete = requete.eq("client_user_id", user.id);
+      }
+
+      const { data } = await requete;
 
       if (!actif) return;
       setDemandes((data as unknown as DemandeEnvoyee[]) || []);
@@ -66,16 +78,16 @@ export function HistoriqueDemandesDirectesClient() {
   if (!connecte) return null;
 
   return (
-    <section className="mb-8 p-5 rounded-2xl border border-orange-200 bg-[#FFF7ED]/50 space-y-4">
+    <section className="p-5 rounded-2xl border border-orange-200 bg-[#FFF7ED]/50 space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-black text-gray-900 flex items-center gap-2">
+        <h2 className="text-base sm:text-lg font-black text-gray-900 flex items-center gap-2">
           <Send className="w-4 h-4 text-[#C2410C]" />
           <span>Mes demandes directes envoyées aux artisans ({demandes.length})</span>
         </h2>
       </div>
 
       {demandes.length === 0 ? (
-        <p className="text-xs text-gray-600">
+        <p className="text-xs sm:text-sm text-gray-600">
           Vous n&apos;avez pas encore envoyé de demande directe depuis une fiche artisan.
         </p>
       ) : (
