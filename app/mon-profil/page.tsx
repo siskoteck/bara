@@ -40,6 +40,7 @@ type Fiche = {
 export default function MonProfilPage() {
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
+  const [estParticulier, setEstParticulier] = useState<boolean>(false);
   const [fiche, setFiche] = useState<Fiche | null>(null);
   const [metierChoisi, setMetierChoisi] = useState<string>("");
   const [typeVehiculeChoisi, setTypeVehiculeChoisi] = useState<string>("Moto");
@@ -64,6 +65,12 @@ export default function MonProfilPage() {
 
       setUserId(user.id);
 
+      const meta = (user.user_metadata || {}) as Record<string, unknown>;
+      const roleUser = typeof meta.role === "string" ? meta.role.toLowerCase() : "";
+      if (roleUser === "client" || roleUser === "particulier") {
+        setEstParticulier(true);
+      }
+
       const { data: ligne, error: erreur } = await supabase
         .from("artisans")
         .select(
@@ -77,7 +84,6 @@ export default function MonProfilPage() {
       }
 
       if (ligne) {
-        const meta = (user.user_metadata || {}) as Record<string, unknown>;
         const ficheFusionnee = {
           ...ligne,
           name: ligne.name || (typeof meta.nom === "string" ? meta.nom : null),
@@ -124,17 +130,22 @@ export default function MonProfilPage() {
     const nomInitial =
       user?.user_metadata?.nom || user?.email?.split("@")[0] || "Artisan BARA";
 
+    await supabase.auth.updateUser({ data: { role: "artisan" } });
+
     const { data: nouvelleFiche, error: insertError } = await supabase
       .from("artisans")
-      .insert([
-        {
-          user_id: userId,
-          name: nomInitial,
-          metier: METIERS[0] || "Plombier",
-          commune: "Cocody",
-          disponible: true,
-        },
-      ])
+      .upsert(
+        [
+          {
+            user_id: userId,
+            name: nomInitial,
+            metier: METIERS[0] || "Plombier",
+            commune: "Cocody",
+            disponible: true,
+          },
+        ],
+        { onConflict: "user_id" }
+      )
       .select(
         "id, name, metier, type_vehicule, commune, quartier, disponible, verifie, code_parrainage, description, telephone, telephone_2, whatsapp_lien, avatar_url, realisations"
       )
@@ -143,7 +154,9 @@ export default function MonProfilPage() {
     if (insertError) {
       setError("Impossible de créer votre fiche : " + insertError.message);
     } else if (nouvelleFiche) {
+      setEstParticulier(false);
       setFiche(nouvelleFiche);
+      setMetierChoisi(nouvelleFiche.metier ?? "");
       setCommuneChoisie(nouvelleFiche.commune ?? "");
     }
     setSaving(false);
@@ -165,11 +178,10 @@ export default function MonProfilPage() {
       commune: communeChoisie || null,
       quartier: quartierSaisi.trim() || null,
       disponible,
-           description: composerDescriptionAvecInfosPro({
+      description: composerDescriptionAvecInfosPro({
         ...extraireInfosPro(fiche?.description ?? null),
         texteLibre: ((formData.get("description") as string) || "").trim(),
       }),
-
       telephone: (formData.get("telephone") as string).trim(),
       telephone_2: ((formData.get("telephone_2") as string) || "").trim() || null,
       whatsapp_lien: whatsappLienSaisi.trim() || null,
@@ -207,11 +219,17 @@ export default function MonProfilPage() {
     );
   }
 
-  if (!fiche) {
+  const estVraiArtisan =
+    !estParticulier && Boolean(fiche && fiche.metier && fiche.metier.trim() !== "");
+
+  if (!estVraiArtisan) {
     return userId ? (
       <EspaceParticulierProfil
         userId={userId}
-        onDevenirArtisan={creerMaFicheArtisan}
+        onDevenirArtisan={() => {
+          setEstParticulier(false);
+          creerMaFicheArtisan();
+        }}
         savingArtisan={saving}
         errorArtisan={error}
       />
@@ -220,17 +238,17 @@ export default function MonProfilPage() {
 
   const lienApercuWhatsApp = construireLienWhatsAppArtisan({
     whatsappLien: whatsappLienSaisi,
-    telephone: fiche.telephone,
-    nomArtisan: fiche.name ?? "Artisan BARA",
+    telephone: fiche!.telephone,
+    nomArtisan: fiche!.name ?? "Artisan BARA",
   });
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
       <div className="bg-white rounded-2xl shadow-sm border p-6 sm:p-8">
-        {(!fiche.realisations || fiche.realisations.length < 2) ? (
+        {(!fiche!.realisations || fiche!.realisations.length < 2) ? (
           <div className="sticky top-18 z-30 mb-5 rounded-xl bg-[#FFF7ED] dark:bg-slate-900 border border-orange-300 dark:border-orange-500/40 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
-                Étape clé ({fiche.realisations?.length ?? 0}/2 photos)
+                Étape clé ({fiche!.realisations?.length ?? 0}/2 photos)
               </p>
               <p className="text-sm font-bold text-[#1F2937] dark:text-slate-100 mt-0.5">
                 Ajoutez au moins 2 photos de vos chantiers
@@ -257,7 +275,7 @@ export default function MonProfilPage() {
           <h1 className="text-2xl font-bold text-gray-900">Mon profil</h1>
           <span className="inline-flex items-center gap-2 bg-green-100 text-green-800 border border-green-300 text-xs font-bold px-3 py-1 rounded-full">
             <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-pulse" />
-            {estFicheComplete(fiche) ? "Fiche complète · Prioritaire" : "Fiche incomplète (< 2 photos)"}
+            {estFicheComplete(fiche!) ? "Fiche complète · Prioritaire" : "Fiche incomplète (< 2 photos)"}
           </span>
         </div>
         <p className="text-gray-600 mb-6">
@@ -271,8 +289,8 @@ export default function MonProfilPage() {
 
             <AvatarUpload
               userId={userId}
-              nom={fiche.name ?? "Artisan"}
-              urlActuelle={fiche.avatar_url}
+              nom={fiche!.name ?? "Artisan"}
+              urlActuelle={fiche!.avatar_url}
               onUpload={(nouvelleUrl) =>
                 setFiche((prev) =>
                   prev ? { ...prev, avatar_url: nouvelleUrl } : null
@@ -283,9 +301,9 @@ export default function MonProfilPage() {
             <div id="bloc-photos-chantiers">
               <RealisationsUpload
                 userId={userId}
-                metier={fiche.metier ?? undefined}
-                commune={fiche.commune ?? undefined}
-                photosActuelles={fiche.realisations ?? []}
+                metier={fiche!.metier ?? undefined}
+                commune={fiche!.commune ?? undefined}
+                photosActuelles={fiche!.realisations ?? []}
                 onChange={(nouvellesPhotos) =>
                   setFiche((prev) =>
                     prev ? { ...prev, realisations: nouvellesPhotos } : null
@@ -296,7 +314,7 @@ export default function MonProfilPage() {
           </div>
         )}
 
-        {fiche.verifie ? (
+        {fiche!.verifie ? (
           <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
             <div>
               <p className="text-sm font-bold text-emerald-900">
@@ -309,7 +327,7 @@ export default function MonProfilPage() {
           </div>
         ) : (
           <div className={`mb-6 p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
-            (fiche.realisations?.length ?? 0) < 2
+            (fiche!.realisations?.length ?? 0) < 2
               ? "bg-gray-50 border-gray-200 opacity-85"
               : "bg-[#FFF7ED] border-orange-200"
           }`}>
@@ -362,7 +380,7 @@ export default function MonProfilPage() {
               name="name"
               type="text"
               required
-              defaultValue={fiche.name ?? ""}
+              defaultValue={fiche!.name ?? ""}
               autoComplete="name"
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
             />
@@ -470,7 +488,7 @@ export default function MonProfilPage() {
               name="telephone"
               type="tel"
               required
-              defaultValue={fiche.telephone ?? ""}
+              defaultValue={fiche!.telephone ?? ""}
               autoComplete="tel"
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="07 00 00 00 00"
@@ -485,7 +503,7 @@ export default function MonProfilPage() {
               id="telephone_2"
               name="telephone_2"
               type="tel"
-              defaultValue={fiche.telephone_2 ?? ""}
+              defaultValue={fiche!.telephone_2 ?? ""}
               placeholder="Ex: 05 00 00 00 00 ou 01 00 00 00 00"
               className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm"
             />
@@ -493,6 +511,7 @@ export default function MonProfilPage() {
               Optionnel — Pour les appels directs uniquement (pas besoin d&apos;être sur WhatsApp).
             </p>
           </div>
+
           <div className="p-4 rounded-xl border border-green-200 bg-green-50/60 space-y-2">
             <label
               htmlFor="whatsapp_lien"
@@ -527,7 +546,7 @@ export default function MonProfilPage() {
               </p>
             </div>
 
-            {(whatsappLienSaisi.trim() || fiche.telephone) && (
+            {(whatsappLienSaisi.trim() || fiche!.telephone) && (
               <div className="pt-1">
                 <a
                   href={lienApercuWhatsApp}
@@ -540,6 +559,7 @@ export default function MonProfilPage() {
               </div>
             )}
           </div>
+
           <div>
             <label htmlFor="description" className="block text-sm font-medium mb-1">
               Présentation
@@ -548,7 +568,7 @@ export default function MonProfilPage() {
               id="description"
               name="description"
               rows={5}
-              defaultValue={extraireInfosPro(fiche.description).texteLibre}
+              defaultValue={extraireInfosPro(fiche!.description).texteLibre}
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5"
               placeholder="Vos services, votre expérience, vos zones d'intervention…"
             />
@@ -564,7 +584,7 @@ export default function MonProfilPage() {
             <div className="text-green-700 text-sm bg-green-50 p-3 rounded-lg">
               Votre fiche a été mise à jour.{" "}
               <Link
-                href={"/artisans/" + fiche.id}
+                href={"/artisans/" + fiche!.id}
                 className="font-medium underline"
               >
                 Voir ma fiche publique
@@ -580,28 +600,29 @@ export default function MonProfilPage() {
             {saving ? "Enregistrement…" : "Enregistrer"}
           </button>
         </form>
+
         <CarteVisiteArtisan
-          id={fiche.id}
-          nom={fiche.name ?? "Artisan BARA"}
-          metier={fiche.metier ?? "Artisan"}
-          commune={fiche.commune}
-          quartier={fiche.quartier}
-          telephone={fiche.telephone}
-          verifie={fiche.verifie}
+          id={fiche!.id}
+          nom={fiche!.name ?? "Artisan BARA"}
+          metier={fiche!.metier ?? "Artisan"}
+          commune={fiche!.commune}
+          quartier={fiche!.quartier}
+          telephone={fiche!.telephone}
+          verifie={fiche!.verifie}
         />
 
         <GenerateurDevisPDF
-          nomArtisan={fiche.name ?? "Artisan BARA"}
-          metier={fiche.metier ?? "Artisan"}
-          commune={fiche.commune}
-          telephone={fiche.telephone}
-          verifie={fiche.verifie}
+          nomArtisan={fiche!.name ?? "Artisan BARA"}
+          metier={fiche!.metier ?? "Artisan"}
+          commune={fiche!.commune}
+          telephone={fiche!.telephone}
+          verifie={fiche!.verifie}
         />
 
         <ParrainageArtisan
-          artisanId={fiche.id}
-          nomArtisan={fiche.name ?? "Artisan BARA"}
-          codeParrainage={fiche.code_parrainage}
+          artisanId={fiche!.id}
+          nomArtisan={fiche!.name ?? "Artisan BARA"}
+          codeParrainage={fiche!.code_parrainage}
         />
 
         <div className="mt-6">
