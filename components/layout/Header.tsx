@@ -20,7 +20,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import AuthButtons from "./AuthButtons";
 import { BoutonTheme } from "@/components/BoutonTheme";
-import { BoutonInstallerBara } from "@/components/BoutonInstallerBara";
+import { BanniereInstallationPWA } from "@/components/BanniereInstallationPWA";
 import { TutorielInAppBara } from "@/components/TutorielInAppBara";
 import { NotificationBell } from "@/components/NotificationBell";
 
@@ -78,7 +78,6 @@ function HeaderContenu() {
   }
 
   const lienCompteMobile = utilisateurConnecte ? "/mon-profil" : "/auth/login";
-
   return (
     <>
       <header className="bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 w-full">
@@ -93,7 +92,6 @@ function HeaderContenu() {
               </span>
             </Link>
             <div className="hidden md:flex items-center gap-1.5">
-              <BoutonInstallerBara />
               <BoutonTheme />
               <TutorielInAppBara />
             </div>
@@ -132,9 +130,6 @@ function HeaderContenu() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="md:hidden">
-              <BoutonInstallerBara />
-            </div>
             <NotificationBell userId={userId} />
             <div className="hidden md:flex items-center">
               <AuthButtons />
@@ -150,7 +145,6 @@ function HeaderContenu() {
             </button>
           </div>
         </div>
-
         {menuMobileOuvert && (
           <div className="md:hidden border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-3.5 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -194,6 +188,9 @@ function HeaderContenu() {
           </div>
         )}
       </header>
+
+      <BanniereInstallationPWA />
+
       <nav
         aria-label="Navigation principale mobile"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#111827] border-t border-gray-200 dark:border-slate-800 px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
