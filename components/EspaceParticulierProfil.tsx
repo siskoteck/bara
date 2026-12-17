@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -61,7 +61,7 @@ export function EspaceParticulierProfil({
       toast.success("Vos informations personnelles ont été enregistrées !");
     }
   }
-// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
+
   return (
     <div className="max-w-2xl mx-auto px-4 py-10 space-y-6">
       <div className="bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border border-gray-200 dark:border-slate-700 p-6 sm:p-8">
@@ -164,7 +164,7 @@ export function EspaceParticulierProfil({
           </div>
         </form>
       </div>
-// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
+
       <HistoriqueDemandesDirectesClient />
 
       <GestionAlertesPush userId={userId} site="bara" />
@@ -205,4 +205,3 @@ export function EspaceParticulierProfil({
     </div>
   );
 }
-// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---
