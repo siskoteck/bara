@@ -1,4 +1,4 @@
-const CACHE_NAME = "bara-abidjan-v3";
+const CACHE_NAME = "bara-abidjan-v4";
 const ASSETS_ESSENTIELS = ["/", "/artisans", "/offline.html"];
 
 self.addEventListener("install", (event) => {
@@ -12,7 +12,7 @@ self.addEventListener("activate", (event) => {
   );
   self.clients.claim();
 });
-
+// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
@@ -57,7 +57,7 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
-
+// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
 // --- WEB PUSH BARA ---
 self.addEventListener("push", (event) => {
   const data = event.data ? event.data.json() : {};
@@ -86,3 +86,22 @@ self.addEventListener("notificationclick", (event) => {
     })
   );
 });
+
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil(
+    self.registration.pushManager
+      .subscribe(event.oldSubscription ? event.oldSubscription.options : { userVisibleOnly: true })
+      .then((newSub) =>
+        fetch("/api/push-refresh", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            oldEndpoint: event.oldSubscription ? event.oldSubscription.endpoint : null,
+            newSubscription: newSub.toJSON(),
+          }),
+        })
+      )
+      .catch(() => {})
+  );
+});
+// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---
