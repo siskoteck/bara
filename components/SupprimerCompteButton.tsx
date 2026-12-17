@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { supabase } from "@/lib/supabase";
 
 export function SupprimerCompteButton() {
@@ -18,7 +19,7 @@ export function SupprimerCompteButton() {
       "Cette action est irréversible. Confirmez-vous la suppression définitive de votre compte ?"
     );
     if (!confirmation2) return;
-
+// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
     try {
       setSuppressionEnCours(true);
 
@@ -26,19 +27,17 @@ export function SupprimerCompteButton() {
       if (error) throw error;
 
       await supabase.auth.signOut();
-      console.warn("Votre compte a bien été supprimé.");
+      toast.success("Votre compte et toutes vos données ont bien été supprimés.");
       router.replace("/");
       router.refresh();
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Erreur inconnue";
       console.error("Erreur suppression compte:", err);
-      console.warn(
-        "Impossible de supprimer le compte : " +
-          (err.message || "Erreur inconnue")
-      );
+      toast.error("Impossible de supprimer le compte : " + message);
       setSuppressionEnCours(false);
     }
   }
-
+// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
   return (
     <div className="mt-10 pt-6 border-t border-red-100">
       <div className="bg-red-50/70 border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -63,3 +62,4 @@ export function SupprimerCompteButton() {
     </div>
   );
 }
+// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---
