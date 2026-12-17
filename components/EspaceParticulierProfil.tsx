@@ -9,6 +9,7 @@ import { COMMUNES } from "@/lib/constantes";
 import { HistoriqueDemandesDirectesClient } from "@/components/demandes/HistoriqueDemandesDirectesClient";
 import { GestionAlertesPush } from "@/components/GestionAlertesPush";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
+import { ExporterDonneesButton } from "@/components/ExporterDonneesButton";
 import { SupprimerCompteButton } from "@/components/SupprimerCompteButton";
 
 interface EspaceParticulierProfilProps {
@@ -60,10 +61,9 @@ export function EspaceParticulierProfil({
       toast.success("Vos informations personnelles ont été enregistrées !");
     }
   }
-
+// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
   return (
     <div className="max-w-2xl mx-auto px-4 py-10 space-y-6">
-      {/* Carte identité Particulier */}
       <div className="bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border border-gray-200 dark:border-slate-700 p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
@@ -164,14 +164,11 @@ export function EspaceParticulierProfil({
           </div>
         </form>
       </div>
-
-      {/* Historique des demandes directes envoyées */}
+// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
       <HistoriqueDemandesDirectesClient />
 
-      {/* Activation notifications Push */}
       <GestionAlertesPush userId={userId} site="bara" />
 
-      {/* Encadré discret si le particulier est aussi un professionnel */}
       <div className="rounded-2xl border border-orange-200 dark:border-orange-500/30 bg-[#FFF7ED] dark:bg-[#1e293b] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-start gap-3">
           <div className="p-2.5 rounded-xl bg-white dark:bg-orange-500/15 text-[#C2410C] dark:text-orange-400 shrink-0 border border-orange-200 dark:border-orange-500/30">
@@ -200,11 +197,12 @@ export function EspaceParticulierProfil({
         </button>
       </div>
 
-      {/* Sécurité du compte */}
       <div className="bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border border-gray-200 dark:border-slate-700 p-6">
         <ChangerMotDePasse />
+        <ExporterDonneesButton />
         <SupprimerCompteButton />
       </div>
     </div>
   );
 }
+// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---

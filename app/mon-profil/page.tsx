@@ -16,6 +16,7 @@ import { ParrainageArtisan } from "@/components/ParrainageArtisan";
 import { GestionAlertesPush } from "@/components/GestionAlertesPush";
 import { PreferencesNotifications } from "@/components/PreferencesNotifications";
 import { ChangerMotDePasse } from "@/components/ChangerMotDePasse";
+import { ExporterDonneesButton } from "@/components/ExporterDonneesButton";
 import { SupprimerCompteButton } from "@/components/SupprimerCompteButton";
 import { EspaceParticulierProfil } from "@/components/EspaceParticulierProfil";
 
@@ -116,6 +117,7 @@ export default function MonProfilPage() {
 
     charger();
   }, [router]);
+// --- FIN PARTIE 1 / 5 — PARTIE 1 OK ---
   const suggestionsQuartiers = communeChoisie
     ? QUARTIERS_PAR_COMMUNE[communeChoisie] || []
     : [];
@@ -241,6 +243,7 @@ export default function MonProfilPage() {
     telephone: fiche!.telephone,
     nomArtisan: fiche!.name ?? "Artisan BARA",
   });
+// --- FIN PARTIE 2 / 5 — PARTIE 2 OK ---
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
       <div className="bg-white rounded-2xl shadow-sm border p-6 sm:p-8">
@@ -347,6 +350,7 @@ export default function MonProfilPage() {
             </Link>
           </div>
         )}
+// --- FIN PARTIE 3 / 5 — PARTIE 3 OK ---
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-between gap-4">
             <div>
@@ -479,6 +483,7 @@ export default function MonProfilPage() {
               </datalist>
             </div>
           </div>
+// --- FIN PARTIE 4 / 5 — PARTIE 4 OK ---
           <div>
             <label htmlFor="telephone" className="block text-sm font-medium mb-1">
               Numéro de téléphone / WhatsApp
@@ -632,8 +637,11 @@ export default function MonProfilPage() {
 
         <ChangerMotDePasse />
 
+        <ExporterDonneesButton />
+
         <SupprimerCompteButton />
       </div>
     </div>
   );
 }
+// --- FIN PARTIE 5 / 5 — PARTIE 5 OK ---
