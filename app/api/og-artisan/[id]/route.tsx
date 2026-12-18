@@ -2,8 +2,6 @@ import { ImageResponse } from "next/og";
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 
-export const runtime = "edge";
-
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ id: string }> }
