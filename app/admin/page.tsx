@@ -50,6 +50,7 @@ interface BanniereAdmin {
   lien?: string | null;
   actif: boolean;
 }
+
 export default function AdminPage() {
   const router = useRouter();
   const [autorise, setAutorise] = useState(false);
@@ -62,8 +63,8 @@ export default function AdminPage() {
   const [demandes, setDemandes] = useState<DemandeAdmin[]>([]);
   const [messages, setMessages] = useState<MessageAdmin[]>([]);
   const [bannieres, setBannieres] = useState<BanniereAdmin[]>([]);
+  const [nbPushActifs, setNbPushActifs] = useState<number>(0);
   const [recherche, setRecherche] = useState("");
-
   useEffect(() => {
     async function verifierEtCharger() {
       const { data } = await supabase.auth.getSession();
@@ -91,7 +92,7 @@ export default function AdminPage() {
 
       setAutorise(true);
 
-      const [resArtisans, resDemandes, resMessages, resBannieres] =
+      const [resArtisans, resDemandes, resMessages, resBannieres, resPush] =
         await Promise.all([
           supabase
             .from("artisans")
@@ -109,12 +110,17 @@ export default function AdminPage() {
             .from("bannieres")
             .select("*")
             .order("created_at", { ascending: false }),
+          supabase
+            .from("push_subscriptions")
+            .select("id", { count: "exact", head: true })
+            .eq("site", "bara"),
         ]);
 
       if (resArtisans.data) setArtisans(resArtisans.data as ArtisanAdmin[]);
       if (resDemandes.data) setDemandes(resDemandes.data as DemandeAdmin[]);
       if (resMessages.data) setMessages(resMessages.data as MessageAdmin[]);
       if (resBannieres.data) setBannieres(resBannieres.data as BanniereAdmin[]);
+      if (typeof resPush.count === "number") setNbPushActifs(resPush.count);
       setLoading(false);
     }
 
@@ -169,6 +175,14 @@ export default function AdminPage() {
     );
   });
 
+  const repartitionCommunes = Object.entries(
+    artisans.reduce<Record<string, number>>((acc, item) => {
+      const c = (item.commune || "Non précisée").trim();
+      acc[c] = (acc[c] || 0) + 1;
+      return acc;
+    }, {})
+  ).sort((a, b) => b[1] - a[1]);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
@@ -178,20 +192,20 @@ export default function AdminPage() {
         <h1 className="text-3xl font-extrabold text-gray-900 mt-2">
           Tableau de bord Administrateur
         </h1>
-      <div className="mt-3 mb-4">
-        <Link
-          href="/qr-inscription"
-          className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition"
-        >
-          <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
-        </Link>
-      </div>
-      <AdminResetPasswordBox accent="orange" />
-      <div className="my-6"><StatistiquesVisiteursAdmin couleur="orange" /></div>
+        <div className="mt-3 mb-4">
+          <Link
+            href="/qr-inscription"
+            className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition"
+          >
+            <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
+          </Link>
+        </div>
+        <AdminResetPasswordBox accent="orange" />
+        <div className="my-6"><StatistiquesVisiteursAdmin couleur="orange" /></div>
       </div>
 
       {/* Compteurs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
           <p className="text-xs font-semibold text-gray-500 uppercase">
             Artisans
@@ -233,8 +247,43 @@ export default function AdminPage() {
             dont {bannieres.filter((b) => b.actif).length} active(s)
           </p>
         </div>
+
+        <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm col-span-2 lg:col-span-1">
+          <p className="text-xs font-semibold text-gray-500 uppercase">
+            Alertes Push
+          </p>
+          <p className="text-3xl font-extrabold text-emerald-700 mt-1">
+            {nbPushActifs}
+          </p>
+          <p className="text-xs text-gray-500 font-medium mt-1">
+            appareil(s) abonné(s)
+          </p>
+        </div>
       </div>
 
+      {/* Répartition par commune d'Abidjan */}
+      {repartitionCommunes.length > 0 && (
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 mb-8 shadow-sm">
+          <p className="text-xs font-bold uppercase text-gray-500 mb-2.5">
+            📍 Répartition des artisans par commune d&apos;Abidjan
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {repartitionCommunes.map(([communeNom, total]) => (
+              <button
+                key={communeNom}
+                type="button"
+                onClick={() => {
+                  setOnglet("artisans");
+                  setRecherche(communeNom === "Non précisée" ? "" : communeNom);
+                }}
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 transition cursor-pointer"
+              >
+                {communeNom} : <strong>{total}</strong>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {/* Onglets */}
       <div className="flex flex-wrap gap-2 mb-6">
         <button
@@ -285,9 +334,10 @@ export default function AdminPage() {
           📢 Bannières ({bannieres.length})
         </button>
       </div>
+
       {onglet === "artisans" && (
         <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <input
               type="text"
               value={recherche}
@@ -295,6 +345,15 @@ export default function AdminPage() {
               placeholder="Filtrer par nom, métier, commune ou téléphone..."
               className="w-full sm:w-96 border border-gray-300 rounded-xl px-4 py-2 text-sm"
             />
+            {recherche && (
+              <button
+                type="button"
+                onClick={() => setRecherche("")}
+                className="text-xs font-bold text-orange-700 hover:underline"
+              >
+                Effacer le filtre
+              </button>
+            )}
           </div>
 
           <div className="overflow-x-auto">
@@ -312,7 +371,9 @@ export default function AdminPage() {
                 {artisansFiltres.map((a) => (
                   <tr key={a.id} className="hover:bg-gray-50">
                     <td className="py-3 px-2 font-bold text-gray-900">
-                      {a.name}
+                      <Link href={`/artisans/${a.id}`} className="hover:text-orange-700 hover:underline">
+                        {a.name}
+                      </Link>
                     </td>
                     <td className="py-3 px-2">
                       <span className="text-orange-700 font-semibold">
@@ -409,6 +470,7 @@ export default function AdminPage() {
           )}
         </div>
       )}
+
       {onglet === "bannieres" && (
         <AdminBannieresTab bannieres={bannieres} setBannieres={setBannieres} />
       )}
