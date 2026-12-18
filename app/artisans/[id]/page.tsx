@@ -113,7 +113,6 @@ export async function generateMetadata({
     },
   };
 }
-
 export default async function FicheArtisanPage({
   params,
 }: {
@@ -184,7 +183,7 @@ export default async function FicheArtisanPage({
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 min-h-[85vh]">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-10 space-y-4 min-h-[85vh]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -204,7 +203,7 @@ export default async function FicheArtisanPage({
         <div className="flex items-center gap-4">
           <div className="relative shrink-0">
             {artisan.avatar_url ? (
-                            <Image unoptimized src={artisan.avatar_url}
+              <Image unoptimized src={artisan.avatar_url}
                 alt={formaterNomPropre(artisan.name)}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-gray-200" width={160} height={160} />
             ) : (
@@ -221,7 +220,7 @@ export default async function FicheArtisanPage({
           </div>
 
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h1 className="text-xl sm:text-2xl font-black text-gray-900 truncate">
+            <h1 className="text-xl sm:text-2xl font-black text-gray-900 leading-tight break-words">
               {formaterNomPropre(artisan.name)}
             </h1>
 
@@ -270,8 +269,7 @@ export default async function FicheArtisanPage({
           </div>
         </div>
       </section>
-
-            {/* Bloc confiance 5 secondes (C3) */}
+      {/* Bloc confiance 5 secondes (C3) */}
       <section className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <div className="flex items-center gap-2">
           <ShieldCheck className={`w-4 h-4 shrink-0 ${artisan.verifie ? "text-[#047857]" : "text-gray-400"}`} />
@@ -314,7 +312,7 @@ export default async function FicheArtisanPage({
             quartier={artisan.quartier}
           />
         ) : (
-          <p className="text-xs sm:text-sm text-gray-600 bg-[#FFF7ED] border border-orange-200 rounded-lg p-3.5">
+          <p className="text-xs sm:text-sm text-gray-700 dark:text-slate-200 bg-[#FFF7ED] dark:bg-slate-800/80 border border-orange-200 dark:border-slate-700 rounded-lg p-3.5">
             Pas encore de photo. Demandez des exemples sur WhatsApp.
           </p>
         )}
@@ -374,7 +372,6 @@ export default async function FicheArtisanPage({
           </div>
         </section>
       )}
-
       {/* 4. Infos pratiques */}
       <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
         <h2 className="text-sm sm:text-base font-black text-gray-900">Infos pratiques</h2>
@@ -417,8 +414,6 @@ export default async function FicheArtisanPage({
           </div>
         </div>
       </section>
-      {/* 5. Portfolio / Réalisations (galerie avec zoom) */}
-      
 
       {/* 6. Avis clients */}
       <SectionAvisArtisan
@@ -426,6 +421,7 @@ export default async function FicheArtisanPage({
         artisanUserId={artisan.user_id}
         avisInitiaux={avisListe}
       />
+
       {/* 7. CTA principal : gros bouton WhatsApp + message pré-rempli & demande */}
       <section className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl border border-emerald-200 p-4 sm:p-6 shadow-xs space-y-4">
         <div>
@@ -480,6 +476,7 @@ export default async function FicheArtisanPage({
           estConnecte={true}
         />
       </section>
+
       {/* 8. Artisans similaires (même métier / même commune) */}
       {similaires.length > 0 && (
         <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-xs space-y-3">
@@ -502,7 +499,7 @@ export default async function FicheArtisanPage({
                 className="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-orange-400 hover:bg-orange-50/30 transition"
               >
                 {sim.avatar_url ? (
-                                    <Image unoptimized src={sim.avatar_url}
+                  <Image unoptimized src={sim.avatar_url}
                     alt={sim.name}
                     className="w-11 h-11 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                 ) : (
