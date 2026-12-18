@@ -40,7 +40,6 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
     .toUpperCase();
 
   const estDisponible = artisan.disponible === true;
-
   return (
     <div
       className={`bg-white rounded-xl border p-3.5 transition flex flex-col justify-between ${
@@ -49,8 +48,8 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
           : "border-gray-200 hover:border-[#C2410C]"
       }`}
     >
-      <Link href={`/artisans/${artisan.id}`} className="flex items-center gap-3 group">
-        <div className="relative shrink-0">
+      <Link href={`/artisans/${artisan.id}`} className="flex items-start gap-3 group">
+        <div className="relative shrink-0 mt-0.5">
           {artisan.avatar_url ? (
             <Image
               unoptimized
@@ -73,33 +72,36 @@ export function ArtisanCard({ artisan, urgence = false }: ArtisanCardProps) {
           />
         </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="font-bold text-[#1F2937] text-sm sm:text-base group-hover:text-[#C2410C] transition truncate">
               {formaterNomPropre(artisan.name)}
             </h3>
-            {artisan.verifie && <BadgeVerifie taille="sm" />}
+            {artisan.verifie && (
+              <span className="shrink-0 whitespace-nowrap">
+                <BadgeVerifie taille="sm" />
+              </span>
+            )}
           </div>
 
-          <p className="text-xs text-[#57534E] mt-0.5 flex items-center gap-1.5 truncate font-normal">
-            <span className="font-semibold text-[#C2410C] truncate">
+          <p className="text-xs text-[#57534E] flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-normal">
+            <span className="font-semibold text-[#C2410C]">
               {artisan.metier}
               {artisan.metier === "Livreur" &&
                 (artisan as unknown as { type_vehicule?: string | null }).type_vehicule && (
-                  <span className="ml-1.5 text-[11px] font-medium text-[#57534E]">
+                  <span className="ml-1 text-[11px] font-medium text-[#57534E]">
                     ({(artisan as unknown as { type_vehicule?: string }).type_vehicule})
                   </span>
                 )}
             </span>
             <span className="text-stone-300">•</span>
-            <span className="inline-flex items-center gap-0.5 text-[#57534E] truncate">
+            <span className="inline-flex items-center gap-0.5 text-[#57534E] shrink-0 whitespace-nowrap">
               <MapPin className="w-3 h-3 shrink-0" />
-              <span className="truncate">{artisan.commune || "Abidjan"}</span>
+              <span>{artisan.commune || "Abidjan"}</span>
             </span>
           </p>
         </div>
       </Link>
-
       <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
         <Link
           href={`/artisans/${artisan.id}`}
