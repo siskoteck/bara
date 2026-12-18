@@ -103,13 +103,13 @@ export async function generateMetadata({
       url: `${SITE_URL}/artisans/${id}`,
       title: titre,
       description: desc,
-      images: photo ? [{ url: photo, width: 1200, height: 630, alt: artisan.name }] : [],
+      images: [{ url: `/api/og-artisan/`, width: 1200, height: 630, alt: artisan.name }],
     },
     twitter: {
       card: "summary_large_image",
       title: titre,
       description: desc,
-      images: photo ? [photo] : [],
+      images: [`/api/og-artisan/`],
     },
   };
 }
